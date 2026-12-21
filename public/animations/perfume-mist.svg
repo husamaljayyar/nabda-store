@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 260" fill="none">
+  <title>Fragrance mist rising from a bottle</title>
+  <style>
+    .mist { fill: #e3d9c6; opacity: 0; animation: rise 5s ease-out infinite; }
+    .m2 { animation-delay: .9s } .m3 { animation-delay: 1.8s } .m4 { animation-delay: 2.7s } .m5 { animation-delay: 3.6s }
+    @keyframes rise { 0% { opacity: 0; transform: translateY(0) scale(.5) } 20% { opacity: .55 }
+                      100% { opacity: 0; transform: translateY(-120px) scale(1.7) } }
+    @media (prefers-reduced-motion: reduce) { .mist { animation: none; opacity: .3 } }
+  </style>
+  <rect width="200" height="260" fill="#242720" />
+  <circle class="mist" cx="96" cy="120" r="16" />
+  <circle class="mist m2" cx="112" cy="124" r="12" />
+  <circle class="mist m3" cx="88" cy="126" r="14" />
+  <circle class="mist m4" cx="106" cy="118" r="18" />
+  <circle class="mist m5" cx="98" cy="128" r="10" />
+  <rect x="86" y="130" width="28" height="14" rx="3" fill="#b5502f" />
+  <rect x="94" y="144" width="12" height="10" fill="#8f5a3c" />
+  <rect x="62" y="154" width="76" height="86" rx="12" fill="#e9dfcf" fill-opacity=".14" stroke="#e9dfcf" stroke-opacity=".5" stroke-width="2" />
+  <rect x="70" y="184" width="60" height="48" rx="6" fill="#b5502f" fill-opacity=".8" />
+  <rect x="84" y="196" width="32" height="22" rx="2" fill="#f2ede4" />
+  <path d="M90 207h20" stroke="#1b1d18" stroke-width="1.5" />
+</svg>

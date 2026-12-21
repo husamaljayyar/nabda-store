@@ -1,0 +1,238 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 875" fill="none" role="img" aria-labelledby="watchTitle watchDescription">
+  <title id="watchTitle">Nabda automatic wristwatch</title>
+  <desc id="watchDescription">A realistic warm-toned wristwatch with a cream dial, brushed bronze case, dark leather strap, and three animated hands.</desc>
+
+  <defs>
+    <!-- Warm studio background -->
+    <radialGradient id="background" cx="68%" cy="39%" r="78%">
+      <stop offset="0" stop-color="#55402f" />
+      <stop offset=".48" stop-color="#2b241e" />
+      <stop offset="1" stop-color="#171915" />
+    </radialGradient>
+    <radialGradient id="lightBloom" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#d6a67d" stop-opacity=".25" />
+      <stop offset="1" stop-color="#d6a67d" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Leather strap -->
+    <linearGradient id="leather" x1="260" y1="0" x2="445" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#211711" />
+      <stop offset=".18" stop-color="#493023" />
+      <stop offset=".48" stop-color="#65432e" />
+      <stop offset=".72" stop-color="#493022" />
+      <stop offset="1" stop-color="#1e1510" />
+    </linearGradient>
+    <linearGradient id="leatherEdge" x1="265" y1="0" x2="435" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#120e0b" />
+      <stop offset=".5" stop-color="#9a6a49" />
+      <stop offset="1" stop-color="#120e0b" />
+    </linearGradient>
+    <pattern id="leatherGrain" width="22" height="18" patternUnits="userSpaceOnUse">
+      <path d="M2 4l3-1m5 8 3-2m4 5 2-1M7 16l2-1" stroke="#d6a47c" stroke-opacity=".14" stroke-width=".8" stroke-linecap="round" />
+      <path d="M15 2l2 1M1 13l2 1" stroke="#100b08" stroke-opacity=".22" stroke-width="1" stroke-linecap="round" />
+    </pattern>
+
+    <!-- Brushed bronze and polished steel -->
+    <linearGradient id="caseMetal" x1="145" y1="250" x2="555" y2="610" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4a3326" />
+      <stop offset=".16" stop-color="#e2c09a" />
+      <stop offset=".29" stop-color="#8f6347" />
+      <stop offset=".48" stop-color="#f0d7b5" />
+      <stop offset=".66" stop-color="#9a6a49" />
+      <stop offset=".82" stop-color="#e4c29c" />
+      <stop offset="1" stop-color="#39271e" />
+    </linearGradient>
+    <linearGradient id="bezel" x1="210" y1="230" x2="500" y2="620" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f0d7b4" />
+      <stop offset=".2" stop-color="#8d6144" />
+      <stop offset=".42" stop-color="#f6e2c7" />
+      <stop offset=".68" stop-color="#8b5e40" />
+      <stop offset=".88" stop-color="#e7c9a7" />
+      <stop offset="1" stop-color="#493226" />
+    </linearGradient>
+    <linearGradient id="crownMetal" x1="570" y1="385" x2="620" y2="465" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f1d5b0" />
+      <stop offset=".25" stop-color="#8a6044" />
+      <stop offset=".52" stop-color="#d8b28a" />
+      <stop offset=".78" stop-color="#694733" />
+      <stop offset="1" stop-color="#e5c6a2" />
+    </linearGradient>
+
+    <!-- Porcelain-like dial -->
+    <radialGradient id="dial" cx="38%" cy="29%" r="78%">
+      <stop stop-color="#fff9ed" />
+      <stop offset=".58" stop-color="#eee2d0" />
+      <stop offset=".88" stop-color="#d8c8b2" />
+      <stop offset="1" stop-color="#bba991" />
+    </radialGradient>
+    <linearGradient id="indexMetal" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#5a4637" />
+      <stop offset=".42" stop-color="#1e1c18" />
+      <stop offset=".7" stop-color="#6f5945" />
+      <stop offset="1" stop-color="#151512" />
+    </linearGradient>
+    <linearGradient id="handMetal" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#2b2923" />
+      <stop offset=".45" stop-color="#76634f" />
+      <stop offset=".55" stop-color="#201f1b" />
+      <stop offset="1" stop-color="#0f100e" />
+    </linearGradient>
+    <linearGradient id="secondMetal" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#71391f" />
+      <stop offset=".48" stop-color="#dc8359" />
+      <stop offset="1" stop-color="#71391f" />
+    </linearGradient>
+    <linearGradient id="glassReflection" x1="180" y1="230" x2="500" y2="590" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity=".34" />
+      <stop offset=".34" stop-color="#fff" stop-opacity=".04" />
+      <stop offset=".72" stop-color="#fff" stop-opacity="0" />
+      <stop offset="1" stop-color="#fff" stop-opacity=".1" />
+    </linearGradient>
+
+    <filter id="watchShadow" x="90" y="30" width="540" height="820" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="18" />
+    </filter>
+    <filter id="handShadow" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2" result="blur" />
+      <feOffset dy="2" />
+      <feComponentTransfer><feFuncA type="linear" slope=".24" /></feComponentTransfer>
+      <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <clipPath id="dialClip"><circle cx="350" cy="425" r="202" /></clipPath>
+  </defs>
+
+  <style>
+    .watch-hand {
+      transform-box: view-box;
+      transform-origin: 50% 48.5714%;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+    .watch-hour {
+      transform: rotate(-55deg);
+      animation-name: hour-sweep;
+      animation-duration: 43200s;
+    }
+    .watch-minute {
+      transform: rotate(58deg);
+      animation-name: minute-sweep;
+      animation-duration: 3600s;
+    }
+    .watch-second {
+      transform: rotate(-12deg);
+      animation-name: second-sweep;
+      animation-duration: 60s;
+    }
+    @keyframes hour-sweep {
+      from { transform: rotate(-55deg); }
+      to { transform: rotate(305deg); }
+    }
+    @keyframes minute-sweep {
+      from { transform: rotate(58deg); }
+      to { transform: rotate(418deg); }
+    }
+    @keyframes second-sweep {
+      from { transform: rotate(-12deg); }
+      to { transform: rotate(348deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .watch-hand { animation: none; }
+    }
+  </style>
+
+  <!-- Dark warm studio setting -->
+  <rect width="700" height="875" fill="url(#background)" />
+  <ellipse cx="465" cy="355" rx="280" ry="340" fill="url(#lightBloom)" />
+  <path d="M0 695C164 645 286 690 430 665s202-4 270 26v184H0V695Z" fill="#100f0d" opacity=".28" />
+  <path d="M0 740c180-56 340-20 700-74" stroke="#a17b5d" stroke-opacity=".12" stroke-width="2" />
+
+  <!-- Soft shadow behind the watch -->
+  <ellipse cx="355" cy="468" rx="248" ry="360" fill="#080807" opacity=".62" filter="url(#watchShadow)" />
+
+  <!-- Leather strap, behind the case -->
+  <path d="M275-28h150c8 76 7 159-4 259H279c-11-100-12-183-4-259Z" fill="url(#leather)" stroke="#130e0a" stroke-width="5" />
+  <path d="M275-28h150c8 76 7 159-4 259H279c-11-100-12-183-4-259Z" fill="url(#leatherGrain)" opacity=".72" />
+  <path d="M288-15c-5 76-3 155 7 234M412-15c5 76 3 155-7 234" stroke="url(#leatherEdge)" stroke-width="3" opacity=".9" />
+  <path d="M290-10c-4 75-2 149 7 224M410-10c4 75 2 149-7 224" stroke="#e2b38b" stroke-width="1.6" stroke-dasharray="2 8" stroke-linecap="round" opacity=".62" />
+
+  <path d="M279 619h142c11 100 12 183 4 284H275c-8-101-7-184 4-284Z" fill="url(#leather)" stroke="#130e0a" stroke-width="5" />
+  <path d="M279 619h142c11 100 12 183 4 284H275c-8-101-7-184-4-284Z" fill="url(#leatherGrain)" opacity=".72" />
+  <path d="M296 642c-9 74-11 149-7 235M404 642c9 74 11 149 7 235" stroke="url(#leatherEdge)" stroke-width="3" opacity=".9" />
+  <path d="M300 646c-8 73-9 145-5 225M400 646c8 73 9 145 5 225" stroke="#e2b38b" stroke-width="1.6" stroke-dasharray="2 8" stroke-linecap="round" opacity=".62" />
+  <path d="M320 30h60M318 844h64" stroke="#c18e68" stroke-opacity=".18" stroke-width="1" />
+
+  <!-- Lugs -->
+  <path d="M242 235c23-32 48-43 76-47l16 69-53 30-52-14 13-38Z" fill="url(#caseMetal)" stroke="#6c4933" stroke-width="4" />
+  <path d="M458 235c-23-32-48-43-76-47l-16 69 53 30 52-14-13-38Z" fill="url(#caseMetal)" stroke="#6c4933" stroke-width="4" />
+  <path d="M242 615c23 32 48 43 76 47l16-69-53-30-52 14 13 38Z" fill="url(#caseMetal)" stroke="#6c4933" stroke-width="4" />
+  <path d="M458 615c-23 32-48 43-76 47l-16-69 53-30 52 14-13 38Z" fill="url(#caseMetal)" stroke="#6c4933" stroke-width="4" />
+
+  <!-- Crown -->
+  <rect x="563" y="393" width="50" height="64" rx="13" fill="url(#crownMetal)" stroke="#583d2c" stroke-width="4" />
+  <rect x="575" y="399" width="34" height="52" rx="9" fill="#3d2b20" opacity=".45" />
+  <path d="M580 399v52m8-52v52m8-52v52m8-52v52" stroke="#f1d6b2" stroke-opacity=".58" stroke-width="2" />
+  <path d="M567 405v40" stroke="#fff1dc" stroke-opacity=".55" stroke-width="2" />
+
+  <!-- Main metal case and polished bezel -->
+  <circle cx="350" cy="425" r="244" fill="#0d0b09" opacity=".72" />
+  <circle cx="350" cy="425" r="239" fill="url(#caseMetal)" stroke="#4d3527" stroke-width="5" />
+  <circle cx="350" cy="425" r="229" fill="#4d3426" stroke="#f0d5b0" stroke-opacity=".8" stroke-width="2" />
+  <circle cx="350" cy="425" r="222" fill="url(#bezel)" stroke="#5a3e2d" stroke-width="2" />
+  <circle cx="350" cy="425" r="214" fill="#4a3528" stroke="#f5dfbf" stroke-opacity=".75" stroke-width="2" />
+
+  <!-- Porcelain dial -->
+  <circle cx="350" cy="425" r="207" fill="url(#dial)" stroke="#9a8066" stroke-width="1.5" />
+  <circle cx="350" cy="425" r="202" stroke="#fff8e9" stroke-opacity=".68" stroke-width="1" />
+  <g clip-path="url(#dialClip)">
+    <path d="M178 270c82-73 201-85 311-27" stroke="#fff" stroke-opacity=".18" stroke-width="30" />
+    <path d="M160 532c77 64 207 91 366 15" stroke="#8e755d" stroke-opacity=".06" stroke-width="22" />
+  </g>
+
+  <!-- Minute track -->
+  <circle cx="350" cy="425" r="190" stroke="#4b4034" stroke-width="2" stroke-dasharray="1.5 18.39" opacity=".72" />
+  <circle cx="350" cy="425" r="181" stroke="#a18b71" stroke-opacity=".32" stroke-width="1" />
+
+  <!-- Applied hour markers -->
+  <g fill="url(#indexMetal)" stroke="#f8ead4" stroke-opacity=".74" stroke-width="1">
+    <rect x="344" y="229" width="12" height="27" rx="2" />
+    <rect x="344" y="229" width="12" height="27" rx="2" transform="rotate(30 350 425)" />
+    <rect x="344" y="229" width="12" height="27" rx="2" transform="rotate(60 350 425)" />
+    <rect x="344" y="229" width="12" height="27" rx="2" transform="rotate(90 350 425)" />
+    <rect x="344" y="229" width="12" height="27" rx="2" transform="rotate(120 350 425)" />
+    <rect x="344" y="229" width="12" height="27" rx="2" transform="rotate(150 350 425)" />
+    <rect x="344" y="229" width="12" height="27" rx="2" transform="rotate(180 350 425)" />
+    <rect x="344" y="229" width="12" height="27" rx="2" transform="rotate(210 350 425)" />
+    <rect x="344" y="229" width="12" height="27" rx="2" transform="rotate(240 350 425)" />
+    <rect x="344" y="229" width="12" height="27" rx="2" transform="rotate(270 350 425)" />
+    <rect x="344" y="229" width="12" height="27" rx="2" transform="rotate(300 350 425)" />
+    <rect x="344" y="229" width="12" height="27" rx="2" transform="rotate(330 350 425)" />
+  </g>
+
+  <!-- Small dial details -->
+  <text x="350" y="326" text-anchor="middle" fill="#46382c" font-family="Georgia,serif" font-size="18" letter-spacing="4">NABDA</text>
+  <path d="M320 337h60" stroke="#9a8064" stroke-opacity=".6" />
+  <text x="350" y="355" text-anchor="middle" fill="#77634f" font-family="Arial,sans-serif" font-size="7" letter-spacing="2.6">AUTOMATIC</text>
+  <circle cx="350" cy="425" r="4" fill="#a88b6c" opacity=".55" />
+
+  <!-- Three moving hands -->
+  <g class="watch-hand watch-hour" transform="rotate(-55 350 425)" filter="url(#handShadow)">
+    <path d="M350 426 340 354Q350 340 360 354L352 426Z" fill="url(#handMetal)" stroke="#312c24" stroke-width="1" />
+    <path d="M350 418 348 356 350 349 352 356 351 418Z" fill="#e9d7bd" opacity=".58" />
+  </g>
+  <g class="watch-hand watch-minute" transform="rotate(58 350 425)" filter="url(#handShadow)">
+    <path d="M350 427 345 284Q350 271 355 284L352 427Z" fill="url(#handMetal)" stroke="#332b22" stroke-width=".9" />
+    <path d="M350 416 349 286 350 279 351 286 351 416Z" fill="#f1e0c8" opacity=".62" />
+  </g>
+  <g class="watch-hand watch-second" transform="rotate(-12 350 425)">
+    <path d="M350 466 348.5 425 349.2 247Q350 240 350.8 247L351.5 425 350 466Z" fill="url(#secondMetal)" />
+    <circle cx="350" cy="457" r="4" fill="none" stroke="#b5502f" stroke-width="1.4" />
+  </g>
+
+  <!-- Center pin and glass reflections -->
+  <circle cx="350" cy="425" r="9" fill="url(#caseMetal)" stroke="#463224" stroke-width="1.5" />
+  <circle cx="350" cy="425" r="4" fill="#352920" />
+  <circle cx="350" cy="425" r="1.6" fill="#edc9a2" />
+  <circle cx="350" cy="425" r="211" fill="url(#glassReflection)" stroke="#fff5e4" stroke-opacity=".28" stroke-width="1.2" />
+  <path d="M209 283c37-39 76-60 116-67" stroke="#fff" stroke-opacity=".2" stroke-width="3" stroke-linecap="round" />
+  <path d="M475 575c-23 22-47 35-73 43" stroke="#fff" stroke-opacity=".1" stroke-width="2" stroke-linecap="round" />
+</svg>

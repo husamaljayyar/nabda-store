@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 32" fill="none">
+  <title>Loading</title>
+  <style>
+    .base { stroke: #b5502f; stroke-opacity: .2; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .run { stroke: #b5502f; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+           stroke-dasharray: .22 .78; stroke-dashoffset: 1; animation: run 1.4s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: 0 } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; stroke-dasharray: 1 } }
+  </style>
+  <path class="base" pathLength="1" d="M0 16H40L46 4L54 28L60 10L64 16H120" />
+  <path class="run" pathLength="1" d="M0 16H40L46 4L54 28L60 10L64 16H120" />
+</svg>

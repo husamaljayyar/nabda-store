@@ -1,0 +1,65 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
+
+test("account action remains icon-only and accessible", async () => {
+  const header = await read("components/Header.jsx");
+  assert.match(header, /aria-label="Open your Nabda account"/);
+  assert.match(header, /<span className="sr-only">Sign in or view your account<\/span>/);
+  assert.doesNotMatch(header, /<span className="hidden text-sm lg:inline">Account<\/span>/);
+});
+
+test("product cards include a separate quick-add action", async () => {
+  const card = await read("components/ProductCard.jsx");
+  assert.match(card, /QuickAddButton/);
+  assert.match(card, /<article/);
+});
+
+test("checkout exposes separate COD and card options and disables repeat submission while pending", async () => {
+  const checkout = await read("components/checkout/CheckoutForm.jsx");
+  assert.match(checkout, /value="CASH_ON_DELIVERY"/);
+  assert.match(checkout, /value="CARD"/);
+  assert.match(checkout, /disabled=\{isPending\}/);
+  assert.match(checkout, /Continue to \$\{paymentMode/);
+});
+
+test("portfolio image sync is guarded and dry-run by default", async () => {
+  const script = await read("scripts/sync-portfolio-visual-assets.mjs");
+  assert.match(script, /NODE_ENV === "production"/);
+  assert.match(script, /DEMO_MODE !== "true"/);
+  assert.match(script, /process\.argv\.includes\("--apply"\)/);
+  assert.match(script, /No prices, stock or order records were changed/);
+});
+
+test("animated Hero component and clock SVG remain untouched", async () => {
+  const hero = await read("components/home/Hero.jsx");
+  const svg = await read("public/animations/hero-watch.svg");
+  assert.match(hero, /hero-watch\.svg/);
+  assert.match(svg, /animation/i);
+  assert.match(svg, /prefers-reduced-motion/);
+});
+
+
+test("gift banner restores the original cropped editorial image treatment", async () => {
+  const banner = await read("components/home/GiftBanner.jsx");
+  assert.match(banner, /object-cover object-center/);
+  assert.match(banner, /group-hover:scale-\[1\.025\]/);
+  assert.match(banner, /bg-gradient-to-r from-\[#1b1d18\]\/10/);
+  assert.doesNotMatch(banner, /object-contain/);
+});
+
+test("search stays a standard search field without an AI-like keyboard badge", async () => {
+  const search = await read("components/header/SearchBox.jsx");
+  assert.match(search, /role=\"search\"/);
+  assert.doesNotMatch(search, /Ctrl K|isSearchShortcut|useEffect/);
+});
+
+test("form fields use restrained hover and focus states", async () => {
+  const css = await read("app/globals.css");
+  assert.match(css, /@utility field/);
+  assert.match(css, /&:hover:not\(:disabled\):not\(:focus\)/);
+  assert.match(css, /box-shadow: 0 0 0 3px rgb\(181 80 47 \/ 0\.085\)/);
+  assert.match(css, /@utility field-dark/);
+});

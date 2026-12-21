@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 40" fill="none">
+  <title>Pulse line</title>
+  <style>
+    .line { stroke: #b5502f; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+            stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 3.4s ease-in-out infinite; }
+    @keyframes draw { 0% { stroke-dashoffset: 1; opacity: 1 } 55%, 80% { stroke-dashoffset: 0; opacity: 1 } 100% { stroke-dashoffset: 0; opacity: 0 } }
+    @media (prefers-reduced-motion: reduce) { .line { animation: none; stroke-dashoffset: 0 } }
+  </style>
+  <path class="line" pathLength="1" d="M0 20H110L120 4L134 36L144 12L150 20H300" />
+</svg>

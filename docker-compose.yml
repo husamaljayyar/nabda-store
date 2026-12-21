@@ -1,0 +1,9 @@
+# AR: اختياري: قاعدة Postgres محلية للتجارب بلا حدود ولا تكلفة. ضع في .env:
+#     DATABASE_URL و DIRECT_URL = postgresql://nabda:nabda@localhost:5432/nabda
+# EN: Optional: a local Postgres for experiments, no limits, no cost. Put in .env:
+#     DATABASE_URL and DIRECT_URL = postgresql://nabda:nabda@localhost:5432/nabda
+services:
+  db:
+    image: postgres:16
+    environment: { POSTGRES_USER: nabda, POSTGRES_PASSWORD: nabda, POSTGRES_DB: nabda }
+    ports: ["5432:5432"]

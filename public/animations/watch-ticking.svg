@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 280" fill="none">
+  <title>Nabda watch with smoothly moving hands</title>
+  <defs>
+    <linearGradient id="c" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d9a888" /><stop offset=".55" stop-color="#b97d5a" /><stop offset="1" stop-color="#8f5a3c" />
+    </linearGradient>
+  </defs>
+  <style>
+    /* Use the SVG viewBox center as the pivot so the hands stay aligned at every rendered size. */
+    .sec,
+    .min,
+    .hour {
+      transform-box: view-box;
+      transform-origin: 50% 50%;
+    }
+    .sec { animation: second-hand-sweep 60s linear infinite; }
+    .min { animation: minute-hand-sweep 3600s linear infinite; }
+    .hour { animation: hour-hand-sweep 43200s linear infinite; }
+    @keyframes second-hand-sweep {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes minute-hand-sweep {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes hour-hand-sweep {
+      from { transform: rotate(305deg); }
+      to { transform: rotate(665deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sec, .min, .hour { animation: none; }
+    }
+  </style>
+  <path d="M76 0h48l4 80H72zM72 200h56l-4 80H76z" fill="#2c211b" />
+  <circle cx="100" cy="140" r="62" fill="url(#c)" />
+  <circle cx="100" cy="140" r="54" fill="#f2ede4" />
+  <g stroke="#1b1d18" stroke-linecap="round">
+    <path d="M100 92v8M100 180v8M52 140h8M140 140h8" stroke-width="3" />
+    <path d="M124 98l-4 7M148 116l-7 4M148 164l-7-4M124 182l-4-7M76 182l4-7M52 164l7-4M52 116l7 4M76 98l4 7" stroke-width="1.4" />
+  </g>
+  <text x="100" y="118" text-anchor="middle" font-size="7" letter-spacing="3" font-family="Georgia, serif" fill="#1b1d18">NABDA</text>
+  <path class="hour" d="M100 140V104" stroke="#1b1d18" stroke-width="3.5" stroke-linecap="round" />
+  <!-- Keep the original watch artwork; all three hands rotate around the dial center. -->
+  <path class="min" d="M100 144V96" stroke="#1b1d18" stroke-width="2.4" stroke-linecap="round" />
+  <path class="sec" d="M100 152V90" stroke="#b5502f" stroke-width="1.8" stroke-linecap="round" />
+  <circle cx="100" cy="140" r="3.5" fill="#b5502f" />
+</svg>

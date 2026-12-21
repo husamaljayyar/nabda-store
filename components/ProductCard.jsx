@@ -1,0 +1,53 @@
+import Image from "next/image";
+import Link from "next/link";
+import { formatPrice, specLine, tagLabel, kindLabel } from "@/lib/format";
+import QuickAddButton from "@/components/cart/QuickAddButton";
+
+// AR: بطاقة المنتج تجمع الصورة والرابط والسعر والمواصفات وزر الإضافة السريعة.
+// EN: A product card combines its image, link, price, specifications and a compact quick-add action.
+export default function ProductCard({ product }) {
+  const low = product.stock > 0 && product.stock <= 5;
+  const imagePosition = product.slug === "citrus-veil" ? "center 54%" : "center";
+
+  return (
+    <article className="group/product min-w-0">
+      <div className="relative isolate overflow-hidden rounded-[1.1rem] bg-[#e9e3d9] shadow-[inset_0_0_0_1px_rgb(27_29_24/0.035)]">
+        <Link
+          href={`/products/${product.slug}`}
+          aria-label={`${product.name}, ${formatPrice(product.price)}. View product details.`}
+          className="relative block aspect-[4/5] overflow-hidden focus-visible:outline-offset-[-4px]"
+        >
+          <Image
+            src={product.image}
+            alt={`${product.name} product photograph`}
+            fill
+            sizes="(min-width: 1280px) 22vw, (min-width: 768px) 25vw, 50vw"
+            style={{ objectPosition: imagePosition }}
+            className="object-cover transition-transform duration-700 ease-out group-hover/product:scale-[1.045] motion-reduce:transition-none"
+          />
+          <span className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#1b1d18]/20 to-transparent opacity-70" />
+          {product.tag && (
+            <span className="absolute start-3 top-3 rounded-full border border-white/40 bg-paper/90 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-ink shadow-sm backdrop-blur-sm">
+              {tagLabel[product.tag] ?? product.tag}
+            </span>
+          )}
+        </Link>
+        <div className="absolute bottom-3 end-3 z-10">
+          <QuickAddButton item={product} />
+        </div>
+      </div>
+
+      <div className="mt-3.5 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1.5">
+        <div className="min-w-0">
+          <p className="text-[9px] font-semibold uppercase tracking-[0.17em] text-muted">Nabda <span className="mx-1 text-line">/</span> {kindLabel[product.kind]}</p>
+          <Link href={`/products/${product.slug}`} className="mt-1 block truncate font-display text-[1.12rem] leading-tight tracking-[-0.015em] transition-colors hover:text-pulse focus-visible:text-pulse">
+            {product.name}
+          </Link>
+        </div>
+        <p className="pt-3 text-[13px] font-semibold tabular-nums tracking-tight text-ink">{formatPrice(product.price)}</p>
+        <p className="col-span-2 text-[11px] leading-5 text-muted">{specLine(product)}</p>
+        {low && <p className="col-span-2 mt-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-pulse">Only {product.stock} left</p>}
+      </div>
+    </article>
+  );
+}

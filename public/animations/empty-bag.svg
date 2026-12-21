@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <title>Empty bag</title>
+  <style>
+    .bag { animation: float 3.2s ease-in-out infinite; }
+    .shadow { fill: #1b1d18; opacity: .12; transform-origin: 60px 108px; animation: shadow 3.2s ease-in-out infinite; }
+    @keyframes float { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+    @keyframes shadow { 0%, 100% { transform: scaleX(1) } 50% { transform: scaleX(.85) } }
+    @media (prefers-reduced-motion: reduce) { .bag, .shadow { animation: none } }
+  </style>
+  <ellipse class="shadow" cx="60" cy="108" rx="30" ry="4" />
+  <g class="bag" stroke="#1b1d18" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 40h64l-5 56H33L28 40z" fill="#e3d9c6" />
+    <path d="M45 40V32a15 15 0 0130 0v8" />
+    <path d="M52 66h16" stroke="#b5502f" />
+  </g>
+</svg>

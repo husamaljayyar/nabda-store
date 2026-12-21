@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Authorize.Net iframe communicator</title>
+  </head>
+  <body>
+    <script>
+      (function () {
+        "use strict";
+
+        var allowedOrigins = new Set([
+          "https://test.authorize.net",
+          "https://accept.authorize.net"
+        ]);
+
+        function relay(message) {
+          var host = window.parent && window.parent.parent;
+          var callback = host && host.AuthorizeNetIFrame && host.AuthorizeNetIFrame.onReceiveCommunication;
+          if (typeof callback === "function") callback(message);
+        }
+
+        function receiveMessage(event) {
+          if (
+            !event
+            || event.source !== window.parent
+            || !allowedOrigins.has(event.origin)
+            || typeof event.data !== "string"
+          ) return;
+          relay(event.data);
+        }
+
+        window.addEventListener("message", receiveMessage, false);
+
+        if (window.location.hash && window.location.hash.length > 1) {
+          try {
+            relay(decodeURIComponent(window.location.hash.substring(1)));
+          } catch {
+            // Ignore malformed fragments; live messages are handled above.
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

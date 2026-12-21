@@ -1,0 +1,52 @@
+{
+  "name": "nabda-store",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "test": "node --conditions=react-server --test",
+    "start": "next start",
+    "postinstall": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "db:seed": "node prisma/seed.mjs",
+    "db:reset": "prisma migrate reset --force && npm run db:seed",
+    "db:studio": "prisma studio",
+    "owner:promote": "node scripts/promote-owner.mjs",
+    "payments:webhook:register": "node scripts/register-authorize-net-webhook.mjs",
+    "payments:check-credentials": "node scripts/check-authorize-net-credentials.mjs",
+    "db:update-portfolio-prices": "node scripts/update-portfolio-prices.mjs",
+    "owner:transfer": "node scripts/transfer-owner.mjs",
+    "db:sync-portfolio-images": "node scripts/sync-portfolio-visual-assets.mjs",
+    "images:cleanup": "node scripts/cleanup-product-image-assets.mjs",
+    "images:assets:register": "node scripts/register-existing-product-image-assets.mjs",
+    "images:migration:dry-run": "node scripts/plan-product-image-migration.mjs"
+  },
+  "dependencies": {
+    "@prisma/adapter-neon": "^7.10.1",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "dotenv": "^18.0.10",
+    "next": "^16.4.6",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7",
+    "@vercel/blob": "2.8.2",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.0",
+    "prisma": "^7.10.1",
+    "tailwindcss": "^4.0.0"
+  },
+  "allowScripts": {
+    "prisma@7.10.1": true,
+    "@prisma/engines@7.10.1": true
+  }
+}
