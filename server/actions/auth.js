@@ -66,12 +66,11 @@ export async function signIn(_previousState, formData) {
   if (!parsed.success) {
     return invalidForm(parsed.error, { email: values.email });
   }
-  if (!isDemoEmailAllowed(parsed.data.email)) {
-    return { message: "This portfolio demo account is disabled outside DEMO_MODE. Use the real account email issued by the store owner.", values: { email: values.email } };
-  }
-
+  // AR: نتحقق من بيانات الحساب أولاً، ثم نمنع حسابات العرض في الإنتاج.
+  // EN: Verify credentials first, then reject demo identities outside demo mode.
+  // Return the same generic error for both cases to avoid exposing account/demo status.
   const user = await authenticateAccount(parsed.data);
-  if (!user) {
+  if (!user || !isDemoEmailAllowed(parsed.data.email)) {
     return { message: "Email or password is incorrect.", values: { email: values.email } };
   }
   await startSession(user.id);
