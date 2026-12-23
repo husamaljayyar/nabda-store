@@ -23,7 +23,7 @@ export const images = {
   sections: {
     heroFragrances: "https://images.pexels.com/photos/8361545/pexels-photo-8361545.jpeg?auto=compress&cs=tinysrgb&w=1600",
     heroGifts: "/images/hero-gifts.webp",
-    heroFragrancesTile: "https://images.pexels.com/photos/8361526/pexels-photo-8361526.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    heroFragrancesTile: "/images/hero-fragrances-tile.webp",
     heroGiftsTile: "/images/hero-gifts-tile.webp",
     // Neutral beige gift flat-lay with no visible third-party brand.
     giftBanner: "https://images.pexels.com/photos/5485173/pexels-photo-5485173.jpeg?auto=compress&cs=tinysrgb&w=1600",
