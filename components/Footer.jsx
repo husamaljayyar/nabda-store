@@ -19,7 +19,7 @@ export default function Footer() {
       }}
     >
       <div className="wrap grid gap-12 py-16 md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.55fr)] md:gap-10 lg:gap-16 lg:py-20">
-        <div className="md:border-e md:border-paper/15 md:pe-9 lg:pe-14">
+        <div className="md:pe-9 lg:pe-14">
           <Wordmark className="items-start [&>span:first-child]:text-[2.7rem]" />
           <p className="mt-5 max-w-sm text-[13px] leading-7 text-paper/65">
             {footer.about}
@@ -39,10 +39,10 @@ export default function Footer() {
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 sm:gap-x-6">
           {footer.columns.map((column) => (
             <div key={column.title} className="min-w-0">
-              <p className="border-b border-paper/10 pb-3 text-[13px] font-semibold tracking-wide text-pulse-soft">
+              <p className="text-[13px] font-semibold tracking-wide text-pulse-soft">
                 {column.title}
               </p>
-              <ul className="mt-4 space-y-3 text-[13px] leading-5 text-paper/68">
+              <ul className="mt-5 space-y-3 text-[13px] leading-5 text-paper/70">
                 {column.links.map((item) => (
                   <li key={item.label}>
                     <Link
