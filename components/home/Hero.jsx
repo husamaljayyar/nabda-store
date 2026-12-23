@@ -86,9 +86,17 @@ export default async function Hero() {
                 className="object-cover transition duration-700 group-hover:scale-[1.035]"
               />
             </span>
-            <span className="absolute inset-x-0 bottom-0 z-10 block bg-gradient-to-t from-ink/95 via-ink/75 to-transparent px-4 pb-4 pt-14 sm:px-5">
-              <span className="block text-[10px] uppercase tracking-[0.16em] text-pulse-soft">{t.note}</span>
-              <span className="mt-1 block font-display text-xl sm:text-2xl">{t.title}</span>
+            <span className="absolute inset-x-0 bottom-0 z-10 block bg-gradient-to-t from-ink/95 via-ink/70 to-transparent px-5 pb-5 pt-24 sm:px-6 sm:pb-6">
+              <span className="inline-flex items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.22em] text-pulse-soft">
+                <span aria-hidden="true" className="h-px w-5 bg-pulse-soft" />
+                {t.eyebrow ?? t.note}
+              </span>
+              <span className="mt-2 block font-display text-[1.8rem] leading-[1.02] tracking-tight sm:text-[2.15rem]">{t.title}</span>
+              {t.description && (
+                <span className="mt-2 block max-w-[18rem] text-[11px] leading-5 text-paper/80 sm:text-xs">
+                  {t.description}
+                </span>
+              )}
             </span>
           </Link>
         ))}
