@@ -1,25 +1,20 @@
+import Image from "next/image";
 import Link from "next/link";
 import { footer, newsletter, trust } from "@/data/site";
+import { images } from "@/data/images";
 import { linkHref } from "@/lib/format";
 import Wordmark from "@/components/Wordmark";
 import NewsletterForm from "@/components/NewsletterForm";
 
-// AR: تذييل داكن تحريري؛ عمود علامة ونشرة واسع وثلاثة أعمدة روابط مستقلة.
-// EN: Editorial dark footer with a spacious brand/newsletter column and three clear link columns.
+// AR: تذييل داكن بأعمدة الروابط وصورة ورشة موجودة في المشروع، مع الحفاظ على النموذج والروابط.
+// EN: Dark editorial footer with the existing workshop photograph, while preserving newsletter and navigation.
 export default function Footer() {
   const concierge = trust.find((item) => item.title === "Concierge");
 
   return (
-    <footer
-      className="relative isolate overflow-hidden bg-ink text-paper"
-      style={{
-        backgroundImage:
-          "radial-gradient(ellipse 46rem 25rem at 78% 0%, rgb(227 217 198 / 0.07), transparent 72%), linear-gradient(135deg, transparent 43%, rgb(255 255 255 / 0.018) 50%, transparent 57%)",
-        backgroundSize: "auto, 240px 240px",
-      }}
-    >
-      <div className="wrap grid gap-12 py-16 md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.55fr)] md:gap-10 lg:gap-16 lg:py-20">
-        <div className="md:pe-9 lg:pe-14">
+    <footer className="bg-ink text-paper">
+      <div className="wrap grid gap-x-8 gap-y-12 py-16 md:grid-cols-2 xl:grid-cols-[minmax(0,1.55fr)_minmax(0,.68fr)_minmax(0,.78fr)_minmax(0,.78fr)_minmax(0,1.05fr)] xl:gap-x-7 xl:py-20">
+        <div className="min-w-0">
           <Wordmark className="items-start [&>span:first-child]:text-[2.7rem]" />
           <p className="mt-5 max-w-sm text-[13px] leading-7 text-paper/65">
             {footer.about}
@@ -36,33 +31,41 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 sm:gap-x-6">
-          {footer.columns.map((column) => (
-            <div key={column.title} className="min-w-0">
-              <p className="text-[13px] font-semibold tracking-wide text-pulse-soft">
-                {column.title}
+        {footer.columns.map((column) => (
+          <div key={column.title} className="min-w-0 pt-1">
+            <p className="text-[13px] font-semibold tracking-wide text-pulse-soft">
+              {column.title}
+            </p>
+            <ul className="mt-5 space-y-3 text-[13px] leading-5 text-paper/70">
+              {column.links.map((item) => (
+                <li key={item.label}>
+                  <Link
+                    href={linkHref(item)}
+                    className="transition-colors duration-200 hover:text-paper"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            {column.title === "Help" && concierge && (
+              <p className="mt-7 text-[12px] leading-6 text-paper/60">
+                {concierge.title}
+                <br />
+                <span className="text-paper/45">{concierge.text}</span>
               </p>
-              <ul className="mt-5 space-y-3 text-[13px] leading-5 text-paper/70">
-                {column.links.map((item) => (
-                  <li key={item.label}>
-                    <Link
-                      href={linkHref(item)}
-                      className="transition-colors duration-200 hover:text-paper"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              {column.title === "Help" && concierge && (
-                <p className="mt-7 text-[12px] leading-6 text-paper/60">
-                  {concierge.title}
-                  <br />
-                  <span className="text-paper/45">{concierge.text}</span>
-                </p>
-              )}
-            </div>
-          ))}
+            )}
+          </div>
+        ))}
+
+        <div className="relative min-h-[220px] overflow-hidden rounded-lg border border-paper/10 md:col-span-2 xl:col-span-1 xl:min-h-[270px]">
+          <Image
+            src={images.sections.atelier}
+            alt="A watchmaker inspecting a mechanical watch movement with precision tools"
+            fill
+            sizes="(min-width: 1280px) 18vw, (min-width: 768px) 90vw, 100vw"
+            className="object-cover object-[44%_50%]"
+          />
         </div>
       </div>
 
