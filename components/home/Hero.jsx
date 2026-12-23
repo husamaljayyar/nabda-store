@@ -74,6 +74,7 @@ export default async function Hero() {
           <Link
             key={t.title}
             href={linkHref(t)}
+            aria-label={`${t.title}. ${t.description}. ${t.action}`}
             className="group relative isolate flex min-h-56 overflow-hidden rounded-[1.1rem] border border-line/70 bg-ink text-paper shadow-[0_12px_32px_rgb(27_29_24/0.09)] lg:min-h-0"
           >
             <span className="absolute inset-0">
@@ -83,20 +84,25 @@ export default async function Hero() {
                 fill
                 sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                 style={{ objectPosition: t.imagePosition }}
-                className="object-cover transition duration-700 group-hover:scale-[1.035]"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045]"
               />
             </span>
-            <span className="absolute inset-x-0 bottom-0 z-10 block bg-gradient-to-t from-ink/95 via-ink/70 to-transparent px-5 pb-5 pt-24 sm:px-6 sm:pb-6">
-              <span className="inline-flex items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.22em] text-pulse-soft">
-                <span aria-hidden="true" className="h-px w-5 bg-pulse-soft" />
+            <span aria-hidden="true" className="absolute inset-0 z-[1] bg-gradient-to-t from-[#171915]/95 via-[#171915]/42 to-[#171915]/5" />
+            <span className="absolute inset-x-0 bottom-0 z-10 block px-5 pb-5 pt-24 sm:px-6 sm:pb-6 sm:pt-28">
+              <span className="inline-flex items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.22em] text-[#e6a17f]">
+                <span aria-hidden="true" className="h-px w-5 bg-[#e6a17f]" />
                 {t.eyebrow ?? t.note}
               </span>
-              <span className="mt-2 block font-display text-[1.8rem] leading-[1.02] tracking-tight sm:text-[2.15rem]">{t.title}</span>
-              {t.description && (
-                <span className="mt-2 block max-w-[18rem] text-[11px] leading-5 text-paper/80 sm:text-xs">
-                  {t.description}
-                </span>
-              )}
+              <span className="mt-2 block font-display text-[1.95rem] leading-[1.02] tracking-tight sm:text-[2.35rem]">{t.title}</span>
+              <span className="mt-2 block max-w-[19rem] text-[11px] leading-5 text-paper/85 sm:text-xs">
+                {t.description}
+              </span>
+              <span className="mt-4 inline-flex items-center gap-3 rounded-full border border-paper/45 bg-paper/10 px-4 py-2 text-[10px] font-semibold tracking-wide text-paper backdrop-blur-sm transition duration-200 group-hover:border-paper group-hover:bg-paper group-hover:text-ink">
+                {t.action}
+                <svg viewBox="0 0 24 24" className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </span>
             </span>
           </Link>
         ))}
