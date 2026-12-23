@@ -1,5 +1,5 @@
-// AR: يزامن صور منتجين تجريبيين فقط مع سجل الصور المركزي. افتراضياً يعرض التغييرات دون تنفيذها.
-// EN: Syncs only two demo-product image references with the central registry. Dry-run is the default.
+// AR: يزامن مراجع صور المنتجات التجريبية المحددة مع السجل المركزي. افتراضياً يعرض التغييرات دون تنفيذها.
+// EN: Syncs selected demo-product image references with the central registry. Dry-run is the default.
 import { config as loadEnv } from "dotenv";
 import { createPrismaClient } from "../server/prisma-client.js";
 import { images } from "../data/images.js";
@@ -12,6 +12,9 @@ loadEnv({ path: ".env.local", override: true });
 const ASSET_OVERRIDES = {
   "citrus-veil": images.products["citrus-veil"],
   "heritage-automatic": images.products["heritage-automatic"],
+  "oud-sunset": images.products["oud-sunset"],
+  "solstice-field": images.products["solstice-field"],
+  "horizon-auto": images.products["horizon-auto"],
 };
 const apply = process.argv.includes("--apply");
 
@@ -48,7 +51,7 @@ try {
     }
   }
 
-  if (!apply) console.log("Dry run only. Re-run with --apply to update the two portfolio image URLs.");
+  if (!apply) console.log("Dry run only. Re-run with --apply to update the five portfolio image URLs.");
   else console.log("Portfolio image references synced. No prices, stock or order records were changed.");
 } finally {
   await db.$disconnect();
