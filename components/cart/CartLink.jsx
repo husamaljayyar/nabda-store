@@ -2,8 +2,8 @@
 import Link from "next/link";
 import { useCart } from "@/components/cart/CartProvider";
 
-// AR: رابط السلة يشارك زر الحساب نفس الارتفاع والخلفية والحدود وحالة المرور.
-// EN: The cart link shares the account control's height, surface, border, and hover treatment.
+// AR: دائرة داخلية بلون الرمل تربط أيقونة السلة بصرياً بدائرة الأحرف في زر الحساب.
+// EN: The inner sand circle visually ties the cart icon to the initials circle in the account control.
 export default function CartLink() {
   const { totals, hydrated } = useCart();
   const count = hydrated ? totals.count : 0;
@@ -15,7 +15,7 @@ export default function CartLink() {
       title="Shopping bag"
       className="group relative inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-line bg-white/70 text-ink shadow-[0_1px_2px_rgb(27_29_24/0.04)] transition duration-200 hover:border-ink hover:bg-sand/60 focus-visible:outline-offset-4"
     >
-      <span className="relative inline-flex">
+      <span className="relative grid size-9 place-items-center rounded-full bg-sand ring-1 ring-inset ring-line transition-colors duration-200 group-hover:bg-white/80">
         <svg
           viewBox="0 0 24 24"
           className="size-[19px] transition-transform duration-200 group-hover:scale-105"
