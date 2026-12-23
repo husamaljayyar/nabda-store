@@ -8,7 +8,7 @@ export default function CartLink() {
   const { totals, hydrated } = useCart();
   const count = hydrated ? totals.count : 0;
   return (
-    <Link href="/cart" aria-label={count ? `Shopping bag, ${count} items` : "Shopping bag"} className="group relative inline-flex size-11 items-center justify-center rounded-full border border-line bg-white/55 text-ink shadow-[0_1px_2px_rgb(27_29_24/0.04)] transition duration-200 hover:border-ink hover:bg-ink hover:text-paper focus-visible:outline-offset-4">
+    <Link href="/cart" aria-label={count ? `Shopping bag, ${count} items` : "Shopping bag"} className="group relative inline-flex size-11 items-center justify-center rounded-full border border-line bg-white/55 text-ink shadow-[0_1px_2px_rgb(27_29_24/0.04)] transition duration-200 hover:border-ink hover:bg-sand/60 focus-visible:outline-offset-4">
       <span className="relative">
         <svg viewBox="0 0 24 24" className="size-[19px] transition-transform duration-200 group-hover:scale-105" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M5 8h14l-1 12H6L5 8z" /><path d="M9 8V6a3 3 0 016 0v2" />
