@@ -9,13 +9,15 @@ import Wordmark from "@/components/Wordmark";
 import SearchBox from "@/components/header/SearchBox";
 import MobileMenu from "@/components/header/MobileMenu";
 import CartLink from "@/components/cart/CartLink";
+import AccountAvatar from "@/components/header/AccountAvatar";
+import { getCurrentUser } from "@/server/queries/auth";
 
 // AR: Server Component async: يجهّز بيانات البحث وقوائم المنتجات المميزة قبل أن يصل HTML إلى المتصفح.
 //     المكوّنان التفاعليان (SearchBox وMobileMenu) فقط هما "use client".
 // EN: async Server Component: prepares the search data and featured products before the HTML reaches the browser.
 //     Only the two interactive pieces (SearchBox and MobileMenu) are "use client".
 export default async function Header() {
-  const all = await getProducts();
+  const [all, user] = await Promise.all([getProducts(), getCurrentUser()]);
   const searchItems = all.map((p) => ({ slug: p.slug, name: p.name, image: p.image, price: formatPrice(p.price), kind: kindLabel[p.kind], text: searchText(p) }));
 
   // AR: نحلّ المنتجات المميزة لكل قائمة كبيرة. EN: Resolve the featured products for each large menu.
@@ -44,18 +46,7 @@ export default async function Header() {
         {/* AR: order-last على الموبايل يضع البحث في سطر مستقل تحت الشعار. EN: order-last on mobile puts search on its own row under the logo. */}
         <div className="order-last w-full lg:order-none lg:flex lg:flex-1 lg:justify-center"><SearchBox items={searchItems} /></div>
         <div className="ms-auto flex items-center gap-2 lg:ms-0">
-          <Link
-            href="/account"
-            aria-label="Open your Nabda account"
-            title="Your account"
-            className="group inline-flex size-11 items-center justify-center rounded-full border border-line bg-white/55 text-ink shadow-[0_1px_2px_rgb(27_29_24/0.04)] transition duration-200 hover:border-ink hover:bg-ink hover:text-paper focus-visible:outline-offset-4"
-          >
-            <svg viewBox="0 0 24 24" className="size-[19px] transition-transform duration-200 group-hover:scale-105" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <circle cx="12" cy="8" r="3.35" />
-              <path d="M5.2 19.4c.8-3.15 3.15-4.8 6.8-4.8s6 1.65 6.8 4.8" />
-            </svg>
-            <span className="sr-only">Sign in or view your account</span>
-          </Link>
+          <AccountAvatar user={user} />
           <CartLink />
         </div>
       </div>
