@@ -1,6 +1,6 @@
 # Nabda Store — image map (2026)
 
-This file is the single download checklist for all photography used by the storefront. The photos are real stock photographs from Pexels, not AI-generated images. They are visual direction for this portfolio build; before a real store starts selling, replace every product photo with a photo of the exact item actually shipped.
+This file is the single download checklist for all photography used by the storefront. The image library combines free Pexels stock photographs with a small number of original generated still-life visuals made for Nabda's demo catalog. They are visual direction for this portfolio build; before a real store starts selling, replace every product photo with a photo of the exact item actually shipped.
 
 ## Download and optimize
 
@@ -21,7 +21,7 @@ Pexels source pages include the download and license details: https://www.pexels
 | `public/images/products/white-musk.webp` | Light fragrance with soft floral styling | [Pexels](https://www.pexels.com/photo/perfume-bottle-on-a-white-surface-surrounded-by-dried-flowers-7796498/) | https://images.pexels.com/photos/7796498/pexels-photo-7796498.jpeg?auto=compress&cs=tinysrgb&w=900 |
 | `public/images/products/night-jasmine.webp` | Minimal perfume bottle on a pale pedestal | [Pexels](https://www.pexels.com/photo/a-perfume-bottle-over-a-white-box-7670683/) | https://images.pexels.com/photos/7670683/pexels-photo-7670683.jpeg?auto=compress&cs=tinysrgb&w=900 |
 | `public/images/products/cedar-studio.webp` | Bottle on warm wood, for woody notes | [Pexels](https://www.pexels.com/photo/minimalist-perfume-bottle-on-wooden-table-31797988/) | https://images.pexels.com/photos/31797988/pexels-photo-31797988.jpeg?auto=compress&cs=tinysrgb&w=900 |
-| `public/images/products/citrus-veil.webp` | Clear fragrance bottle with reflective light | [Pexels](https://www.pexels.com/photo/close-up-of-a-bottle-of-perfume-7364095/) | https://images.pexels.com/photos/7364095/pexels-photo-7364095.jpeg?auto=compress&cs=tinysrgb&w=900 |
+| `public/images/products/citrus-veil.webp` | Blank-label clear perfume bottle with lime, citrus peel and soft stone styling | Original Nabda demo visual (generated, no third-party branding) | Local WebP asset |
 | `public/images/products/monolith-38.webp` | Close, prominent portrait watch with a cream dial, warm metal case and brown leather strap against warm wood | [Pexels — Max Avans](https://www.pexels.com/photo/round-gold-analog-watch-with-brown-leather-strap-5058216/) | https://images.pexels.com/photos/5058216/pexels-photo-5058216.jpeg?auto=compress&cs=tinysrgb&w=1200 |
 | `public/images/products/solstice-field.webp` | Upright field-style watch with a light dial and brown leather strap against a dark neutral background; the product card uses a focused crop | [Pexels — Amaan Mustafa](https://www.pexels.com/photo/an-analog-wristwatch-with-brown-leather-strap-6349111/) | https://images.pexels.com/photos/6349111/pexels-photo-6349111.jpeg?auto=compress&cs=tinysrgb&w=1200 |
 | `public/images/products/horizon-auto.webp` | Steel automatic watch detail | [Pexels](https://www.pexels.com/photo/close-up-of-a-silver-wrist-watch-12835319/) | https://images.pexels.com/photos/12835319/pexels-photo-12835319.jpeg?auto=compress&cs=tinysrgb&w=900 |
@@ -95,3 +95,8 @@ These image sources replace the unrelated branded/duplicate product photos in th
   Direct image: https://images.pexels.com/photos/5485173/pexels-photo-5485173.jpeg?auto=compress&cs=tinysrgb&w=1600
 - Journal fragrance: https://www.pexels.com/photo/a-close-up-shot-of-a-person-holding-a-bottle-of-perfume-6801188/
   Direct image: https://images.pexels.com/photos/6801188/pexels-photo-6801188.jpeg?auto=compress&cs=tinysrgb&w=1200
+
+
+## Featured products refresh — December 23, 2026
+
+The **Citrus Veil** demo card now uses the local `public/images/products/citrus-veil.webp` still life (blank label, lime and citrus peel, neutral stone styling). **Heritage Automatic** now resolves to the brand-neutral silver mesh-band Pexels photo 25482574, credited to Márcio Carvalho and free under the Pexels licence. These are demo presentation images, not proof of the exact goods a merchant ships. Replace them with owned SKU photographs before accepting live orders.

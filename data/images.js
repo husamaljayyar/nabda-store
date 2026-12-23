@@ -11,7 +11,7 @@ export const images = {
     "night-jasmine": "/images/products/night-jasmine.webp",
     "cedar-studio": "/images/products/cedar-studio.webp",
     // Blank-label sandy perfume still life; replaces a bottle carrying an unrelated brand.
-    "citrus-veil": "https://images.pexels.com/photos/8361544/pexels-photo-8361544.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "citrus-veil": "/images/products/citrus-veil.webp",
     "monolith-38": "/images/products/monolith-38.webp",
     "solstice-field": "https://images.pexels.com/photos/29298231/pexels-photo-29298231.jpeg?auto=compress&cs=tinysrgb&w=1200",
     "horizon-auto": "https://images.pexels.com/photos/20564458/pexels-photo-20564458.png?auto=compress&cs=tinysrgb&w=1200",

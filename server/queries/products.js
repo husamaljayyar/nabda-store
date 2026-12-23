@@ -27,6 +27,8 @@ const DEMO_IMAGE_OVERRIDES = Object.freeze({
   "oud-sunset": images.products["oud-sunset"],
   "solstice-field": images.products["solstice-field"],
   "horizon-auto": images.products["horizon-auto"],
+  "citrus-veil": images.products["citrus-veil"],
+  "heritage-automatic": images.products["heritage-automatic"],
 });
 
 const toProduct = (row) => ({
