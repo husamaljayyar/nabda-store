@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { getRoleLabel } from "@/lib/rbac";
 
-// Short, role-specific marks make the six staff identities distinct even when
-// their display names share the same first letter.
 const ROLE_MARKS = Object.freeze({
   STORE_OWNER: "OW",
   ADMIN: "AD",
@@ -13,7 +11,7 @@ const ROLE_MARKS = Object.freeze({
 });
 
 function getNameMark(name) {
-  const parts = String(name ?? "").trim().split(/\\s+/).filter(Boolean);
+  const parts = String(name ?? "").trim().split(/\s+/).filter(Boolean);
   if (!parts.length) return "AC";
 
   const initials = parts.length > 1
