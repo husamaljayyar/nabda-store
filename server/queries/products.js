@@ -7,6 +7,7 @@
 import "server-only";
 import { db } from "@/server/db";
 import { kindLabel } from "@/lib/format";
+import { images } from "@/data/images";
 
 // AR: ترتيب الفرز بصيغة Prisma: orderBy يأخذ { الحقل: "asc" | "desc" }، والمصفوفة تعني: إن تساوى الأول فبالثاني.
 // EN: Sort order in Prisma form: orderBy takes { field: "asc" | "desc" }; an array means "if tied, use the next one".
@@ -20,7 +21,22 @@ const SORTS = {
 //     (النصوص تعبر من Server Component إلى Client Component بلا مشاكل).
 // EN: DB row → the shape the UI expects. The only difference: createdAt arrives as a Date, so we turn it into an ISO string
 //     (plain strings cross from Server Components to Client Components without trouble).
-const toProduct = (row) => ({ ...row, price: Number(row.price), createdAt: row.createdAt.toISOString() });
+// These three demo catalog entries used photos with unrelated visible branding.
+// Keep the override presentation-only: no product, stock, price, or order data is written.
+const DEMO_IMAGE_OVERRIDES = Object.freeze({
+  "oud-sunset": images.products["oud-sunset"],
+  "solstice-field": images.products["solstice-field"],
+  "horizon-auto": images.products["horizon-auto"],
+});
+
+const toProduct = (row) => ({
+  ...row,
+  image: process.env.DEMO_MODE === "true"
+    ? DEMO_IMAGE_OVERRIDES[row.slug] ?? row.image
+    : row.image,
+  price: Number(row.price),
+  createdAt: row.createdAt.toISOString(),
+});
 
 const same = (a, b) => String(a ?? "").toLowerCase() === String(b).toLowerCase();
 
