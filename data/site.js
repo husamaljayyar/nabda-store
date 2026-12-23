@@ -91,7 +91,7 @@ export const hero = {
   secondary: { label: "Shop fragrances", params: { kind: "PERFUME" } },
   featuredSlug: "monolith-38",
   tiles: [
-    { title: "Fragrances", note: "Small-batch compositions", params: { kind: "PERFUME" }, image: images.sections.heroFragrancesTile, imagePosition: "34% 42%" },
+    { title: "Fragrances", note: "Small-batch compositions", params: { kind: "PERFUME" }, image: images.sections.heroFragrancesTile, imagePosition: "50% 50%" },
     { title: "Gifts under $250", note: "Everything at or below $250", params: { max: 250 }, image: images.sections.heroGiftsTile, imagePosition: "50% 48%" },
   ],
 };
