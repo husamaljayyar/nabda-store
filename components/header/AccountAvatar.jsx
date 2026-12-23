@@ -28,7 +28,7 @@ export default function AccountAvatar({ user }) {
         href="/account"
         aria-label="Sign in or view your account"
         title="Your account"
-        className="group inline-flex size-11 items-center justify-center rounded-full border border-line bg-white/55 text-ink shadow-[0_1px_2px_rgb(27_29_24/0.04)] transition duration-200 hover:border-ink hover:bg-ink hover:text-paper focus-visible:outline-offset-4"
+        className="group inline-flex size-11 items-center justify-center rounded-full border border-line bg-white/55 text-ink shadow-[0_1px_2px_rgb(27_29_24/0.04)] transition duration-200 hover:border-ink hover:bg-sand/60 hover:text-ink focus-visible:outline-offset-4"
       >
         <svg viewBox="0 0 24 24" className="size-[19px] transition-transform duration-200 group-hover:scale-105" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <circle cx="12" cy="8" r="3.35" />
