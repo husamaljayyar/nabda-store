@@ -149,7 +149,7 @@ export const lowStock = {
 // AR: لوحتان للتصفح بخاصية. الخيارات تُقرأ من المنتجات الموجودة (getFacet).
 // EN: Two panels for browsing by attribute. The options are read from the products that exist (getFacet).
 export const shopBy = [
-  { title: "Find a fragrance by family", text: "Pick the character you like and see what we make in it.", kind: "PERFUME", facet: "family", image: images.sections.fragranceFamilies },
+  { title: "Find a fragrance by family", text: "Pick the character you like and see what we make in it.", kind: "PERFUME", facet: "family", image: images.sections.heroFragrancesTile },
   { title: "Find a watch by movement", text: "Automatic winds from the motion of your wrist. Quartz keeps time on a battery.", kind: "WATCH", facet: "movement", image: images.sections.atelier },
 ];
 
