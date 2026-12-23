@@ -26,7 +26,7 @@ export default async function Hero() {
 
   return (
     <section className="wrap grid gap-4 pt-4 lg:grid-cols-[2fr_1fr] lg:pt-6">
-      <div className="overflow-hidden rounded-sm bg-ink text-paper">
+      <div className="overflow-hidden rounded-[1.1rem] border border-ink/10 bg-[radial-gradient(ellipse_at_76%_42%,_#46372a_0%,_#29251f_48%,_#1b1d18_100%)] text-paper shadow-[0_16px_42px_rgb(27_29_24/0.09)]">
         <div className="grid h-full items-center gap-8 p-6 sm:p-8 md:grid-cols-[1.05fr_0.95fr] md:p-10">
           <div>
             <p className="text-xs uppercase tracking-[0.18em] text-pulse-soft">{hero.label}</p>
@@ -74,7 +74,7 @@ export default async function Hero() {
           <Link
             key={t.title}
             href={linkHref(t)}
-            className="group relative isolate flex min-h-56 overflow-hidden rounded-sm bg-ink text-paper lg:min-h-0"
+            className="group relative isolate flex min-h-56 overflow-hidden rounded-[1.1rem] border border-line/70 bg-ink text-paper shadow-[0_12px_32px_rgb(27_29_24/0.09)] lg:min-h-0"
           >
             <span className="absolute inset-0">
               <Image
