@@ -13,7 +13,7 @@ const ROLE_MARKS = Object.freeze({
 });
 
 function getNameMark(name) {
-  const parts = String(name ?? "").trim().split(/\s+/).filter(Boolean);
+  const parts = String(name ?? "").trim().split(/\\s+/).filter(Boolean);
   if (!parts.length) return "AC";
 
   const initials = parts.length > 1
@@ -30,7 +30,7 @@ export default function AccountAvatar({ user }) {
         href="/account"
         aria-label="Sign in or view your account"
         title="Your account"
-        className="group inline-flex size-11 items-center justify-center rounded-full border border-line bg-white/55 text-ink shadow-[0_1px_2px_rgb(27_29_24/0.04)] transition duration-200 hover:border-ink hover:bg-ink hover:text-paper focus-visible:outline-offset-4"
+        className="group inline-flex size-11 items-center justify-center rounded-2xl border border-line bg-white/55 text-ink shadow-[0_1px_2px_rgb(27_29_24/0.04)] transition duration-200 hover:border-ink hover:bg-ink hover:text-paper focus-visible:outline-offset-4"
       >
         <svg viewBox="0 0 24 24" className="size-[19px] transition-transform duration-200 group-hover:scale-105" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <circle cx="12" cy="8" r="3.35" />
@@ -48,7 +48,7 @@ export default function AccountAvatar({ user }) {
       href="/account"
       aria-label={`Signed in as ${user.name}, ${roleLabel}. Open your account`}
       title={`${user.name} · ${roleLabel}`}
-      className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-white/70 py-1 ps-1 pe-1.5 text-ink shadow-[0_1px_2px_rgb(27_29_24/0.04)] transition duration-200 hover:border-ink hover:bg-sand/60 focus-visible:outline-offset-4 sm:pe-3"
+      className="group inline-flex min-h-11 items-center gap-2 rounded-2xl border border-line bg-white/70 py-1 ps-1 pe-1.5 text-ink shadow-[0_1px_2px_rgb(27_29_24/0.04)] transition duration-200 hover:border-ink hover:bg-ink hover:text-paper focus-visible:outline-offset-4 sm:pe-3"
     >
       <span
         aria-hidden="true"
@@ -58,7 +58,7 @@ export default function AccountAvatar({ user }) {
       </span>
       <span className="hidden min-w-0 flex-col items-start pe-1 text-start sm:flex">
         <span className="max-w-28 truncate text-xs font-semibold leading-4">{user.name}</span>
-        <span className="max-w-28 truncate text-[10px] leading-3 text-muted">{roleLabel}</span>
+        <span className="max-w-28 truncate text-[10px] leading-3 text-muted transition-colors duration-200 group-hover:text-paper/75">{roleLabel}</span>
       </span>
     </Link>
   );
