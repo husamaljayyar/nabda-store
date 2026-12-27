@@ -90,7 +90,7 @@ export default function CartView() {
           <ShippingBar totals={totals} />
           <OrderTotals totals={totals} />
           <Link href="/checkout" className="btn btn-dark w-full">Checkout</Link>
-          <Link href="/shop" className="block text-center text-sm underline underline-offset-4 transition hover:text-pulse">Continue shopping</Link>
+          <Link href="/shop" className="inline-flex min-h-11 w-full items-center justify-center text-sm underline underline-offset-4 transition hover:text-pulse">Continue shopping</Link>
         </aside>
       </div>
     </>

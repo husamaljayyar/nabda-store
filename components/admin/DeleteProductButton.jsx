@@ -12,7 +12,7 @@ export default function DeleteProductButton({ productId }) {
   return (
     <div className="flex items-center gap-2">
       <form action={formAction} onSubmit={(event) => { if (!window.confirm("Delete this product? This cannot be undone.")) event.preventDefault(); }}>
-        <button type="submit" disabled={pending} className="text-xs text-pulse underline underline-offset-4 disabled:opacity-50">
+        <button type="submit" disabled={pending} className="inline-flex min-h-11 items-center text-[13px] text-pulse underline underline-offset-4 disabled:opacity-50">
           {pending ? "Deleting…" : "Delete"}
         </button>
       </form>

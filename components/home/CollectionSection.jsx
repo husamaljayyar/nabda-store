@@ -32,7 +32,7 @@ export default function CollectionSection({
 
         <Link
           href={shopHref({ kind })}
-          className="inline-flex shrink-0 items-center gap-2 text-[12px] font-semibold tracking-wide text-ink/75 underline decoration-line underline-offset-[5px] transition hover:text-pulse hover:decoration-pulse"
+          className="inline-flex min-h-11 shrink-0 items-center gap-2 text-[12px] font-semibold tracking-wide text-ink/75 underline decoration-line underline-offset-[5px] transition hover:text-pulse hover:decoration-pulse"
         >
           {isFragrance ? "Explore all fragrances" : "Explore all watches"}
           <svg

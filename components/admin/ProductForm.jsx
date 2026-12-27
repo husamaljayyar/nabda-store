@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { upload } from "@vercel/blob/client";
 import { useRouter } from "next/navigation";
 import { createProduct, updateProduct } from "@/server/actions/admin";

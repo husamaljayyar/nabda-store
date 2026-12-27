@@ -15,20 +15,20 @@ export default async function AdminLayout({ children }) {
 
   return (
     <div className="min-h-screen lg:grid lg:grid-cols-[14rem_1fr]">
-      <aside className="flex items-center justify-between gap-6 bg-ink p-4 text-paper lg:sticky lg:top-0 lg:h-screen lg:flex-col lg:items-stretch lg:justify-start lg:p-6">
+      <aside className="flex min-w-0 flex-col gap-4 bg-ink p-4 text-paper sm:p-5 lg:sticky lg:top-0 lg:h-screen lg:items-stretch lg:justify-start lg:p-6">
         <div>
           <Link href="/admin" aria-label="Nabda admin"><Wordmark className="items-start" /></Link>
           <p className="mt-2 text-xs text-paper/50">Store management</p>
         </div>
         <AdminNav role={admin.role} canManageProducts={admin.canManageProducts} />
-        <div className="mt-auto space-y-3 border-t border-paper/15 pt-4">
-          <p className="text-xs text-paper/65">Signed in as</p>
-          <p className="break-all text-sm">{admin.name}</p>
-          <p className="text-xs text-paper/60">{getRoleLabel(admin.role)}</p>
+        <div className="mt-0 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-paper/15 pt-3 lg:mt-auto lg:block lg:space-y-3 lg:pt-4">
+          <p className="hidden text-xs text-paper/65 lg:block">Signed in as</p>
+          <p className="max-w-full break-all text-sm lg:text-sm">{admin.name}</p>
+          <p className="text-xs text-paper/70 lg:text-paper/60">{getRoleLabel(admin.role)}</p>
           <form action={signOut}>
-            <button className="text-sm text-paper/70 underline underline-offset-4 hover:text-paper" type="submit">Sign out</button>
+            <button className="inline-flex min-h-11 items-center text-sm text-paper/80 underline underline-offset-4 hover:text-paper" type="submit">Sign out</button>
           </form>
-          <Link href="/" className="block text-sm text-paper/60 transition hover:text-paper">← View store</Link>
+          <Link href="/" className="inline-flex min-h-11 items-center text-sm text-paper/75 transition hover:text-paper lg:block">← View store</Link>
         </div>
       </aside>
       <main id="main" className="min-w-0 p-5 sm:p-6 lg:p-10">{children}</main>

@@ -29,7 +29,7 @@ export default function JournalPreview() {
               </p>
               <h3 className="mt-2 font-display text-[1.65rem] leading-tight tracking-tight transition-colors group-hover:text-pulse">{article.title}</h3>
               <p className="mt-2 text-[14px] leading-7 text-muted">{article.excerpt}</p>
-              <span className="mt-4 inline-flex items-center gap-2 text-[12px] font-semibold tracking-wide underline decoration-line underline-offset-[5px] transition hover:text-pulse hover:decoration-pulse">Read the note</span>
+              <span className="mt-4 inline-flex min-h-11 items-center gap-2 text-[12px] font-semibold tracking-wide underline decoration-line underline-offset-[5px] transition hover:text-pulse hover:decoration-pulse">Read the note</span>
             </Link>
           </article>
         ))}

@@ -46,7 +46,7 @@ export default async function ShopBy() {
               </p>
               <h2 className="mt-3 max-w-[19rem] font-display text-[1.85rem] leading-[1.08] tracking-tight sm:text-[2rem]">{panel.title}</h2>
               <p className={"mt-3 max-w-[22rem] text-[14px] leading-7 " + styles.description}>{panel.text}</p>
-              <Link href={shopHref({ kind: panel.kind })} className={"mt-5 inline-flex items-center gap-3 rounded-full px-4 py-2.5 text-[12px] font-semibold transition-colors " + styles.button}>
+              <Link href={shopHref({ kind: panel.kind })} className={"mt-5 inline-flex min-h-11 items-center gap-3 rounded-full px-4 py-2.5 text-[12px] font-semibold transition-colors " + styles.button}>
                 {isFragrance ? "Shop fragrances" : "Shop watches"}
                 <svg viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M5 12h14m-6-6 6 6-6 6" />

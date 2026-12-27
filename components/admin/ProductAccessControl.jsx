@@ -11,11 +11,11 @@ export default function ProductAccessControl({ userId, enabled }) {
 
   return (
     <form action={formAction} className="flex min-w-44 items-center gap-2">
-      <select name="enabled" defaultValue={String(enabled)} className="field py-2 text-xs" aria-label="Product management access">
+      <select name="enabled" defaultValue={String(enabled)} className="field min-h-11 py-2 text-xs" aria-label="Product management access">
         <option value="false">No catalog editing</option>
         <option value="true">Allow add & edit</option>
       </select>
-      <button disabled={pending} className="text-xs underline underline-offset-4 disabled:opacity-50" type="submit">
+      <button disabled={pending} className="inline-flex min-h-11 shrink-0 items-center text-[13px] underline underline-offset-4 disabled:opacity-50" type="submit">
         {pending ? "Saving…" : "Save"}
       </button>
       {state.message && <span role={state.ok ? "status" : "alert"} className="text-xs text-pulse">{state.message}</span>}

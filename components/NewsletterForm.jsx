@@ -21,8 +21,8 @@ export default function NewsletterForm() {
   return (
     <form onSubmit={handleSubmit} className="mt-4 flex max-w-sm gap-2">
       <input type="email" required placeholder={newsletter.placeholder} aria-label={newsletter.placeholder}
-        className="field-dark min-w-0 flex-1" />
-      <button type="submit" className="rounded-full bg-pulse px-5 py-2.5 text-sm font-medium text-paper transition hover:opacity-90">{newsletter.button}</button>
+        className="field-dark min-h-11 min-w-0 flex-1" />
+      <button type="submit" className="min-h-11 shrink-0 rounded-full bg-pulse px-5 py-2.5 text-sm font-medium text-paper transition hover:opacity-90">{newsletter.button}</button>
     </form>
   );
 }
