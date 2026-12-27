@@ -5,13 +5,13 @@
 //     on the allowlisted images.pexels.com host until downloaded locally. Animated Hero SVGs are separate.
 export const images = {
   products: {
-    "oud-sunset": "https://images.pexels.com/photos/11441227/pexels-photo-11441227.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    "amber-cedar": "/images/products/amber-cedar.webp",
-    "white-musk": "/images/products/white-musk.webp",
-    "night-jasmine": "/images/products/night-jasmine.webp",
-    "cedar-studio": "https://images.pexels.com/photos/15574229/pexels-photo-15574229.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "oud-sunset": "/images/products/nabda-oud-sunset.webp",
+    "amber-cedar": "/images/products/nabda-amber-cedar.webp",
+    "white-musk": "/images/products/nabda-white-musk.webp",
+    "night-jasmine": "/images/products/nabda-night-jasmine.webp",
+    "cedar-studio": "/images/products/nabda-cedar-studio.webp",
     // Clean, blank-label perfume still life with no fruit or third-party branding.
-    "citrus-veil": "https://images.pexels.com/photos/8361545/pexels-photo-8361545.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "citrus-veil": "/images/products/nabda-citrus-veil.webp",
     "monolith-38": "/images/products/monolith-38.webp",
     "solstice-field": "https://images.pexels.com/photos/29298231/pexels-photo-29298231.jpeg?auto=compress&cs=tinysrgb&w=1200",
     "horizon-auto": "https://images.pexels.com/photos/20564458/pexels-photo-20564458.png?auto=compress&cs=tinysrgb&w=1200",
@@ -34,6 +34,8 @@ export const images = {
     journalWatch: "/images/products/classic-dial.webp",
     // Blank-label satin fragrance editorial; replaces a visibly branded bottle.
     journalFragrance: "https://images.pexels.com/photos/8553210/pexels-photo-8553210.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    // Generated fragrance-and-timepiece editorial image for The Nabda Pairing.
+    nabdaPairing: "/images/sections/nabda-pairing.webp",
   },
   // Reused on the About page because it tells the same workshop story.
   about: "/images/atelier.webp",

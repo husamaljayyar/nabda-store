@@ -1,51 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import ProductBottleBrand from "@/components/product/ProductBottleBrand";
-import { formatPrice, kindLabel, shopHref } from "@/lib/format";
+import { images } from "@/data/images";
+import { shopHref } from "@/lib/format";
 
-function PairingItem({ product }) {
-  const isFragrance = product.kind === "PERFUME";
-
-  return (
-    <article className="min-w-0">
-      <Link
-        href={"/products/" + product.slug}
-        className="group block"
-        aria-label={"Discover " + product.name}
-      >
-        <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-white/5">
-          <Image
-            src={product.image}
-            alt={product.name + " product photograph"}
-            fill
-            sizes="(min-width: 1024px) 18vw, 42vw"
-            quality={86}
-            className="object-cover transition-transform duration-700 group-hover:scale-[1.035] motion-reduce:transition-none"
-          />
-          {isFragrance && <ProductBottleBrand slug={product.slug} />}
-        </div>
-
-        <div className="mt-3">
-          <p className="text-[9px] font-semibold uppercase tracking-[0.16em] text-paper/50">
-            {kindLabel[product.kind]}
-          </p>
-          <div className="mt-1 flex flex-wrap items-baseline justify-between gap-2">
-            <h3 className="font-display text-lg leading-tight text-paper transition-colors group-hover:text-pulse-soft">
-              {product.name}
-            </h3>
-            <span className="text-xs font-medium tabular-nums text-paper/75">
-              {formatPrice(product.price)}
-            </span>
-          </div>
-        </div>
-      </Link>
-    </article>
-  );
-}
-
-export default function SignaturePairing({ fragrance, watch }) {
-  if (!fragrance || !watch) return null;
-
+export default function SignaturePairing() {
   return (
     <section className="relative isolate overflow-hidden bg-ink text-paper">
       <div
@@ -88,10 +46,16 @@ export default function SignaturePairing({ fragrance, watch }) {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 sm:gap-5">
-          <PairingItem product={fragrance} />
-          <PairingItem product={watch} />
-        </div>
+        <figure className="relative aspect-[8/5] min-w-0 overflow-hidden rounded-[1.15rem] border border-paper/10 bg-paper/5 shadow-[0_20px_55px_rgb(0_0_0/0.24)]">
+          <Image
+            src={images.sections.nabdaPairing}
+            alt="Nabda perfume bottle with a dark gold-lettered label beside a refined wristwatch"
+            fill
+            sizes="(min-width: 1024px) 56vw, 100vw"
+            quality={86}
+            className="object-cover object-center"
+          />
+        </figure>
       </div>
     </section>
   );
