@@ -92,3 +92,24 @@ test("homepage removes the middle Gifts under $250 banner", async () => {
   assert.doesNotMatch(homepage, /GiftBanner/);
   assert.doesNotMatch(homepage, /<ProductTabs/);
 });
+
+
+test("product detail wires the zoomable gallery, product facts and mobile purchase bar", async () => {
+  const page = await read("app/(store)/products/[slug]/page.jsx");
+  const gallery = await read("components/product/ProductGallery.jsx");
+  const addToCart = await read("components/cart/AddToCart.jsx");
+
+  assert.match(page, /<ProductGallery/);
+  assert.match(page, /Specifications/);
+  assert.match(page, /Delivery/);
+  assert.match(page, /Returns/);
+  assert.match(page, /atelier\.points\[2\]\.text/);
+  assert.match(page, /fixed inset-x-0 bottom-0/);
+  assert.match(page, /<AddToCart/);
+  assert.match(gallery, /<dialog/);
+  assert.match(gallery, /showModal\(\)/);
+  assert.match(gallery, /aspect-\[4\/5\]/);
+  assert.match(addToCart, /className = "mt-8"/);
+  assert.match(addToCart, /className=\{className\}/);
+  assert.match(addToCart, /add\(item\.slug, qty\)/);
+});
