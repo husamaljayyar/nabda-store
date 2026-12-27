@@ -16,7 +16,8 @@ export default function ProductCard({ product }) {
             src={product.image}
             alt={product.name + " product photograph"}
             fill
-            sizes="(min-width: 1280px) 22vw, (min-width: 768px) 25vw, 50vw"
+            sizes="(min-width: 1024px) 24vw, (min-width: 768px) 30vw, 50vw"
+            quality={95}
             style={{ objectPosition: product.slug === "citrus-veil" ? "center 54%" : "center" }}
             className="object-cover transition-transform duration-700 ease-out group-hover/product:scale-[1.04] motion-reduce:transition-none"
           />
