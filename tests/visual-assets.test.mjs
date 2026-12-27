@@ -22,12 +22,11 @@ test("refreshed visual assets use the allowlisted Pexels host", () => {
 
 // AR: لا نسمح بتغيير عقارب الساعة المتحركة في Hero بالخطأ أثناء تحسين الصور.
 // EN: Guard the animated Hero watch so future image/design passes do not remove its moving hands.
-test("Hero keeps the animated watch SVG and its reduced-motion fallback", async () => {
+test("Hero uses the real featured product photograph instead of a drawn watch", async () => {
   const hero = await readFile(new URL("components/home/Hero.jsx", ROOT), "utf8");
-  const watch = await readFile(new URL("public/animations/hero-watch.svg", ROOT), "utf8");
 
-  assert.match(hero, /\/animations\/hero-watch\.svg/);
-  assert.match(watch, /@keyframes second-sweep/);
-  assert.match(watch, /animation-duration:\s*60s/);
-  assert.match(watch, /prefers-reduced-motion:\s*reduce/);
+  assert.match(hero, /featured\?\.image/);
+  assert.match(hero, /images\.products\["monolith-38"\]/);
+  assert.match(hero, /<Image[\s\S]*?preload[\s\S]*?object-cover/);
+  assert.doesNotMatch(hero, /\/animations\/hero-watch\.svg/);
 });

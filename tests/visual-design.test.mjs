@@ -33,12 +33,14 @@ test("portfolio image sync is guarded and dry-run by default", async () => {
   assert.match(script, /No prices, stock or order records were changed/);
 });
 
-test("animated Hero component and clock SVG remain untouched", async () => {
+test("Hero uses a photographic product image and keeps a useful fallback", async () => {
   const hero = await read("components/home/Hero.jsx");
-  const svg = await read("public/animations/hero-watch.svg");
-  assert.match(hero, /hero-watch\.svg/);
-  assert.match(svg, /animation/i);
-  assert.match(svg, /prefers-reduced-motion/);
+  const images = await read("data/images.js");
+  assert.match(hero, /featured\?\.image/);
+  assert.match(hero, /images\.products\["monolith-38"\]/);
+  assert.match(hero, /<Image[\s\S]*?preload/);
+  assert.doesNotMatch(hero, /\/animations\/hero-watch\.svg/);
+  assert.match(images, /"monolith-38": "\/images\/products\/monolith-38\.webp"/);
 });
 
 

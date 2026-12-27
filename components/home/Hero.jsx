@@ -1,27 +1,24 @@
 import Image from "next/image";
 import Link from "next/link";
 import { hero } from "@/data/site";
+import { images } from "@/data/images";
 import { getProductBySlug } from "@/server/queries/products";
 import { formatPrice, linkHref } from "@/lib/format";
 
 export default async function Hero() {
   const featured = await getProductBySlug(hero.featuredSlug);
 
-  // AR: صورة الساعة المتحركة (SVG بعقارب تدور). unoptimized لأن SVG لا يحتاج تحسين Next ولئلا تُفقد حركته.
-  // EN: The animated watch (SVG with turning hands). unoptimized because an SVG needs no Next optimization and to keep its motion.
-  const watchFrameClass = "hero-watch-frame group relative mx-auto block aspect-[4/5] w-full max-w-[340px] overflow-hidden bg-ink";
+  const heroWatchImage = featured?.image ?? images.products["monolith-38"];
+  const watchFrameClass = "group relative mx-auto block aspect-[4/5] w-full max-w-[340px] overflow-hidden rounded-[1.15rem] border border-paper/10 bg-[#e9e1d5] shadow-[0_18px_44px_rgb(0_0_0/0.22)]";
   const watchArt = (
-    <span className="hero-watch-frame__image absolute inset-0 block transition-transform duration-700 group-hover:scale-[1.025]">
-      <Image
-        src="/animations/hero-watch.svg"
-        alt="A detailed Nabda wristwatch with three moving hands"
-        fill
-        priority
-        unoptimized
-        sizes="(min-width: 1024px) 340px, 80vw"
-        className="object-cover"
-      />
-    </span>
+    <Image
+      src={heroWatchImage}
+      alt={featured ? `${featured.name} wristwatch in a warm studio photograph` : "Nabda Monolith 38 wristwatch in a warm studio photograph"}
+      fill
+      preload
+      sizes="(min-width: 1024px) 340px, 80vw"
+      className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.025] motion-reduce:transition-none"
+    />
   );
 
   return (
@@ -50,11 +47,7 @@ export default async function Hero() {
             )}
           </div>
 
-          {/* AR: الساعة المتحركة زخرفة ثابتة من public/ ولا تحتاج القاعدة، فتظهر دائماً. المنتج المميّز يضيف الرابط فقط.
-              نكتب الصورة مرة واحدة في watchArt ثم نلفّها بـ Link إن وُجد المنتج أو بـ div إن لم يوجد (شرط ثلاثي ? :).
-              EN: The animated watch is a static decoration from public/ and needs no database, so it always renders.
-              The featured product only adds the link. We write the image once in watchArt, then wrap it in a Link if the
-              product exists or a div if not (ternary operator ? :). */}
+          {/* The real product photograph is linked to the same featured product shown beside the hero copy. */}
           {featured ? (
             <Link
               href={`/products/${featured.slug}`}

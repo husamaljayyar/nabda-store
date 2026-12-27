@@ -105,27 +105,3 @@ body {
   &:disabled { cursor: not-allowed; opacity: 0.55; }
 }
 
-/* AR: قوس شبه دائري أعلى ساعة Hero فقط، مع تلاشي كامل أسفل الرسم ليمتزج مع البطاقة.
-   EN: A near-circular top arch on the Hero watch, fading fully into the card at the bottom. */
-.hero-watch-frame {
-  border-radius: 50% 50% 0 0 / 39% 39% 0 0;
-  background: var(--color-ink);
-}
-.hero-watch-frame__image {
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 66%,
-    rgb(0 0 0 / 0.78) 80%,
-    rgb(0 0 0 / 0.32) 92%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 66%,
-    rgb(0 0 0 / 0.78) 80%,
-    rgb(0 0 0 / 0.32) 92%,
-    transparent 100%
-  );
-}
