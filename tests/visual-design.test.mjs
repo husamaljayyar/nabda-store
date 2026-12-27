@@ -65,3 +65,30 @@ test("form fields use restrained hover and focus states", async () => {
   assert.match(css, /box-shadow: 0 0 0 3px rgb\(181 80 47 \/ 0\.085\)/);
   assert.match(css, /@utility field-dark/);
 });
+
+test("homepage product sections partition the catalogue without duplicate cards", async () => {
+  const { products } = await import("../data/products.js");
+  const { partitionHomepageProducts } = await import("../lib/homepage-products.js");
+  const sorted = [...products].sort((a, b) => b.createdAt.localeCompare(a.createdAt) || a.id - b.id);
+  const groups = partitionHomepageProducts(sorted);
+  const displayed = [
+    ...groups.newArrivals,
+    ...groups.fewLeft,
+    ...groups.fragranceProducts,
+    ...groups.watchProducts,
+  ];
+  const slugs = displayed.map((product) => product.slug);
+
+  assert.equal(new Set(slugs).size, slugs.length);
+  assert.deepEqual(new Set(slugs), new Set(products.map((product) => product.slug)));
+  assert.equal(groups.newArrivals.length, 4);
+  assert.equal(groups.fewLeft.length, 2);
+  assert.equal(groups.fragranceProducts.every((product) => product.kind === "PERFUME"), true);
+  assert.equal(groups.watchProducts.every((product) => product.kind === "WATCH"), true);
+});
+
+test("homepage removes the middle Gifts under $250 banner", async () => {
+  const homepage = await read("app/(store)/page.jsx");
+  assert.doesNotMatch(homepage, /GiftBanner/);
+  assert.doesNotMatch(homepage, /<ProductTabs/);
+});

@@ -13,7 +13,7 @@ export default function CollectionSection({
   if (!products?.length) return null;
 
   const isFragrance = kind === "PERFUME";
-  const gridColumns = products.length >= 4 ? "md:grid-cols-4" : "md:grid-cols-3";
+  const gridColumns = products.length >= 4 ? "md:grid-cols-4" : products.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2";
 
   return (
     <section id={id} className="wrap py-14 md:py-[4.5rem]">
