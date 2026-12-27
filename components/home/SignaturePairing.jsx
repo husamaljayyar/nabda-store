@@ -3,7 +3,37 @@ import Link from "next/link";
 import { images } from "@/data/images";
 import { shopHref } from "@/lib/format";
 
-export default function SignaturePairing() {
+function PairingPanel({ product, number, label, variant, alt }) {
+  return (
+    <figure className={"signature-panel signature-panel--" + variant}>
+      <div className="relative aspect-[4/5]">
+        <Image
+          src={product.image}
+          alt={alt}
+          fill
+          sizes="(min-width: 1280px) 28vw, (min-width: 1024px) 30vw, 48vw"
+          quality={95}
+          className="signature-panel__image object-contain p-3 sm:p-4"
+        />
+        <span className="signature-panel__index">
+          {number} / {label}
+        </span>
+        <figcaption className="signature-panel__caption">
+          <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-paper/75">
+            {label === "THE SCENT" ? "A lasting impression" : "A moment, well kept"}
+          </p>
+          <h3 className="mt-1 font-display text-[1.1rem] leading-tight tracking-tight sm:text-2xl">
+            {product.name}
+          </h3>
+        </figcaption>
+      </div>
+    </figure>
+  );
+}
+
+export default function SignaturePairing({ fragrance, watch }) {
+  const hasProductPair = Boolean(fragrance?.image && watch?.image);
+
   return (
     <section className="relative isolate overflow-hidden bg-ink text-paper">
       <div
@@ -46,16 +76,37 @@ export default function SignaturePairing() {
           </div>
         </div>
 
-        <figure className="relative aspect-[8/5] min-w-0 overflow-hidden rounded-[1.15rem] border border-paper/10 bg-paper/5 shadow-[0_20px_55px_rgb(0_0_0/0.24)]">
-          <Image
-            src={images.sections.nabdaPairing}
-            alt="Nabda perfume bottle with a dark gold-lettered label beside a refined wristwatch"
-            fill
-            sizes="(min-width: 1024px) 56vw, 100vw"
-            quality={86}
-            className="object-cover object-center"
-          />
-        </figure>
+        <div className="signature-visual min-w-0">
+          {hasProductPair ? (
+            <div className="signature-visual__grid">
+              <PairingPanel
+                product={fragrance}
+                number="01"
+                label="THE SCENT"
+                variant="scent"
+                alt={fragrance.name + " fragrance product photograph"}
+              />
+              <PairingPanel
+                product={watch}
+                number="02"
+                label="THE TIMEPIECE"
+                variant="timepiece"
+                alt={watch.name + " wristwatch product photograph"}
+              />
+            </div>
+          ) : (
+            <figure className="relative aspect-[8/5] overflow-hidden rounded-[1rem] border border-paper/10 bg-paper/5">
+              <Image
+                src={images.sections.nabdaPairing}
+                alt="Nabda perfume bottle beside a refined wristwatch"
+                fill
+                sizes="(min-width: 1024px) 56vw, 100vw"
+                quality={95}
+                className="object-cover object-center"
+              />
+            </figure>
+          )}
+        </div>
       </div>
     </section>
   );
