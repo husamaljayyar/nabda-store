@@ -13,6 +13,7 @@ export default function CollectionSection({
   if (!products?.length) return null;
 
   const isFragrance = kind === "PERFUME";
+  const gridColumns = products.length >= 4 ? "md:grid-cols-4" : "md:grid-cols-3";
 
   return (
     <section id={id} className="wrap py-14 md:py-[4.5rem]">
@@ -49,7 +50,7 @@ export default function CollectionSection({
         </Link>
       </div>
 
-      <div className="mt-7 grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-5 md:mt-9 md:grid-cols-4 md:gap-x-6 md:gap-y-10">
+      <div className={"mt-7 grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-5 md:mt-9 " + gridColumns + " md:gap-x-6 md:gap-y-10"}>
         {products.map((product) => (
           <HomeProductCard key={product.id} product={product} />
         ))}
