@@ -20,7 +20,7 @@ export default async function QuickLinks() {
               </span>
               <span>
                 <span className="block text-[13px] font-medium tracking-tight">{l.label}</span>
-                <span className="mt-0.5 block text-[10px] uppercase tracking-[0.09em] text-muted">{counts[i]} {counts[i] === 1 ? "product" : "products"}</span>
+                <span className="mt-0.5 block text-[11px] uppercase tracking-[0.08em] text-muted">{counts[i]} {counts[i] === 1 ? "product" : "products"}</span>
               </span>
             </Link>
           </li>

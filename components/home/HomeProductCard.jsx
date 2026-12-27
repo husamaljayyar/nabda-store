@@ -36,7 +36,7 @@ export default function HomeProductCard({ product }) {
 
       <div className="mt-3.5 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1.5">
         <div className="min-w-0">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.13em] text-muted">
             Nabda <span className="mx-1 text-line">·</span> {kindLabel[product.kind]}
           </p>
           <Link
@@ -49,11 +49,11 @@ export default function HomeProductCard({ product }) {
         <p className="pt-3 text-[14px] font-semibold tabular-nums tracking-tight text-ink">
           {formatPrice(product.price)}
         </p>
-        <p className="col-span-2 text-[12px] leading-6 text-muted">
+        <p className="col-span-2 text-[13px] leading-6 text-muted">
           {specLine(product)}
         </p>
         {isLowStock && (
-          <p className="col-span-2 mt-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-pulse">
+          <p className="col-span-2 mt-0.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-pulse">
             Only {product.stock} left
           </p>
         )}

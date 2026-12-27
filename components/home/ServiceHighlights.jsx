@@ -33,7 +33,7 @@ export default function ServiceHighlights() {
     <section className="border-y border-line/70 bg-[#eee7dc]/75">
       <div className="wrap py-16 md:py-[4.5rem]">
         <div className="max-w-2xl">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-pulse">The Nabda experience</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-pulse">The Nabda experience</p>
           <h2 className="mt-3 font-display text-3xl leading-tight tracking-tight sm:text-4xl">Good to know, before you choose.</h2>
           <p className="mt-3 max-w-xl text-sm leading-7 text-muted">Thoughtful details make choosing online feel simple. Here is what to expect from Nabda.</p>
         </div>
