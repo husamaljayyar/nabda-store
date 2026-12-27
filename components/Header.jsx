@@ -76,7 +76,7 @@ export default async function Header() {
                       {item.featured.map((p) => (
                         <li key={p.slug}>
                           <Link href={`/products/${p.slug}`} className="flex items-center gap-4 rounded-md bg-sand/50 p-3 transition hover:bg-sand">
-                            <span className="relative aspect-[3/4] w-20 shrink-0 overflow-hidden rounded bg-sand">
+                            <span className="relative aspect-[4/5] w-20 shrink-0 overflow-hidden rounded bg-sand">
                               <Image src={p.image} alt="" fill sizes="80px" className="object-cover" />
                             </span>
                             <span>

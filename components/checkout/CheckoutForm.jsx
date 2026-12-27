@@ -146,7 +146,7 @@ export default function CheckoutForm({ checkoutRequestId, paymentMode = "sandbox
           <ul className="divide-y divide-line">
             {items.map((item) => (
               <li key={item.slug} className="flex items-center gap-3 py-3 first:pt-0">
-                <span className="relative aspect-[3/4] w-14 shrink-0 overflow-hidden rounded bg-sand">
+                <span className="relative aspect-[4/5] w-14 shrink-0 overflow-hidden rounded bg-sand">
                   <Image src={item.image} alt="" fill sizes="56px" className="object-cover" />
                 </span>
                 <span className="flex-1 text-sm"><span className="block font-medium">{item.name}</span><span className="text-muted">Qty {item.qty}</span></span>

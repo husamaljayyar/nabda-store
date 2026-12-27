@@ -1,62 +1,40 @@
-import { productTabs, lowStock } from "@/data/site";
-import { getProducts, getLowStock } from "@/server/queries/products";
-import { linkHref, shopHref } from "@/lib/format";
+import { lowStock } from "@/data/site";
+import { getProducts } from "@/server/queries/products";
+import { shopHref } from "@/lib/format";
 import HomeProductCard from "@/components/home/HomeProductCard";
 import SectionHead from "@/components/SectionHead";
 import Hero from "@/components/home/Hero";
 import QuickLinks from "@/components/home/QuickLinks";
-import ProductTabs from "@/components/home/ProductTabs";
-import GiftBanner from "@/components/home/GiftBanner";
 import ShopBy from "@/components/home/ShopBy";
 import TrustStrip from "@/components/home/TrustStrip";
 import CollectionSection from "@/components/home/CollectionSection";
 import SignaturePairing from "@/components/home/SignaturePairing";
 import ServiceHighlights from "@/components/home/ServiceHighlights";
 import JournalPreview from "@/components/home/JournalPreview";
+import { partitionHomepageProducts } from "@/lib/homepage-products";
 
-// AR: اجلب الكتالوج مرة واحدة، ثم وزّعه على الأقسام لتقليل الاستعلامات وتجنّب تكرار المنتجات الجديدة.
-// EN: Fetch the catalog once, then derive each homepage collection without repeated database queries.
 export default async function HomePage() {
-  const [allProducts, fewLeft] = await Promise.all([
-    getProducts({ sort: "new" }),
-    getLowStock(4),
-  ]);
-
-  const newArrivals = allProducts.slice(0, 4);
-  const tabs = productTabs.tabs.map((tab) => {
-    const matchingProducts = tab.params.kind
-      ? allProducts.filter((product) => product.kind === tab.params.kind)
-      : allProducts;
-
-    return {
-      id: tab.id,
-      label: tab.label,
-      cta: tab.cta,
-      href: linkHref(tab.href),
-      products: matchingProducts.slice(0, 4),
-    };
-  });
-
-  const newArrivalSlugs = new Set(newArrivals.map((product) => product.slug));
-  const fragranceProducts = allProducts
-    .filter((product) => product.kind === "PERFUME" && !newArrivalSlugs.has(product.slug))
-    .slice(0, 4);
-  const watchProducts = allProducts
-    .filter((product) => product.kind === "WATCH" && !newArrivalSlugs.has(product.slug))
-    .slice(0, 4);
-
-  const signatureFragrance =
-    fragranceProducts[0] ?? allProducts.find((product) => product.kind === "PERFUME");
-  const signatureWatch =
-    watchProducts[0] ?? allProducts.find((product) => product.kind === "WATCH");
+  const allProducts = await getProducts({ sort: "new" });
+  const { newArrivals, fewLeft, fragranceProducts, watchProducts } =
+    partitionHomepageProducts(allProducts);
 
   return (
     <main id="main">
       <Hero />
       <QuickLinks />
 
-      <ProductTabs title={productTabs.title} tabs={tabs} />
-      <GiftBanner />
+      <section className="wrap py-14 text-ink md:py-[4.5rem]">
+        <SectionHead
+          title="Featured products"
+          text="A focused selection from the latest Nabda collection."
+          cta={{ label: "Shop newest first", href: shopHref({ sort: "new" }) }}
+        />
+        <div className="mt-7 grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-5 md:mt-9 md:grid-cols-4 md:gap-x-6 md:gap-y-10">
+          {newArrivals.map((product) => (
+            <HomeProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      </section>
 
       {fewLeft.length > 0 && (
         <section className="wrap py-12 text-ink">
@@ -90,11 +68,7 @@ export default async function HomePage() {
         products={watchProducts}
       />
 
-      <SignaturePairing
-        fragrance={signatureFragrance}
-        watch={signatureWatch}
-      />
-
+      <SignaturePairing />
       <ServiceHighlights />
       <JournalPreview />
     </main>

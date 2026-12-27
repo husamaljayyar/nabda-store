@@ -33,12 +33,14 @@ test("portfolio image sync is guarded and dry-run by default", async () => {
   assert.match(script, /No prices, stock or order records were changed/);
 });
 
-test("animated Hero component and clock SVG remain untouched", async () => {
+test("Hero uses a photographic product image and keeps a useful fallback", async () => {
   const hero = await read("components/home/Hero.jsx");
-  const svg = await read("public/animations/hero-watch.svg");
-  assert.match(hero, /hero-watch\.svg/);
-  assert.match(svg, /animation/i);
-  assert.match(svg, /prefers-reduced-motion/);
+  const images = await read("data/images.js");
+  assert.match(hero, /featured\?\.image/);
+  assert.match(hero, /images\.products\["monolith-38"\]/);
+  assert.match(hero, /<Image[\s\S]*?preload/);
+  assert.doesNotMatch(hero, /\/animations\/hero-watch\.svg/);
+  assert.match(images, /"monolith-38": "\/images\/products\/monolith-38\.webp"/);
 });
 
 
@@ -62,4 +64,52 @@ test("form fields use restrained hover and focus states", async () => {
   assert.match(css, /&:hover:not\(:disabled\):not\(:focus\)/);
   assert.match(css, /box-shadow: 0 0 0 3px rgb\(181 80 47 \/ 0\.085\)/);
   assert.match(css, /@utility field-dark/);
+});
+
+test("homepage product sections partition the catalogue without duplicate cards", async () => {
+  const { products } = await import("../data/products.js");
+  const { partitionHomepageProducts } = await import("../lib/homepage-products.js");
+  const sorted = [...products].sort((a, b) => b.createdAt.localeCompare(a.createdAt) || a.id - b.id);
+  const groups = partitionHomepageProducts(sorted);
+  const displayed = [
+    ...groups.newArrivals,
+    ...groups.fewLeft,
+    ...groups.fragranceProducts,
+    ...groups.watchProducts,
+  ];
+  const slugs = displayed.map((product) => product.slug);
+
+  assert.equal(new Set(slugs).size, slugs.length);
+  assert.deepEqual(new Set(slugs), new Set(products.map((product) => product.slug)));
+  assert.equal(groups.newArrivals.length, 4);
+  assert.equal(groups.fewLeft.length, 2);
+  assert.equal(groups.fragranceProducts.every((product) => product.kind === "PERFUME"), true);
+  assert.equal(groups.watchProducts.every((product) => product.kind === "WATCH"), true);
+});
+
+test("homepage removes the middle Gifts under $250 banner", async () => {
+  const homepage = await read("app/(store)/page.jsx");
+  assert.doesNotMatch(homepage, /GiftBanner/);
+  assert.doesNotMatch(homepage, /<ProductTabs/);
+});
+
+
+test("product detail wires the zoomable gallery, product facts and mobile purchase bar", async () => {
+  const page = await read("app/(store)/products/[slug]/page.jsx");
+  const gallery = await read("components/product/ProductGallery.jsx");
+  const addToCart = await read("components/cart/AddToCart.jsx");
+
+  assert.match(page, /<ProductGallery/);
+  assert.match(page, /Specifications/);
+  assert.match(page, /Delivery/);
+  assert.match(page, /Returns/);
+  assert.match(page, /atelier\.points\[2\]\.text/);
+  assert.match(page, /fixed inset-x-0 bottom-0/);
+  assert.match(page, /<AddToCart/);
+  assert.match(gallery, /<dialog/);
+  assert.match(gallery, /showModal\(\)/);
+  assert.match(gallery, /aspect-\[4\/5\]/);
+  assert.match(addToCart, /className = "mt-8"/);
+  assert.match(addToCart, /className=\{className\}/);
+  assert.match(addToCart, /add\(item\.slug, qty\)/);
 });

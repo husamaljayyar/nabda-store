@@ -7,6 +7,11 @@ import {
   MAX_PRODUCT_IMAGE_UPLOAD_BYTES,
   MAX_PRODUCT_IMAGE_PIXELS,
   PRODUCT_IMAGE_ACCEPT,
+  PRODUCT_IMAGE_MIN_WIDTH,
+  PRODUCT_IMAGE_MIN_HEIGHT,
+  PRODUCT_IMAGE_MAX_WIDTH,
+  PRODUCT_IMAGE_MAX_HEIGHT,
+  isSufficientProductImageResolution,
 } from "../lib/product-image-config.js";
 
 const bytes = (value) => new TextEncoder().encode(value);
@@ -45,6 +50,15 @@ test("image picker accepts image MIME families and applies finite safety limits"
   assert.equal(isImageMimeType("application/pdf"), false);
   assert.equal(MAX_PRODUCT_IMAGE_UPLOAD_BYTES, 20 * 1024 * 1024);
   assert.equal(MAX_PRODUCT_IMAGE_PIXELS, 50_000_000);
+  assert.equal(PRODUCT_IMAGE_MIN_WIDTH, 1200);
+  assert.equal(PRODUCT_IMAGE_MIN_HEIGHT, 1500);
+  assert.equal(PRODUCT_IMAGE_MAX_WIDTH, 1200);
+  assert.equal(PRODUCT_IMAGE_MAX_HEIGHT, 1500);
+  assert.equal(isSufficientProductImageResolution(1200, 1500), true);
+  assert.equal(isSufficientProductImageResolution(2400, 3000), true);
+  assert.equal(isSufficientProductImageResolution(1199, 1500), false);
+  assert.equal(isSufficientProductImageResolution(1200, 1499), false);
+  assert.equal(isSufficientProductImageResolution(900, 1200), false);
 });
 
 test("animated GIF, APNG, WebP and AVIF sequences are detected", () => {

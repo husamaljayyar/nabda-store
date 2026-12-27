@@ -17,7 +17,7 @@ export default async function AdminOrderDetailPage({ params }) {
 
   return (
     <>
-      <Link href="/admin/orders" className="text-sm text-muted underline underline-offset-4">← Back to orders</Link>
+      <Link href="/admin/orders" className="inline-flex min-h-11 items-center text-sm text-muted underline underline-offset-4">← Back to orders</Link>
       <div className="mt-4 flex flex-wrap items-start justify-between gap-4">
         <div><p className="text-xs uppercase tracking-[.18em] text-muted">Order details</p><h1 className="mt-2 font-display text-4xl">{order.ref}</h1><p className="mt-2 text-sm text-muted">Placed {formatDate(order.createdAt)}</p></div>
         <div className="flex flex-wrap gap-2"><StatusBadge status={order.status}/><PaymentBadge status={order.paymentStatus}/></div>

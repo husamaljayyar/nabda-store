@@ -33,7 +33,7 @@ export default function ServiceHighlights() {
     <section className="border-y border-line/70 bg-[#eee7dc]/75">
       <div className="wrap py-16 md:py-[4.5rem]">
         <div className="max-w-2xl">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-pulse">The Nabda experience</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-pulse">The Nabda experience</p>
           <h2 className="mt-3 font-display text-3xl leading-tight tracking-tight sm:text-4xl">Good to know, before you choose.</h2>
           <p className="mt-3 max-w-xl text-sm leading-7 text-muted">Thoughtful details make choosing online feel simple. Here is what to expect from Nabda.</p>
         </div>
@@ -46,7 +46,7 @@ export default function ServiceHighlights() {
               </div>
               <h3 className="mt-6 font-display text-[1.6rem] leading-tight">{service.title}</h3>
               <p className="mt-3 text-[14px] leading-7 text-muted">{service.text}</p>
-              <Link href={service.href} className="mt-auto inline-flex items-center gap-2 pt-6 text-[12px] font-semibold underline decoration-line underline-offset-4 transition-colors hover:text-pulse">
+              <Link href={service.href} className="mt-auto inline-flex min-h-11 items-center gap-2 pt-6 text-[12px] font-semibold underline decoration-line underline-offset-4 transition-colors hover:text-pulse">
                 {service.action}<span aria-hidden="true">→</span>
               </Link>
             </article>

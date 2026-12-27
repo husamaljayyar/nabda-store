@@ -19,7 +19,7 @@ export default function MobileMenu({ items }) {
   return (
     <div className="lg:hidden">
       <button type="button" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((o) => !o)}
-        className="-ms-2 grid size-10 place-items-center rounded-full transition hover:bg-sand/60">
+        className="-ms-2 grid size-11 shrink-0 place-items-center rounded-full transition hover:bg-sand/60 focus-visible:outline-offset-2">
         <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
           {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
         </svg>
@@ -36,7 +36,7 @@ export default function MobileMenu({ items }) {
                   <ul className="mt-3 flex flex-wrap gap-2">
                     {item.children.map((c) => (
                       <li key={c.href}>
-                        <Link href={c.href} onClick={() => setOpen(false)} className="block rounded-full border border-line px-3 py-1.5 text-sm text-muted transition hover:border-ink hover:text-ink">{c.label}</Link>
+                        <Link href={c.href} onClick={() => setOpen(false)} className="inline-flex min-h-11 items-center rounded-full border border-line px-3 py-2 text-sm text-muted transition hover:border-ink hover:text-ink">{c.label}</Link>
                       </li>
                     ))}
                   </ul>

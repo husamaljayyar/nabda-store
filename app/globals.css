@@ -11,7 +11,7 @@
   --color-line: #d8cdb8;
   --color-muted: #5b5a4f;
   --color-olive: #5e6647;
-  --color-pulse: #b5502f;
+  --color-pulse: #9f4027;
   --color-pulse-soft: #e0805c;
 }
 
@@ -60,7 +60,7 @@ body {
    EN: Shared button and field styles so long class lists are not repeated in every component. */
 @utility btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-  border-radius: 9999px; padding: 0.75rem 1.75rem; font-size: 0.875rem; font-weight: 500;
+  min-height: 44px; border-radius: 9999px; padding: 0.75rem 1.75rem; font-size: 0.875rem; font-weight: 500;
   transition: background-color 0.2s, opacity 0.2s, border-color 0.2s;
   &:disabled { opacity: 0.45; cursor: not-allowed; }
 }
@@ -68,7 +68,7 @@ body {
 @utility btn-pulse { background: var(--color-pulse); color: var(--color-paper); &:hover:not(:disabled) { opacity: 0.9; } }
 @utility btn-line { border: 1px solid var(--color-line); &:hover:not(:disabled) { border-color: var(--color-ink); } }
 @utility field {
-  width: 100%; border-radius: 0.65rem;
+  width: 100%; min-height: 44px; border-radius: 0.65rem;
   border: 1px solid color-mix(in oklab, var(--color-line) 88%, white);
   background: rgb(255 255 255 / 0.76);
   padding: 0.72rem 0.9rem; font-size: 0.875rem; color: var(--color-ink);
@@ -91,7 +91,7 @@ body {
   &:disabled { cursor: not-allowed; opacity: 0.62; background: rgb(27 29 24 / 0.035); }
 }
 @utility field-dark {
-  width: 100%; border-radius: 9999px; border: 1px solid rgb(242 237 228 / 0.2);
+  width: 100%; min-height: 44px; border-radius: 9999px; border: 1px solid rgb(242 237 228 / 0.2);
   background: rgb(255 255 255 / 0.035); color: var(--color-paper);
   padding: 0.68rem 1.1rem; font-size: 0.875rem; outline: none;
   transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
@@ -105,27 +105,3 @@ body {
   &:disabled { cursor: not-allowed; opacity: 0.55; }
 }
 
-/* AR: قوس شبه دائري أعلى ساعة Hero فقط، مع تلاشي كامل أسفل الرسم ليمتزج مع البطاقة.
-   EN: A near-circular top arch on the Hero watch, fading fully into the card at the bottom. */
-.hero-watch-frame {
-  border-radius: 50% 50% 0 0 / 39% 39% 0 0;
-  background: var(--color-ink);
-}
-.hero-watch-frame__image {
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 66%,
-    rgb(0 0 0 / 0.78) 80%,
-    rgb(0 0 0 / 0.32) 92%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 66%,
-    rgb(0 0 0 / 0.78) 80%,
-    rgb(0 0 0 / 0.32) 92%,
-    transparent 100%
-  );
-}

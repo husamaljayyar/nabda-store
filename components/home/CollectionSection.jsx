@@ -13,7 +13,7 @@ export default function CollectionSection({
   if (!products?.length) return null;
 
   const isFragrance = kind === "PERFUME";
-  const gridColumns = products.length >= 4 ? "md:grid-cols-4" : "md:grid-cols-3";
+  const gridColumns = products.length >= 4 ? "md:grid-cols-4" : products.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2";
 
   return (
     <section id={id} className="wrap py-14 md:py-[4.5rem]">
@@ -32,7 +32,7 @@ export default function CollectionSection({
 
         <Link
           href={shopHref({ kind })}
-          className="inline-flex shrink-0 items-center gap-2 text-[12px] font-semibold tracking-wide text-ink/75 underline decoration-line underline-offset-[5px] transition hover:text-pulse hover:decoration-pulse"
+          className="inline-flex min-h-11 shrink-0 items-center gap-2 text-[12px] font-semibold tracking-wide text-ink/75 underline decoration-line underline-offset-[5px] transition hover:text-pulse hover:decoration-pulse"
         >
           {isFragrance ? "Explore all fragrances" : "Explore all watches"}
           <svg

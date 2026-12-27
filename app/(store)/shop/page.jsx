@@ -75,18 +75,18 @@ export default async function ShopPage({ searchParams }) {
         <div className="flex flex-wrap items-center gap-2">
           {[["All", undefined], ["Fragrances", "PERFUME"], ["Watches", "WATCH"]].map(([label, kind]) => (
             <Link key={label} href={kind ? shopHref({ ...filters, kind, sort }) : shopHref({ sort })}
-              className={`rounded-full border px-4 py-1.5 text-sm transition ${filters.kind === kind ? "border-ink bg-ink text-paper" : "border-line hover:border-ink"}`}>{label}</Link>
+              className={`inline-flex min-h-11 items-center rounded-full border px-4 py-2 text-sm transition ${filters.kind === kind ? "border-ink bg-ink text-paper" : "border-line hover:border-ink"}`}>{label}</Link>
           ))}
           {active.filter(([k]) => k !== "kind").map(([k, v]) => (
             <Link key={k} href={shopHref({ ...filters, [k]: undefined, sort })} aria-label={`Remove filter ${chipLabel(k, v)}`}
-              className="rounded-full bg-sand px-3 py-1.5 text-sm transition hover:bg-line">{chipLabel(k, v)} ×</Link>
+              className="inline-flex min-h-11 items-center rounded-full bg-sand px-3 py-2 text-sm transition hover:bg-line">{chipLabel(k, v)} ×</Link>
           ))}
         </div>
         <nav aria-label="Sort" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
           <span className="text-muted">Sort</span>
           {SORT_OPTIONS.map((o) => (
             <Link key={o.label} href={shopHref({ ...filters, sort: o.value })} aria-current={sort === o.value ? "true" : undefined}
-              className={`underline-offset-4 ${sort === o.value ? "underline" : "text-muted hover:text-ink"}`}>{o.label}</Link>
+              className={`inline-flex min-h-11 items-center underline-offset-4 ${sort === o.value ? "underline" : "text-muted hover:text-ink"}`}>{o.label}</Link>
           ))}
         </nav>
       </div>

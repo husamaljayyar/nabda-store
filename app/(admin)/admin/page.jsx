@@ -63,12 +63,12 @@ export default async function AdminOverview() {
       </dl>
 
       {canViewOrders && <section className="mt-10">
-        <div className="flex items-baseline justify-between gap-4"><h2 className="font-display text-2xl">Recent orders</h2><Link href="/admin/orders" className="text-sm underline underline-offset-4">All orders</Link></div>
+        <div className="flex items-baseline justify-between gap-4"><h2 className="font-display text-2xl">Recent orders</h2><Link href="/admin/orders" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4">All orders</Link></div>
         <div className="mt-4">{recent.length ? <Table columns={orderColumns} rows={recent} rowKey="ref" /> : <p className="rounded-md border border-line bg-white p-6 text-sm text-muted">No orders yet.</p>}</div>
       </section>}
 
       {canViewProducts && <section className="mt-10">
-        <div className="flex items-baseline justify-between gap-4"><h2 className="font-display text-2xl">Running low</h2><Link href="/admin/products" className="text-sm underline underline-offset-4">Manage products</Link></div>
+        <div className="flex items-baseline justify-between gap-4"><h2 className="font-display text-2xl">Running low</h2><Link href="/admin/products" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4">Manage products</Link></div>
         <ul className="mt-4 divide-y divide-line rounded-md border border-line bg-white text-sm">
           {low.map((product) => <li key={product.id} className="flex justify-between gap-4 px-4 py-3"><span>{product.name}</span><span className="text-pulse">{product.stock} left</span></li>)}
           {!low.length && <li className="px-4 py-3 text-muted">No low-stock products.</li>}

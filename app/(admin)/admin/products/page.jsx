@@ -23,7 +23,7 @@ export default async function AdminProducts() {
           <tbody className="divide-y divide-line">
             {products.map((product) => (
               <tr key={product.id}>
-                <td className="px-4 py-3"><div className="flex items-center gap-3"><span className="relative size-12 overflow-hidden rounded bg-sand"><Image src={product.image} alt="" fill sizes="48px" className="object-cover" /></span><span><strong className="block font-medium">{product.name}</strong><span className="text-xs text-muted">{product.slug}</span></span></div></td>
+                <td className="px-4 py-3"><div className="flex items-center gap-3"><span className="relative aspect-[4/5] w-12 shrink-0 overflow-hidden rounded bg-sand"><Image src={product.image} alt="" fill sizes="48px" className="object-cover" /></span><span><strong className="block font-medium">{product.name}</strong><span className="text-xs text-muted">{product.slug}</span></span></div></td>
                 <td className="px-4 py-3">{kindLabel[product.kind]}</td>
                 <td className="px-4 py-3 font-medium">{formatPrice(product.price)}</td>
                 <td className="px-4 py-3"><span className={product.stock <= 5 ? "text-pulse" : ""}>{product.stock}</span></td>

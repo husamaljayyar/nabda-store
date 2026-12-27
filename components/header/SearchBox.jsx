@@ -57,7 +57,7 @@ export default function SearchBox({ items }) {
                 {results.slice(0, 5).map((r) => (
                   <li key={r.slug}>
                     <Link href={`/products/${r.slug}`} onClick={() => setOpen(false)} className="flex items-center gap-3 px-3 py-2 transition hover:bg-sand/60">
-                      <span className="relative size-12 shrink-0 overflow-hidden rounded bg-sand">
+                      <span className="relative aspect-[4/5] w-12 shrink-0 overflow-hidden rounded bg-sand">
                         <Image src={r.image} alt="" fill sizes="48px" className="object-cover" />
                       </span>
                       <span className="min-w-0 flex-1">

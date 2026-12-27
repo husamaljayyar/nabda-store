@@ -11,6 +11,8 @@ import {
   MAX_PRODUCT_IMAGE_UPLOAD_BYTES,
   PRODUCT_IMAGE_MAX_HEIGHT,
   PRODUCT_IMAGE_MAX_WIDTH,
+  PRODUCT_IMAGE_MIN_HEIGHT,
+  PRODUCT_IMAGE_MIN_WIDTH,
   isAnimatedImageBytes,
   isImageMimeType,
 } from "@/lib/product-image-config";
@@ -89,12 +91,24 @@ async function convertToWebp(inputBuffer) {
     throw new Error("The image dimensions are too large. Maximum supported dimensions are 50 megapixels.");
   }
 
+  // Respect EXIF orientation when checking source dimensions. We never upscale a small
+  // upload: require enough real pixels before producing the exact catalogue crop.
+  const swapsDimensions = [5, 6, 7, 8].includes(metadata.orientation);
+  const orientedWidth = swapsDimensions ? metadata.height : metadata.width;
+  const orientedHeight = swapsDimensions ? metadata.width : metadata.height;
+  if (orientedWidth < PRODUCT_IMAGE_MIN_WIDTH || orientedHeight < PRODUCT_IMAGE_MIN_HEIGHT) {
+    throw new Error("Product photos must be at least 1200 × 1500 pixels before cropping.");
+  }
+
   const { data, info } = await source
-    .rotate() // AR: تطبيق اتجاه EXIF قبل تغيير الحجم. EN: Apply EXIF orientation before resizing.
+    .rotate() // Apply EXIF orientation before cropping.
+    .flatten({ background: "#e9e1d5" })
+    .modulate({ brightness: 1.025, saturation: 0.96 })
     .resize({
       width: PRODUCT_IMAGE_MAX_WIDTH,
       height: PRODUCT_IMAGE_MAX_HEIGHT,
-      fit: "inside",
+      fit: "cover",
+      position: sharp.strategy.attention,
       withoutEnlargement: true,
     })
     .webp({ quality: 80, effort: 5, smartSubsample: true })

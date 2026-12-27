@@ -28,7 +28,7 @@ export default async function HelpPage({ params }) {
             {Object.entries(helpPages).map(([key, p]) => (
               <li key={key}>
                 <Link href={`/help/${key}`} aria-current={key === slug ? "page" : undefined}
-                  className={`block rounded-md px-3 py-2 transition ${key === slug ? "bg-sand font-medium" : "text-muted hover:text-ink"}`}>{p.title}</Link>
+                  className={`flex min-h-11 w-full items-center rounded-md px-3 py-2 transition ${key === slug ? "bg-sand font-medium" : "text-muted hover:text-ink"}`}>{p.title}</Link>
               </li>
             ))}
           </ul>

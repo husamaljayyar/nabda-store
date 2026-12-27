@@ -52,7 +52,7 @@ export default function Footer() {
                 <li key={item.label}>
                   <Link
                     href={linkHref(item)}
-                    className="transition-colors duration-200 hover:text-paper"
+                    className="inline-flex min-h-11 items-center transition-colors duration-200 hover:text-paper"
                   >
                     {item.label}
                   </Link>

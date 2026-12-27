@@ -35,7 +35,7 @@ export default async function MyOrdersPage() {
       <section className="wrap py-12">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm text-muted">Signed in as <strong className="text-ink">{user.email}</strong></p>
-          <Link href="/account" className="text-sm underline underline-offset-4">Back to account</Link>
+          <Link href="/account" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4">Back to account</Link>
         </div>
         {orders.length ? (
           <div className="space-y-4">
