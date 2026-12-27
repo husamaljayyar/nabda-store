@@ -45,8 +45,8 @@ export default function ServiceHighlights() {
                 <span className="font-display text-2xl text-ink/25">{service.number}</span>
               </div>
               <h3 className="mt-6 font-display text-[1.6rem] leading-tight">{service.title}</h3>
-              <p className="mt-3 text-[13px] leading-7 text-muted">{service.text}</p>
-              <Link href={service.href} className="mt-auto inline-flex items-center gap-2 pt-6 text-[11px] font-semibold underline decoration-line underline-offset-4 transition-colors hover:text-pulse">
+              <p className="mt-3 text-[14px] leading-7 text-muted">{service.text}</p>
+              <Link href={service.href} className="mt-auto inline-flex items-center gap-2 pt-6 text-[12px] font-semibold underline decoration-line underline-offset-4 transition-colors hover:text-pulse">
                 {service.action}<span aria-hidden="true">→</span>
               </Link>
             </article>

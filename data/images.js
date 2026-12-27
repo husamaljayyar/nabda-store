@@ -32,8 +32,8 @@ export const images = {
     watchMovement: "/images/cat-watch-movement.webp",
     atelier: "/images/atelier.webp",
     journalWatch: "/images/products/classic-dial.webp",
-    // Blank-label satin fragrance editorial; replaces a visibly branded bottle.
-    journalFragrance: "https://images.pexels.com/photos/8553210/pexels-photo-8553210.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    // Nabda-branded amber bottle with a charcoal label and gold wordmark for the fragrance journal.
+    journalFragrance: "/images/products/nabda-amber-cedar.webp",
     // Generated fragrance-and-timepiece editorial image for The Nabda Pairing.
     nabdaPairing: "/images/sections/nabda-pairing.webp",
   },

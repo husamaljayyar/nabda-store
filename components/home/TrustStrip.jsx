@@ -19,8 +19,8 @@ export default function TrustStrip() {
               <svg viewBox="0 0 24 24" className="size-[19px]" fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICONS[item.icon]}</svg>
             </span>
             <div className="min-w-0">
-              <p className="text-[12px] font-semibold tracking-tight">{item.title}</p>
-              <p className="mt-0.5 text-[11px] leading-4 text-muted">{item.text}</p>
+              <p className="text-[13px] font-semibold tracking-tight">{item.title}</p>
+              <p className="mt-0.5 text-[12px] leading-5 text-muted">{item.text}</p>
             </div>
           </li>
         ))}

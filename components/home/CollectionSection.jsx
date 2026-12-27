@@ -25,14 +25,14 @@ export default function CollectionSection({
           <h2 className="mt-2 font-display text-3xl leading-tight tracking-tight sm:text-4xl md:text-[2.65rem]">
             {title}
           </h2>
-          <p className="mt-3 max-w-xl text-[13px] leading-7 text-muted">
+          <p className="mt-3 max-w-xl text-[14px] leading-7 text-muted">
             {description}
           </p>
         </div>
 
         <Link
           href={shopHref({ kind })}
-          className="inline-flex shrink-0 items-center gap-2 text-[11px] font-semibold tracking-wide text-ink/75 underline decoration-line underline-offset-[5px] transition hover:text-pulse hover:decoration-pulse"
+          className="inline-flex shrink-0 items-center gap-2 text-[12px] font-semibold tracking-wide text-ink/75 underline decoration-line underline-offset-[5px] transition hover:text-pulse hover:decoration-pulse"
         >
           {isFragrance ? "Explore all fragrances" : "Explore all watches"}
           <svg

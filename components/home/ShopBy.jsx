@@ -45,8 +45,8 @@ export default async function ShopBy() {
                 {isFragrance ? "FRAGRANCE DISCOVERY" : "WATCH MOVEMENTS"}
               </p>
               <h2 className="mt-3 max-w-[19rem] font-display text-[1.85rem] leading-[1.08] tracking-tight sm:text-[2rem]">{panel.title}</h2>
-              <p className={"mt-3 max-w-[22rem] text-[13px] leading-7 " + styles.description}>{panel.text}</p>
-              <Link href={shopHref({ kind: panel.kind })} className={"mt-5 inline-flex items-center gap-3 rounded-full px-4 py-2.5 text-[11px] font-semibold transition-colors " + styles.button}>
+              <p className={"mt-3 max-w-[22rem] text-[14px] leading-7 " + styles.description}>{panel.text}</p>
+              <Link href={shopHref({ kind: panel.kind })} className={"mt-5 inline-flex items-center gap-3 rounded-full px-4 py-2.5 text-[12px] font-semibold transition-colors " + styles.button}>
                 {isFragrance ? "Shop fragrances" : "Shop watches"}
                 <svg viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M5 12h14m-6-6 6 6-6 6" />
@@ -56,7 +56,7 @@ export default async function ShopBy() {
                 <ul className="mt-auto flex flex-wrap gap-x-3 gap-y-1.5 pt-5" aria-label={isFragrance ? "Fragrance families" : "Watch movements"}>
                   {panel.options.map((option) => (
                     <li key={option.value}>
-                      <Link href={shopHref({ kind: panel.kind, [panel.facet]: option.value })} className={"text-[10px] font-medium underline decoration-current/30 underline-offset-4 transition-colors " + styles.facet}>
+                      <Link href={shopHref({ kind: panel.kind, [panel.facet]: option.value })} className={"text-[11px] font-medium underline decoration-current/30 underline-offset-4 transition-colors " + styles.facet}>
                         {option.value}<span className="ms-1 opacity-65">{option.count}</span>
                       </Link>
                     </li>
@@ -67,9 +67,10 @@ export default async function ShopBy() {
             <div className="relative min-h-[220px] overflow-hidden sm:min-h-full">
               <Image
                 src={panel.image}
-                alt={isFragrance ? "Two perfume bottles on a warm neutral display" : "Detailed watch movement on a dark neutral surface"}
+                alt={isFragrance ? "Two perfume bottles on a warm neutral display" : "Close-up of an automatic watch movement with gears and a leather strap"}
                 fill
                 sizes="(min-width: 768px) 22vw, 100vw"
+                style={isFragrance ? undefined : { filter: "sepia(0.28) saturate(0.88) contrast(1.02)" }}
                 className={"object-cover " + styles.imagePosition}
               />
             </div>

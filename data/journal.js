@@ -25,7 +25,7 @@ export const articles = [
     readingTime: "3 min read",
     publishedAt: "November 2026",
     image: images.sections.journalFragrance,
-    imageAlt: "Minimal perfume bottle photographed in natural light",
+    imageAlt: "Nabda amber fragrance bottle with a dark label and gold wordmark in warm studio light",
     paragraphs: [
       { heading: "The first impression", text: "Top notes are usually the first details you notice. Citrus, aromatic herbs and bright spices can bring a fragrance into focus quickly, then soften as the composition warms on skin." },
       { heading: "The heart of the composition", text: "Heart notes emerge as the opening settles. Florals, spices and green notes can add shape and texture, connecting the brightness of the opening to the deeper materials beneath it." },
