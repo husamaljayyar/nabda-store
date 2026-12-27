@@ -1,7 +1,7 @@
 import { productTabs, lowStock } from "@/data/site";
 import { getProducts, getLowStock } from "@/server/queries/products";
 import { linkHref } from "@/lib/format";
-import ProductCard from "@/components/ProductCard";
+import HomeProductCard from "@/components/home/HomeProductCard";
 import SectionHead from "@/components/SectionHead";
 import Hero from "@/components/home/Hero";
 import QuickLinks from "@/components/home/QuickLinks";
@@ -37,7 +37,7 @@ export default async function HomePage() {
         <section className="wrap py-12 text-ink">
           <SectionHead title={lowStock.title} text={lowStock.text} cta={lowStock.cta} />
           <div className="mt-8 grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-4">
-            {fewLeft.map((p) => <ProductCard key={p.id} product={p} />)}
+            {fewLeft.map((product) => <HomeProductCard key={product.id} product={product} />)}
           </div>
         </section>
       )}

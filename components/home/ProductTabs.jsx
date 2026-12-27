@@ -1,37 +1,117 @@
 "use client";
-// AR: تبويبات منتجات: الأقسام الثلاثة تصل من السيرفر جاهزة، وuseState يحدد التبويب الظاهر فقط. لا طلبات إضافية عند التبديل.
-// EN: Product tabs: the three groups arrive ready from the server and useState only decides which one shows. No extra requests on switch.
-import { useState } from "react";
+
+import { useId, useState } from "react";
 import Link from "next/link";
-import ProductCard from "@/components/ProductCard";
+import HomeProductCard from "@/components/home/HomeProductCard";
 
 export default function ProductTabs({ title, tabs }) {
-  const [active, setActive] = useState(tabs[0].id);
-  const tab = tabs.find((t) => t.id === active);
+  const [active, setActive] = useState(tabs[0]?.id);
+  const idPrefix = useId();
+  const tab = tabs.find((item) => item.id === active) ?? tabs[0];
+
+  function handleTabKeyDown(event, currentIndex) {
+    let nextIndex;
+
+    if (event.key === "ArrowRight") nextIndex = (currentIndex + 1) % tabs.length;
+    if (event.key === "ArrowLeft") nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+    if (event.key === "Home") nextIndex = 0;
+    if (event.key === "End") nextIndex = tabs.length - 1;
+
+    if (nextIndex === undefined) return;
+
+    event.preventDefault();
+    const nextTab = tabs[nextIndex];
+    setActive(nextTab.id);
+    document.getElementById(idPrefix + "-tab-" + nextTab.id)?.focus();
+  }
 
   return (
     <section className="wrap py-14 text-ink md:py-[4.5rem]">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line/80 pb-5">
+      <div className="flex flex-col gap-5 border-b border-line/80 pb-5 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-pulse">Considered essentials</p>
-          <h2 className="font-display text-3xl tracking-tight md:text-[2.8rem]">{title}</h2>
+          <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-pulse">
+            Considered essentials
+          </p>
+          <h2 className="font-display text-3xl tracking-tight md:text-[2.8rem]">
+            {title}
+          </h2>
         </div>
-        <div role="tablist" aria-label={title} className="flex flex-wrap gap-2">
-          {tabs.map((t) => (
-            <button key={t.id} type="button" role="tab" id={`tab-${t.id}`} aria-selected={t.id === active} aria-controls="tab-panel"
-              onClick={() => setActive(t.id)}
-              className={`rounded-full border px-4 py-2 text-[11px] font-medium tracking-wide transition duration-200 ${t.id === active ? "border-ink bg-ink text-paper shadow-sm" : "border-line bg-white/30 hover:border-ink hover:bg-white/70"}`}>
-              {t.label}
-            </button>
-          ))}
+
+        <div className="flex min-w-0 flex-col items-start gap-3 md:items-end">
+          <div
+            role="tablist"
+            aria-label={title}
+            className="flex max-w-full flex-wrap gap-2"
+          >
+            {tabs.map((item, index) => {
+              const selected = item.id === tab.id;
+              const tabId = idPrefix + "-tab-" + item.id;
+
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  id={tabId}
+                  aria-selected={selected}
+                  aria-controls={idPrefix + "-panel"}
+                  tabIndex={selected ? 0 : -1}
+                  onClick={() => setActive(item.id)}
+                  onKeyDown={(event) => handleTabKeyDown(event, index)}
+                  className={
+                    "rounded-full border px-4 py-2 text-[11px] font-medium tracking-wide transition duration-200 focus-visible:outline-offset-2 " +
+                    (selected
+                      ? "border-ink bg-ink text-paper shadow-sm"
+                      : "border-line bg-white/30 text-ink hover:border-ink hover:bg-white/70")
+                  }
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <Link
+            href={tab.href}
+            className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-wide text-ink/75 underline decoration-line underline-offset-[5px] transition hover:text-pulse hover:decoration-pulse"
+          >
+            {tab.cta}
+            <svg
+              viewBox="0 0 24 24"
+              className="size-3.5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14m-6-6 6 6-6 6" />
+            </svg>
+          </Link>
         </div>
       </div>
 
-      <div role="tabpanel" id="tab-panel" aria-labelledby={`tab-${tab.id}`} className="mt-7 grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-5 md:mt-9 md:grid-cols-4 md:gap-x-6 md:gap-y-10">
-        {tab.products.map((p) => <ProductCard key={p.id} product={p} />)}
+      <div
+        role="tabpanel"
+        id={idPrefix + "-panel"}
+        aria-labelledby={idPrefix + "-tab-" + tab.id}
+        className="mt-7 grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-5 md:mt-9 md:grid-cols-4 md:gap-x-6 md:gap-y-10"
+      >
+        {tab.products.length > 0 ? (
+          tab.products.map((product) => (
+            <HomeProductCard key={product.id} product={product} />
+          ))
+        ) : (
+          <p className="col-span-full py-10 text-center text-sm text-muted">
+            No products are available in this collection yet.
+          </p>
+        )}
       </div>
 
-      <Link href={tab.href} className="mt-8 inline-flex items-center gap-2 text-[12px] font-medium tracking-wide underline decoration-line underline-offset-[5px] transition hover:text-pulse hover:decoration-pulse">{tab.cta}</Link>
+      <p className="sr-only" aria-live="polite">
+        Showing {tab.label} products.
+      </p>
     </section>
   );
 }
