@@ -4,7 +4,7 @@
 //     (5) احفظها WebP بأعلى جودة تدخل في الحجم المسموح (يبدأ من 84 وينزل بخطوات حتى 68 كحد أدنى).
 // EN: Turns the site's 23 photos into local WebP files in public/images/. Run once on your machine, never while the site runs.
 //     Per image: (1) use a file from scripts/originals/ if present, else download from Pexels at width 2400
-//     (2) fix orientation (EXIF) (3) only shrink, never enlarge (4) crop products to 3:4 around the subject
+//     (2) fix orientation (EXIF) (3) only shrink, never enlarge (4) crop products to 4:5 at 1200 × 1500 without upscaling
 //     (5) save as WebP at the highest quality that fits the size budget (starts at 84, steps down to a floor of 68).
 //
 // Usage:  node scripts/optimize-images.mjs          (skips files that already exist, so it is safe to re-run)
@@ -19,10 +19,10 @@ const OUT_DIR = path.join(root, "public/images");
 const ORIGINALS_DIR = path.join(root, "scripts/originals");
 const FORCE = process.argv.includes("--force");
 
-// AR: ثلاثة أنواع. الأبعاد من IMAGE_LINKS.md والواجهة تقصّ الصور بـ object-cover حسب كل قسم، فلا نقصّ إلا المنتجات (3:4).
-// EN: Three kinds. Sizes come from IMAGE_LINKS.md; the UI crops with object-cover per section, so only products are cropped (3:4).
+// AR: ثلاثة أنواع. الأبعاد من IMAGE_LINKS.md والواجهة تقصّ الصور بـ object-cover حسب كل قسم، فنعالج صور المنتجات فقط بنسبة 4:5.
+// EN: Three kinds. Sizes come from IMAGE_LINKS.md; the UI crops with object-cover per section, so product photos use a precise 4:5 catalogue crop.
 const KINDS = {
-  product: { width: 900, height: 1200, budgetKB: 150 }, // 3:4 portrait
+  product: { width: 1200, height: 1500, budgetKB: 220 }, // 4:5 portrait at the catalogue target size
   wide: { width: 1600, budgetKB: 250 },
   medium: { width: 1200, budgetKB: 250 },
 };
@@ -68,7 +68,7 @@ async function findOriginal(name) {
 // AR: ينزّل الصورة بعرض 2400 (أكبر من أي هدف فلا نبدأ من نسخة صغيرة) مع محاولتين إضافيتين عند الفشل.
 // EN: Downloads at width 2400 (bigger than any target so we never start from a small copy), with two retries.
 async function download(id) {
-  const url = `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=2400`;
+  const url = `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=3000`;
   let lastError;
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
@@ -89,9 +89,16 @@ async function download(id) {
 // EN: Resize/crop then encode. withoutEnlargement = never upscale a smaller image (upscaling is what really hurts quality).
 //     position attention = when cropping, sharp keeps the most detailed/contrasty area (usually the subject).
 async function build(input, spec) {
-  const base = sharp(input).rotate();
+  const base = sharp(input, { limitInputPixels: 50_000_000 }).rotate();
+  const metadata = await base.metadata();
+  if (spec.height && (!metadata.width || !metadata.height || metadata.width < spec.width || metadata.height < spec.height)) {
+    throw new Error(`source is ${metadata.width}x${metadata.height}; product photography must be at least ${spec.width}x${spec.height}`);
+  }
   const resized = spec.height
-    ? base.resize({ width: spec.width, height: spec.height, fit: "cover", position: sharp.strategy.attention, withoutEnlargement: true })
+    ? base
+      .flatten({ background: "#e9e1d5" })
+      .modulate({ brightness: 1.025, saturation: 0.96 })
+      .resize({ width: spec.width, height: spec.height, fit: "cover", position: sharp.strategy.attention, withoutEnlargement: true })
     : base.resize({ width: spec.width, withoutEnlargement: true });
   let best;
   for (const quality of [84, 80, 76, 72, 68]) {

@@ -2,11 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { formatPrice, specLine, tagLabel, kindLabel } from "@/lib/format";
 import QuickAddButton from "@/components/cart/QuickAddButton";
-import ProductBottleBrand from "@/components/product/ProductBottleBrand";
 
 export default function ProductCard({ product }) {
   const low = product.stock > 0 && product.stock <= 5;
-  const cardSurface = product.kind === "PERFUME" ? "bg-[#e9e0d3]" : "bg-[#e3e0d9]";
+  const cardSurface = "bg-[#e9e1d5]";
 
   return (
     <article className="group/product min-w-0">
@@ -16,12 +15,9 @@ export default function ProductCard({ product }) {
             src={product.image}
             alt={product.name + " product photograph"}
             fill
-            sizes="(min-width: 1280px) 22vw, (min-width: 768px) 25vw, 50vw"
-            style={{ objectPosition: product.slug === "citrus-veil" ? "center 54%" : "center" }}
+            sizes="(min-width: 1280px) 280px, (min-width: 768px) 25vw, 50vw"
             className="object-cover transition-transform duration-700 ease-out group-hover/product:scale-[1.04] motion-reduce:transition-none"
           />
-          <ProductBottleBrand slug={product.slug} />
-          <span className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#1b1d18]/15 to-transparent opacity-70" />
           {product.tag && (
             <span className="absolute start-3 top-3 rounded-full border border-white/40 bg-paper/90 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-ink shadow-sm backdrop-blur-sm">
               {tagLabel[product.tag] ?? product.tag}

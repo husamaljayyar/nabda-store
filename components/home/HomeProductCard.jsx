@@ -2,13 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { formatPrice, kindLabel, specLine, tagLabel } from "@/lib/format";
 import QuickAddButton from "@/components/cart/QuickAddButton";
-import ProductBottleBrand from "@/components/product/ProductBottleBrand";
 
 // Homepage-only card: the general product card remains unchanged on shop and detail pages.
 export default function HomeProductCard({ product }) {
   const isLowStock = product.stock > 0 && product.stock <= 5;
-  const surface = product.kind === "PERFUME" ? "bg-[#e9e1d5]" : "bg-[#e4e2dc]";
-  const imagePosition = product.slug === "citrus-veil" ? "center 54%" : "center";
+  const surface = "bg-[#e9e1d5]";
 
   return (
     <article className="group/home-product min-w-0">
@@ -22,13 +20,9 @@ export default function HomeProductCard({ product }) {
             src={product.image}
             alt={product.name + " product photograph"}
             fill
-            sizes="(min-width: 1280px) 22vw, (min-width: 768px) 24vw, 50vw"
-            quality={86}
-            style={{ objectPosition: imagePosition }}
-            className="object-cover transition-transform duration-700 ease-out group-hover/home-product:scale-[1.035] motion-reduce:transition-none"
+            sizes="(min-width: 1280px) 280px, (min-width: 768px) 24vw, 50vw"
+            className="object-cover object-center transition-transform duration-700 ease-out group-hover/home-product:scale-[1.035] motion-reduce:transition-none"
           />
-          <ProductBottleBrand slug={product.slug} />
-          <span className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#1b1d18]/[0.12] to-transparent" />
           {product.tag && (
             <span className="absolute start-3 top-3 rounded-full border border-white/60 bg-paper/95 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.13em] text-ink shadow-sm">
               {tagLabel[product.tag] ?? product.tag}
