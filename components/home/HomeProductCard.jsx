@@ -22,8 +22,8 @@ export default function HomeProductCard({ product }) {
             src={product.image}
             alt={product.name + " product photograph"}
             fill
-            sizes="(min-width: 1280px) 22vw, (min-width: 768px) 24vw, 50vw"
-            quality={86}
+            sizes="(min-width: 1280px) 24vw, (min-width: 768px) 23vw, 50vw"
+            quality={95}
             style={{ objectPosition: imagePosition }}
             className="object-cover transition-transform duration-700 ease-out group-hover/home-product:scale-[1.035] motion-reduce:transition-none"
           />

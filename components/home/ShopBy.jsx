@@ -69,7 +69,8 @@ export default async function ShopBy() {
                 src={panel.image}
                 alt={isFragrance ? "Two perfume bottles on a warm neutral display" : "Close-up of an automatic watch movement with gears and a leather strap"}
                 fill
-                sizes="(min-width: 768px) 22vw, 100vw"
+                sizes="(min-width: 1280px) 24vw, (min-width: 768px) 23vw, 100vw"
+                quality={90}
                 style={isFragrance ? undefined : { filter: "sepia(0.28) saturate(0.88) contrast(1.02)" }}
                 className={"object-cover " + styles.imagePosition}
               />
