@@ -7,6 +7,7 @@ import { trust } from "@/data/site";
 import { siteUrl } from "@/lib/site";
 import ProductCard from "@/components/ProductCard";
 import AddToCart from "@/components/cart/AddToCart";
+import ProductBottleBrand from "@/components/product/ProductBottleBrand";
 
 // AR: تُنفَّذ وقت البناء وتعيد قائمة الروابط التي يجب توليدها مسبقاً (صفحة لكل منتج).
 // EN: Runs at build time and returns the list of paths to pre-generate (one page per product).
@@ -71,6 +72,7 @@ export default async function ProductPage({ params }) {
       <div className="mt-6 grid gap-10 md:grid-cols-2 lg:gap-16">
         <div className="grain relative aspect-[3/4] overflow-hidden rounded-md bg-sand">
           <Image src={product.image} alt={product.name} fill priority sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+          <ProductBottleBrand slug={product.slug} />
         </div>
 
         <div className="md:pt-4">

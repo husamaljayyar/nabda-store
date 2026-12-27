@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120" fill="none">
+  <defs>
+    <linearGradient id="nabda-gold" x1="0" y1="12" x2="0" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8D6428"/>
+      <stop offset="0.2" stop-color="#D3B16B"/>
+      <stop offset="0.42" stop-color="#F7E8B8"/>
+      <stop offset="0.62" stop-color="#B6873F"/>
+      <stop offset="0.82" stop-color="#E5C77F"/>
+      <stop offset="1" stop-color="#956A2D"/>
+    </linearGradient>
+    <filter id="nabda-foil-shadow" x="12" y="2" width="336" height="112" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.25"/>
+      <feOffset dy="1.2"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.28"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g filter="url(#nabda-foil-shadow)">
+    <path d="M47 79C66 91 84 96 105 96" stroke="url(#nabda-gold)" stroke-width="2.1" stroke-linecap="round"/>
+    <path d="M253 96C276 94 294 87 313 74C304 91 286 101 266 102" stroke="url(#nabda-gold)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+    <text
+      x="180"
+      y="78"
+      text-anchor="middle"
+      fill="url(#nabda-gold)"
+      stroke="#8B632C"
+      stroke-opacity=".18"
+      stroke-width=".8"
+      paint-order="stroke fill"
+      font-family="Instrument Serif, Georgia, 'Times New Roman', serif"
+      font-style="italic"
+      font-size="76"
+      font-weight="400"
+      letter-spacing="-3.6"
+    >Nabda</text>
+    <path d="M108 96C141 104 220 105 253 96" stroke="url(#nabda-gold)" stroke-width="1.15" stroke-linecap="round" opacity=".88"/>
+  </g>
+</svg>
