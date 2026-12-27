@@ -5,11 +5,11 @@
 //     on the allowlisted images.pexels.com host until downloaded locally. Animated Hero SVGs are separate.
 export const images = {
   products: {
-    "oud-sunset": "https://images.pexels.com/photos/8361523/pexels-photo-8361523.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "oud-sunset": "https://images.pexels.com/photos/11441227/pexels-photo-11441227.jpeg?auto=compress&cs=tinysrgb&w=1200",
     "amber-cedar": "/images/products/amber-cedar.webp",
     "white-musk": "/images/products/white-musk.webp",
     "night-jasmine": "/images/products/night-jasmine.webp",
-    "cedar-studio": "/images/products/cedar-studio.webp",
+    "cedar-studio": "https://images.pexels.com/photos/15574229/pexels-photo-15574229.jpeg?auto=compress&cs=tinysrgb&w=1200",
     // Blank-label sandy perfume still life; replaces a bottle carrying an unrelated brand.
     "citrus-veil": "/images/products/citrus-veil.webp",
     "monolith-38": "/images/products/monolith-38.webp",

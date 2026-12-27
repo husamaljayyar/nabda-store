@@ -149,8 +149,8 @@ export const lowStock = {
 // AR: لوحتان للتصفح بخاصية. الخيارات تُقرأ من المنتجات الموجودة (getFacet).
 // EN: Two panels for browsing by attribute. The options are read from the products that exist (getFacet).
 export const shopBy = [
-  { title: "Find a fragrance by family", text: "Pick the character you like and see what we make in it.", kind: "PERFUME", facet: "family", image: images.sections.fragranceFamilies },
-  { title: "Find a watch by movement", text: "Automatic winds from the motion of your wrist. Quartz keeps time on a battery.", kind: "WATCH", facet: "movement", image: images.sections.watchMovement },
+  { title: "Find a fragrance by family", text: "Explore woody, floral and fresh scent families to find a fragrance that feels like yours.", kind: "PERFUME", facet: "family", image: images.sections.fragranceFamilies },
+  { title: "Find a watch by movement", text: "Compare automatic and quartz movements, then choose the watch that suits how you wear it.", kind: "WATCH", facet: "movement", image: images.sections.watchMovement },
 ];
 
 export const idea = {
@@ -208,8 +208,8 @@ export const footer = {
     ] },
     { title: "Nabda", links: [
       { label: "About Nabda", href: "/about" },
-      { label: "The idea", href: "/#idea" },
-      { label: "How it's made", href: "/#atelier" },
+      { label: "The idea", href: "/about" },
+      { label: "How it's made", href: "/about#making" },
       { label: "Collections", href: "/collections" },
   { label: "Journal", href: "/journal" },
       { label: "My account", href: "/account" },

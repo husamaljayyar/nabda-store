@@ -25,6 +25,7 @@ const SORTS = {
 // Keep the override presentation-only: no product, stock, price, or order data is written.
 const DEMO_IMAGE_OVERRIDES = Object.freeze({
   "oud-sunset": images.products["oud-sunset"],
+  "cedar-studio": images.products["cedar-studio"],
   "solstice-field": images.products["solstice-field"],
   "horizon-auto": images.products["horizon-auto"],
   "citrus-veil": images.products["citrus-veil"],

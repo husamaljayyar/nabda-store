@@ -26,7 +26,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-ink text-paper">
+      <section id="making" className="bg-ink text-paper">
         <div className="wrap grid items-center gap-12 py-16 lg:grid-cols-[1.2fr_1fr]">
           <div className="max-w-xl space-y-5 leading-8 text-paper/75">
             {about.story.map((p) => <p key={p}>{p}</p>)}

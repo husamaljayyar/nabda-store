@@ -8,9 +8,8 @@ import QuickLinks from "@/components/home/QuickLinks";
 import ProductTabs from "@/components/home/ProductTabs";
 import GiftBanner from "@/components/home/GiftBanner";
 import ShopBy from "@/components/home/ShopBy";
-import PulseIdea from "@/components/home/PulseIdea";
-import Atelier from "@/components/home/Atelier";
 import TrustStrip from "@/components/home/TrustStrip";
+import ServiceHighlights from "@/components/home/ServiceHighlights";
 import JournalPreview from "@/components/home/JournalPreview";
 
 // AR: لا نستخدم هنا أي API ديناميكي (cookies وsearchParams...)، فيبنيها Next مرة واحدة وقت البناء
@@ -44,9 +43,8 @@ export default async function HomePage() {
       )}
       <TrustStrip />
       <ShopBy />
+      <ServiceHighlights />
       <JournalPreview />
-      <PulseIdea />
-      <Atelier />
     </main>
   );
 }

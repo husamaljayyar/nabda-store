@@ -16,11 +16,11 @@ Pexels source pages include the download and license details: https://www.pexels
 
 | Local file | Used for | Source page | Direct preview/download URL |
 |---|---|---|---|
-| `public/images/products/oud-sunset.webp` | Amber perfume bottle, warm oud direction | [Pexels](https://www.pexels.com/photo/a-bottle-of-perfume-on-a-white-surface-28100291/) | https://images.pexels.com/photos/28100291/pexels-photo-28100291.jpeg?auto=compress&cs=tinysrgb&w=900 |
+| `public/images/products/oud-sunset.webp` | Brown perfume bottle with warm botanical styling | Pexels photo 11441227 | https://images.pexels.com/photos/11441227/pexels-photo-11441227.jpeg?auto=compress&cs=tinysrgb&w=1200 |
 | `public/images/products/amber-cedar.webp` | Clear bottle with wooden cap | [Pexels](https://www.pexels.com/photo/a-clear-glass-perfume-bottle-with-brown-lid-on-white-surface-4735929/) | https://images.pexels.com/photos/4735929/pexels-photo-4735929.jpeg?auto=compress&cs=tinysrgb&w=900 |
 | `public/images/products/white-musk.webp` | Light fragrance with soft floral styling | [Pexels](https://www.pexels.com/photo/perfume-bottle-on-a-white-surface-surrounded-by-dried-flowers-7796498/) | https://images.pexels.com/photos/7796498/pexels-photo-7796498.jpeg?auto=compress&cs=tinysrgb&w=900 |
 | `public/images/products/night-jasmine.webp` | Minimal perfume bottle on a pale pedestal | [Pexels](https://www.pexels.com/photo/a-perfume-bottle-over-a-white-box-7670683/) | https://images.pexels.com/photos/7670683/pexels-photo-7670683.jpeg?auto=compress&cs=tinysrgb&w=900 |
-| `public/images/products/cedar-studio.webp` | Bottle on warm wood, for woody notes | [Pexels](https://www.pexels.com/photo/minimalist-perfume-bottle-on-wooden-table-31797988/) | https://images.pexels.com/photos/31797988/pexels-photo-31797988.jpeg?auto=compress&cs=tinysrgb&w=900 |
+| `public/images/products/cedar-studio.webp` | Clear perfume bottle with a blank label in a neutral studio | Pexels photo 15574229 | https://images.pexels.com/photos/15574229/pexels-photo-15574229.jpeg?auto=compress&cs=tinysrgb&w=1200 |
 | `public/images/products/citrus-veil.webp` | Blank-label clear perfume bottle with lime, citrus peel and soft stone styling | Original Nabda demo visual (generated, no third-party branding) | Local WebP asset |
 | `public/images/products/monolith-38.webp` | Close, prominent portrait watch with a cream dial, warm metal case and brown leather strap against warm wood | [Pexels — Max Avans](https://www.pexels.com/photo/round-gold-analog-watch-with-brown-leather-strap-5058216/) | https://images.pexels.com/photos/5058216/pexels-photo-5058216.jpeg?auto=compress&cs=tinysrgb&w=1200 |
 | `public/images/products/solstice-field.webp` | Upright field-style watch with a light dial and brown leather strap against a dark neutral background; the product card uses a focused crop | [Pexels — Amaan Mustafa](https://www.pexels.com/photo/an-analog-wristwatch-with-brown-leather-strap-6349111/) | https://images.pexels.com/photos/6349111/pexels-photo-6349111.jpeg?auto=compress&cs=tinysrgb&w=1200 |
@@ -100,3 +100,6 @@ These image sources replace the unrelated branded/duplicate product photos in th
 ## Featured products refresh — December 23, 2026
 
 The **Citrus Veil** demo card now uses the local `public/images/products/citrus-veil.webp` still life (blank label, lime and citrus peel, neutral stone styling). **Heritage Automatic** now resolves to the brand-neutral silver mesh-band Pexels photo 25482574, credited to Márcio Carvalho and free under the Pexels licence. These are demo presentation images, not proof of the exact goods a merchant ships. Replace them with owned SKU photographs before accepting live orders.
+
+
+> **Product image refresh (Dec 27, 2026):** Cedar Studio now uses Pexels photo 15574229, a clear unbranded perfume bottle in a neutral studio setting. Oud Sunset now uses Pexels photo 11441227, a warm brown bottle with botanical styling. Citrus Veil retains its local citrus bottle; the storefront adds a small Nabda product mark within its blank bottle label. These are portfolio presentation images, not verification of the exact stock item.
