@@ -1,13 +1,41 @@
-// The wordmark is rendered as real text, positioned within each blank bottle label.
-// This keeps it crisp at every card size and avoids relying on a tiny raster overlay.
+// The wordmark is placed individually over each perfume bottle's front label/body.
+// Percentages are tuned per source photograph so the mark stays on the bottle as cards resize.
 const BOTTLE_LABELS = Object.freeze({
-  "cedar-studio": {
+  "oud-sunset": {
     left: "50%",
     top: "58%",
+    width: "31%",
+    fontSize: "clamp(11px, 0.95vw, 15px)",
+  },
+  "amber-cedar": {
+    left: "50%",
+    top: "65%",
+    width: "27%",
+    fontSize: "clamp(11px, 0.9vw, 14px)",
+  },
+  "white-musk": {
+    left: "50%",
+    top: "60%",
+    width: "29%",
+    fontSize: "clamp(10px, 0.85vw, 13px)",
+  },
+  "night-jasmine": {
+    left: "50%",
+    top: "70%",
+    width: "28%",
+    fontSize: "clamp(10px, 0.85vw, 13px)",
+  },
+  "cedar-studio": {
+    left: "50%",
+    top: "56%",
+    width: "31%",
+    fontSize: "clamp(12px, 1vw, 16px)",
   },
   "citrus-veil": {
-    left: "50%",
-    top: "59%",
+    left: "57%",
+    top: "60%",
+    width: "27%",
+    fontSize: "clamp(12px, 1vw, 16px)",
   },
 });
 
@@ -19,24 +47,23 @@ export default function ProductBottleBrand({ slug }) {
   return (
     <span
       aria-hidden="true"
-      className="pointer-events-none absolute z-[8] -translate-x-1/2 -translate-y-1/2 whitespace-nowrap font-display text-[clamp(11px,1.15vw,17px)] font-semibold italic leading-none tracking-[-0.075em]"
+      className="pointer-events-none absolute z-[20] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center whitespace-nowrap font-display italic leading-none tracking-[-0.075em]"
       style={{
         left: label.left,
         top: label.top,
-        backgroundImage:
-          "linear-gradient(180deg, #f8e9bd 0%, #d5b36e 24%, #a87935 55%, #edcf82 78%, #956a2d 100%)",
-        WebkitBackgroundClip: "text",
-        backgroundClip: "text",
-        WebkitTextFillColor: "transparent",
-        filter: "drop-shadow(0 0.7px 0.8px rgb(72 47 13 / 0.48))",
+        width: label.width,
+        fontSize: label.fontSize,
+        color: "#c49a4e",
+        textShadow:
+          "0 0.45px 0 #f9e8b8, 0 1.1px 1.5px rgb(70 45 13 / 0.42)",
       }}
     >
-      Nabda
+      <span>Nabda</span>
       <span
-        className="mx-auto mt-[2px] block h-px w-[62%]"
+        className="mt-[3px] block h-px w-[66%]"
         style={{
           background:
-            "linear-gradient(90deg, transparent, #b88a42 20%, #f0d38b 50%, #a97935 80%, transparent)",
+            "linear-gradient(90deg, transparent, #9b7132 18%, #f5dda0 50%, #a77b39 82%, transparent)",
         }}
       />
     </span>

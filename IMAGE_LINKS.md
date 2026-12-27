@@ -103,3 +103,12 @@ The **Citrus Veil** demo card now uses the local `public/images/products/citrus-
 
 
 > **Product image refresh (Dec 27, 2026):** Cedar Studio now uses Pexels photo 15574229, a clear unbranded perfume bottle in a neutral studio setting. Oud Sunset now uses Pexels photo 11441227, a warm brown bottle with botanical styling. Citrus Veil retains its local citrus bottle; the storefront adds a small Nabda product mark within its blank bottle label. These are portfolio presentation images, not verification of the exact stock item.
+
+
+## Nabda fragrance bottle branding (December 27, 2026)
+
+- **Cedar Studio:** Pexels photo 15574229 — a clear perfume bottle with an empty front label, used for the Nabda gold wordmark.
+- **Citrus Veil:** Pexels photo 8361545 — a blank-label perfume bottle on warm sand, with no lemons or food styling.
+- **Oud Sunset:** Pexels photo 11441227 — a brown glass bottle with a blank label and botanical styling.
+
+The Nabda wordmark is positioned per source image rather than using one shared coordinate. The same presentation mark is used on homepage cards, shop cards and product detail images. Pexels photo pages identify these assets as free to use under the Pexels license.

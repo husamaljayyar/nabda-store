@@ -10,8 +10,8 @@ export const images = {
     "white-musk": "/images/products/white-musk.webp",
     "night-jasmine": "/images/products/night-jasmine.webp",
     "cedar-studio": "https://images.pexels.com/photos/15574229/pexels-photo-15574229.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    // Blank-label sandy perfume still life; replaces a bottle carrying an unrelated brand.
-    "citrus-veil": "/images/products/citrus-veil.webp",
+    // Clean, blank-label perfume still life with no fruit or third-party branding.
+    "citrus-veil": "https://images.pexels.com/photos/8361545/pexels-photo-8361545.jpeg?auto=compress&cs=tinysrgb&w=1200",
     "monolith-38": "/images/products/monolith-38.webp",
     "solstice-field": "https://images.pexels.com/photos/29298231/pexels-photo-29298231.jpeg?auto=compress&cs=tinysrgb&w=1200",
     "horizon-auto": "https://images.pexels.com/photos/20564458/pexels-photo-20564458.png?auto=compress&cs=tinysrgb&w=1200",
