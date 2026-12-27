@@ -1,19 +1,13 @@
-import Image from "next/image";
-
-// These two catalog photos contain a blank physical bottle label.
-// Keep the mark constrained to that label; all other products render without it.
+// The wordmark is rendered as real text, positioned within each blank bottle label.
+// This keeps it crisp at every card size and avoids relying on a tiny raster overlay.
 const BOTTLE_LABELS = Object.freeze({
   "cedar-studio": {
-    left: "39%",
-    top: "48%",
-    width: "22%",
-    height: "13%",
+    left: "50%",
+    top: "58%",
   },
   "citrus-veil": {
-    left: "39%",
-    top: "48%",
-    width: "22%",
-    height: "13%",
+    left: "50%",
+    top: "59%",
   },
 });
 
@@ -25,20 +19,25 @@ export default function ProductBottleBrand({ slug }) {
   return (
     <span
       aria-hidden="true"
-      className="pointer-events-none absolute z-[3] block"
+      className="pointer-events-none absolute z-[8] -translate-x-1/2 -translate-y-1/2 whitespace-nowrap font-display text-[clamp(11px,1.15vw,17px)] font-semibold italic leading-none tracking-[-0.075em]"
       style={{
         left: label.left,
         top: label.top,
-        width: label.width,
-        height: label.height,
+        backgroundImage:
+          "linear-gradient(180deg, #f8e9bd 0%, #d5b36e 24%, #a87935 55%, #edcf82 78%, #956a2d 100%)",
+        WebkitBackgroundClip: "text",
+        backgroundClip: "text",
+        WebkitTextFillColor: "transparent",
+        filter: "drop-shadow(0 0.7px 0.8px rgb(72 47 13 / 0.48))",
       }}
     >
-      <Image
-        src="/images/branding/nabda-gold-script.svg"
-        alt=""
-        fill
-        sizes="96px"
-        className="object-contain"
+      Nabda
+      <span
+        className="mx-auto mt-[2px] block h-px w-[62%]"
+        style={{
+          background:
+            "linear-gradient(90deg, transparent, #b88a42 20%, #f0d38b 50%, #a97935 80%, transparent)",
+        }}
       />
     </span>
   );
