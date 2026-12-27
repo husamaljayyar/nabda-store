@@ -63,3 +63,29 @@ test("form fields use restrained hover and focus states", async () => {
   assert.match(css, /box-shadow: 0 0 0 3px rgb\(181 80 47 \/ 0\.085\)/);
   assert.match(css, /@utility field-dark/);
 });
+
+test("responsive product photography allows and requests high-quality variants", async () => {
+  const config = await read("next.config.mjs");
+  const productCard = await read("components/ProductCard.jsx");
+  const homeCard = await read("components/home/HomeProductCard.jsx");
+  const discovery = await read("components/home/ShopBy.jsx");
+
+  assert.match(config, /qualities:\s*\[75,\s*90,\s*95\]/);
+  assert.match(productCard, /quality=\{95\}/);
+  assert.match(homeCard, /quality=\{95\}/);
+  assert.match(discovery, /quality=\{90\}/);
+});
+
+test("signature pairing presents fragrance and watch images in a reduced-motion-safe editorial frame", async () => {
+  const pairing = await read("components/home/SignaturePairing.jsx");
+  const css = await read("app/globals.css");
+
+  assert.match(pairing, /product=\{fragrance\}/);
+  assert.match(pairing, /product=\{watch\}/);
+  assert.match(pairing, /THE SCENT/);
+  assert.match(pairing, /THE TIMEPIECE/);
+  assert.match(pairing, /object-contain/);
+  assert.match(css, /\.signature-visual__grid/);
+  assert.match(css, /\.signature-panel__caption/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
+});
