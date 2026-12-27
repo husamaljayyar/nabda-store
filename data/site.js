@@ -142,7 +142,7 @@ export const giftBanner = {
 
 export const lowStock = {
   title: "Last few pieces",
-  text: "Small runs sell out. These have five or fewer left.",
+  text: "Small runs, sold out. These pieces have five or fewer left.",
   cta: { label: "See all products", href: "/shop" },
 };
 
