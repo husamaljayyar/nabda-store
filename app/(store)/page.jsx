@@ -1,6 +1,6 @@
 import { productTabs, lowStock } from "@/data/site";
 import { getProducts, getLowStock } from "@/server/queries/products";
-import { linkHref, shopHref } from "@/lib/format";
+import { linkHref } from "@/lib/format";
 import HomeProductCard from "@/components/home/HomeProductCard";
 import SectionHead from "@/components/SectionHead";
 import Hero from "@/components/home/Hero";
@@ -17,12 +17,19 @@ import JournalPreview from "@/components/home/JournalPreview";
 // AR: اجلب الكتالوج مرة واحدة، ثم وزّعه على الأقسام لتقليل الاستعلامات وتجنّب تكرار المنتجات الجديدة.
 // EN: Fetch the catalog once, then derive each homepage collection without repeated database queries.
 export default async function HomePage() {
-  const [allProducts, fewLeft] = await Promise.all([
+  const [allProducts, lowStockCandidates] = await Promise.all([
     getProducts({ sort: "new" }),
-    getLowStock(4),
+    getLowStock(20),
   ]);
 
   const newArrivals = allProducts.slice(0, 4);
+  const newArrivalSlugs = new Set(newArrivals.map((product) => product.slug));
+  const fewLeft = lowStockCandidates
+    .filter((product) => !newArrivalSlugs.has(product.slug))
+    .slice(0, 3);
+  const lowStockSlugs = new Set(fewLeft.map((product) => product.slug));
+  const reservedHomepageSlugs = new Set([...newArrivalSlugs, ...lowStockSlugs]);
+
   const tabs = productTabs.tabs.map((tab) => {
     const matchingProducts = tab.params.kind
       ? allProducts.filter((product) => product.kind === tab.params.kind)
@@ -33,25 +40,29 @@ export default async function HomePage() {
       label: tab.label,
       cta: tab.cta,
       href: linkHref(tab.href),
-      products: matchingProducts.slice(0, 4),
+      products: matchingProducts
+        .filter((product) => !lowStockSlugs.has(product.slug))
+        .slice(0, 4),
     };
   });
 
-  const newArrivalSlugs = new Set(newArrivals.map((product) => product.slug));
   const fragranceProducts = allProducts
-    .filter((product) => product.kind === "PERFUME" && !newArrivalSlugs.has(product.slug))
+    .filter(
+      (product) =>
+        product.kind === "PERFUME" &&
+        !reservedHomepageSlugs.has(product.slug),
+    )
     .slice(0, 4);
   const watchProducts = allProducts
-    .filter((product) => product.kind === "WATCH" && !newArrivalSlugs.has(product.slug))
+    .filter(
+      (product) =>
+        product.kind === "WATCH" &&
+        !reservedHomepageSlugs.has(product.slug),
+    )
     .slice(0, 4);
 
-  const signatureFragrance =
-    fragranceProducts[0] ?? allProducts.find((product) => product.kind === "PERFUME");
-  const signatureWatch =
-    watchProducts[0] ?? allProducts.find((product) => product.kind === "WATCH");
-
   return (
-    <main id="main">
+    <main id="main" className="homepage-page">
       <Hero />
       <QuickLinks />
 
@@ -90,11 +101,7 @@ export default async function HomePage() {
         products={watchProducts}
       />
 
-      <SignaturePairing
-        fragrance={signatureFragrance}
-        watch={signatureWatch}
-      />
-
+      <SignaturePairing />
       <ServiceHighlights />
       <JournalPreview />
     </main>
