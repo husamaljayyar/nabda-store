@@ -50,4 +50,10 @@ export const products = [
   { id: 14, slug: "meridian-steel", image: images.products["meridian-steel"], name: "Meridian Steel", brand: "Nabda", kind: "WATCH", price: 465.00, stock: 10, tag: "NEW",
     createdAt: "2026-11-10", description: "A clean stainless-steel timepiece with a dark dial and balanced everyday proportions.",
     attributes: watch(40, "Steel bracelet", "Quartz", "50 m") },
+  { id: 15, slug: "velvet-saffron", image: images.products["velvet-saffron"], name: "Velvet Saffron", brand: "Nabda", kind: "PERFUME", price: 135.00, stock: 4, tag: null,
+    createdAt: "2026-11-13", description: "A softly opulent blend of saffron, rose and suede over a warm amber base.",
+    attributes: perfume("75 ml", "Amber Floral", ["Saffron", "Pink pepper"], ["Rose", "Suede"], ["Amber", "Tonka"]) },
+  { id: 16, slug: "meridian-automatic", image: images.products["meridian-automatic"], name: "Meridian Automatic", brand: "Nabda", kind: "WATCH", price: 685.00, stock: 9, tag: "NEW",
+    createdAt: "2026-11-12", description: "A refined automatic timepiece with a deep forest dial, polished steel case and leather strap.",
+    attributes: watch(40, "Brown leather", "Automatic", "50 m") },
 ];
