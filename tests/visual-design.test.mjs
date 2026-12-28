@@ -63,3 +63,66 @@ test("form fields use restrained hover and focus states", async () => {
   assert.match(css, /box-shadow: 0 0 0 3px rgb\(181 80 47 \/ 0\.085\)/);
   assert.match(css, /@utility field-dark/);
 });
+
+
+test("matched fragrance photos use AVIF sources without temporary edge crops", async () => {
+  const homeCards = await read("components/home/HomeProductCard.jsx");
+  const journal = await read("components/home/JournalPreview.jsx");
+  const pairing = await read("components/home/SignaturePairing.jsx");
+  const registry = await read("data/images.js");
+  const css = await read("app/globals.css");
+
+  const assets = [
+    "nabda-oud-sunset",
+    "nabda-amber-cedar",
+    "nabda-white-musk",
+    "nabda-night-jasmine",
+    "nabda-cedar-studio",
+    "nabda-citrus-veil",
+  ];
+
+  for (const asset of assets) {
+    const image = await readFile(new URL(`../public/images/products/${asset}.avif`, import.meta.url));
+    assert.ok(image.length > 6000, `${asset} should contain the full optimized image asset`);
+    assert.equal(image.toString("ascii", 4, 12), "ftypavif", `${asset} should be an AVIF file`);
+    assert.ok(registry.includes(`/images/products/${asset}.avif`), `${asset} should be registered`);
+  }
+
+  assert.match(registry, /journalFragrance: "\/images\/products\/nabda-amber-cedar\.avif"/);
+  assert.match(registry, /nabdaPairing: "\/images\/sections\/nabda-pairing\.webp"/);
+  assert.match(homeCards, /group-hover\/home-product:scale-\[1\.035\]/);
+  assert.match(homeCards, /quality=\{95\}/);
+  assert.doesNotMatch(homeCards, /EDGE_CROP_SLUGS|scale-\[1\.08\]|scale-\[1\.11\]/);
+  assert.ok(journal.includes('quality={article.slug === "how-a-fragrance-unfolds" ? 95 : 75}'));
+  assert.match(journal, /group-hover:scale-\[1\.04\]/);
+  assert.doesNotMatch(journal, /scale-\[1\.08\]|group-hover:scale-\[1\.11\]/);
+  assert.match(pairing, /quality=\{95\}/);
+  assert.match(pairing, /scale-\[1\.06\]/);
+  assert.match(pairing, /group-hover\/pairing:scale-\[1\.09\]/);
+  assert.match(pairing, /ring-1 ring-inset/);
+  assert.doesNotMatch(css + homeCards + journal + pairing, /photo-clear|filter:\s*blur/);
+});
+
+
+test("database deployment uses the correct direct URL and prepares empty Preview catalogs safely", async () => {
+  const packageJson = JSON.parse(await read("package.json"));
+  const prismaConfig = await read("prisma.config.mjs");
+  const deployScript = await read("scripts/deploy-database.mjs");
+
+  assert.equal(packageJson.scripts.build, "npm run test:visual-polish && node scripts/deploy-database.mjs && next build");
+  assert.equal(packageJson.scripts["test:visual-polish"], "node scripts/test-visual-polish.mjs");
+  assert.match(
+    prismaConfig,
+    /process\.env\.DIRECT_URL \|\| process\.env\.PRISMA_DATABASE_URL \|\| process\.env\.DATABASE_URL/
+  );
+  assert.match(prismaConfig, /PRISMA_MIGRATIONS_PATH/);
+  assert.match(deployScript, /VERCEL_ENV === "preview"/);
+  assert.match(deployScript, /firstCatalogMigration/);
+  assert.match(deployScript, /db:seed/);
+  assert.ok(deployScript.includes('["migrate", "resolve", "--rolled-back", databaseClientMigration]'));
+});
+
+test("Prisma client can use the Vercel pooled database URL when DATABASE_URL is not set", async () => {
+  const client = await read("server/prisma-client.js");
+  assert.match(client, /process\.env\.DATABASE_URL \|\| process\.env\.DATABASE_URL_POOLED/);
+});
