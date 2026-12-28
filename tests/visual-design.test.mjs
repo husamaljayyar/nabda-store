@@ -82,14 +82,21 @@ test("marked fragrance photography gets restrained clarity treatment", async () 
 });
 
 
-test("Vercel builds apply migrations using the environment-specific direct URL", async () => {
+test("database deployment uses the correct direct URL and prepares empty Preview catalogs safely", async () => {
   const packageJson = JSON.parse(await read("package.json"));
   const prismaConfig = await read("prisma.config.mjs");
-  assert.equal(packageJson.scripts.build, "prisma migrate deploy && next build");
+  const deployScript = await read("scripts/deploy-database.mjs");
+
+  assert.equal(packageJson.scripts.build, "node scripts/deploy-database.mjs && next build");
   assert.match(
     prismaConfig,
     /process\.env\.DIRECT_URL \|\| process\.env\.PRISMA_DATABASE_URL \|\| process\.env\.DATABASE_URL/
   );
+  assert.match(prismaConfig, /PRISMA_MIGRATIONS_PATH/);
+  assert.match(deployScript, /VERCEL_ENV === "preview"/);
+  assert.match(deployScript, /firstCatalogMigration/);
+  assert.match(deployScript, /db:seed/);
+  assert.match(deployScript, /migrate resolve.*--rolled-back/);
 });
 
 test("Prisma client can use the Vercel pooled database URL when DATABASE_URL is not set", async () => {
