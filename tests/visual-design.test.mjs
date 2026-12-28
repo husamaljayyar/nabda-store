@@ -87,7 +87,8 @@ test("database deployment uses the correct direct URL and prepares empty Preview
   const prismaConfig = await read("prisma.config.mjs");
   const deployScript = await read("scripts/deploy-database.mjs");
 
-  assert.equal(packageJson.scripts.build, "npm test && node scripts/deploy-database.mjs && next build");
+  assert.equal(packageJson.scripts.build, "npm run test:visual-polish && node scripts/deploy-database.mjs && next build");
+  assert.equal(packageJson.scripts["test:visual-polish"], "node scripts/test-visual-polish.mjs");
   assert.match(
     prismaConfig,
     /process\.env\.DIRECT_URL \|\| process\.env\.PRISMA_DATABASE_URL \|\| process\.env\.DATABASE_URL/
