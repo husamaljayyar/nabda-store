@@ -6,7 +6,7 @@ const args = [
   "--conditions=react-server",
   "--test",
   "--test-name-pattern",
-  "marked photography|database deployment|Prisma client can use",
+  "marked photography|database deployment|Prisma client can use|homepage collections allocate",
   "tests/visual-design.test.mjs",
 ];
 

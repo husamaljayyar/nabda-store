@@ -14,52 +14,59 @@ import SignaturePairing from "@/components/home/SignaturePairing";
 import ServiceHighlights from "@/components/home/ServiceHighlights";
 import JournalPreview from "@/components/home/JournalPreview";
 
-// AR: اجلب الكتالوج مرة واحدة، ثم وزّعه على الأقسام لتقليل الاستعلامات وتجنّب تكرار المنتجات الجديدة.
-// EN: Fetch the catalog once, then derive each homepage collection without repeated database queries.
+// AR: وزّع الكتالوج على أقسام الصفحة الرئيسية دون تكرار، مع حصة متوازنة لكل نوع.
+// EN: Allocate the catalog across homepage sections without duplicates, keeping each product category balanced.
 export default async function HomePage() {
   const [allProducts, lowStockCandidates] = await Promise.all([
     getProducts({ sort: "new" }),
     getLowStock(20),
   ]);
 
-  const newArrivals = allProducts.slice(0, 4);
+  // Keep two newest products from each category in Featured products.
+  const newArrivals = ["PERFUME", "WATCH"].flatMap((kind) =>
+    allProducts.filter((product) => product.kind === kind).slice(0, 2),
+  );
   const newArrivalSlugs = new Set(newArrivals.map((product) => product.slug));
-  const fewLeft = lowStockCandidates
-    .filter((product) => !newArrivalSlugs.has(product.slug))
-    .slice(0, 3);
+
+  // Last few pieces gets one genuinely low-stock product from each category.
+  // This avoids consuming almost the entire watch collection with low-stock watches.
+  const fewLeft = ["PERFUME", "WATCH"]
+    .map((kind) =>
+      lowStockCandidates.find(
+        (product) =>
+          product.kind === kind && !newArrivalSlugs.has(product.slug),
+      ),
+    )
+    .filter(Boolean);
   const lowStockSlugs = new Set(fewLeft.map((product) => product.slug));
   const reservedHomepageSlugs = new Set([...newArrivalSlugs, ...lowStockSlugs]);
 
+  // Tabs only rotate the products reserved for the Featured section.
+  // Category tabs therefore never repeat products shown in the collections below.
   const tabs = productTabs.tabs.map((tab) => {
     const matchingProducts = tab.params.kind
-      ? allProducts.filter((product) => product.kind === tab.params.kind)
-      : allProducts;
+      ? newArrivals.filter((product) => product.kind === tab.params.kind)
+      : newArrivals;
 
     return {
       id: tab.id,
       label: tab.label,
       cta: tab.cta,
       href: linkHref(tab.href),
-      products: matchingProducts
-        .filter((product) => !lowStockSlugs.has(product.slug))
-        .slice(0, 4),
+      products: matchingProducts.slice(0, 4),
     };
   });
 
-  const fragranceProducts = allProducts
-    .filter(
-      (product) =>
-        product.kind === "PERFUME" &&
-        !reservedHomepageSlugs.has(product.slug),
-    )
-    .slice(0, 4);
-  const watchProducts = allProducts
-    .filter(
-      (product) =>
-        product.kind === "WATCH" &&
-        !reservedHomepageSlugs.has(product.slug),
-    )
-    .slice(0, 4);
+  const fragranceProducts = allProducts.filter(
+    (product) =>
+      product.kind === "PERFUME" &&
+      !reservedHomepageSlugs.has(product.slug),
+  );
+  const watchProducts = allProducts.filter(
+    (product) =>
+      product.kind === "WATCH" &&
+      !reservedHomepageSlugs.has(product.slug),
+  );
 
   return (
     <main id="main" className="homepage-page">
@@ -72,7 +79,7 @@ export default async function HomePage() {
       {fewLeft.length > 0 && (
         <section className="wrap py-12 text-ink">
           <SectionHead title={lowStock.title} text={lowStock.text} cta={lowStock.cta} />
-          <div className="mt-8 grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-4">
+          <div className="mx-auto mt-8 grid max-w-3xl grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-2">
             {fewLeft.map((product) => (
               <HomeProductCard key={product.id} product={product} />
             ))}

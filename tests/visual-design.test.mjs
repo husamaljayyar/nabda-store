@@ -126,3 +126,15 @@ test("Prisma client can use the Vercel pooled database URL when DATABASE_URL is 
   const client = await read("server/prisma-client.js");
   assert.match(client, /process\.env\.DATABASE_URL \|\| process\.env\.DATABASE_URL_POOLED/);
 });
+
+test("homepage collections allocate products by category without duplicates or empty watch cards", async () => {
+  const home = await read("app/(store)/page.jsx");
+  assert.match(home, /\["PERFUME", "WATCH"\]\.flatMap/);
+  assert.match(home, /slice\(0, 2\)/);
+  assert.match(home, /lowStockCandidates\.find/);
+  assert.match(home, /product\.kind === kind && !newArrivalSlugs\.has\(product\.slug\)/);
+  assert.match(home, /!reservedHomepageSlugs\.has\(product\.slug\)/);
+  assert.match(home, /const fragranceProducts = allProducts\.filter/);
+  assert.match(home, /const watchProducts = allProducts\.filter/);
+  assert.doesNotMatch(home, /slice\(0, 4\)\s*;\s*\n\s*const watchProducts/);
+});
