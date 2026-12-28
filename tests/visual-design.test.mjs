@@ -96,7 +96,7 @@ test("database deployment uses the correct direct URL and prepares empty Preview
   assert.match(deployScript, /VERCEL_ENV === "preview"/);
   assert.match(deployScript, /firstCatalogMigration/);
   assert.match(deployScript, /db:seed/);
-  assert.match(deployScript, /migrate resolve.*--rolled-back/);
+  assert.ok(deployScript.includes('["migrate", "resolve", "--rolled-back", databaseClientMigration]'));
 });
 
 test("Prisma client can use the Vercel pooled database URL when DATABASE_URL is not set", async () => {
