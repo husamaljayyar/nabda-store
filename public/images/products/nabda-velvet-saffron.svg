@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#e9dfd0"/><stop offset=".5" stop-color="#d2bda2"/><stop offset="1" stop-color="#9b8063"/></linearGradient>
+ <radialGradient id="light"><stop stop-color="#fff7e8" stop-opacity=".95"/><stop offset="1" stop-color="#fff7e8" stop-opacity="0"/></radialGradient>
+ <linearGradient id="glass" x1="0" x2="1"><stop stop-color="#68402d"/><stop offset=".22" stop-color="#d69b5d"/><stop offset=".5" stop-color="#f1c17a"/><stop offset=".76" stop-color="#9e5c34"/><stop offset="1" stop-color="#4d2b21"/></linearGradient>
+ <linearGradient id="cap" x2="1"><stop stop-color="#76542f"/><stop offset=".25" stop-color="#f2d69b"/><stop offset=".6" stop-color="#ae8244"/><stop offset=".85" stop-color="#f1d7a2"/><stop offset="1" stop-color="#6d4b28"/></linearGradient>
+ <linearGradient id="label" x2="1" y2="1"><stop stop-color="#25231d"/><stop offset="1" stop-color="#40352a"/></linearGradient>
+ <filter id="shadow"><feGaussianBlur stdDeviation="30"/></filter>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .08"/></feComponentTransfer></filter>
+</defs>
+<rect width="1200" height="1500" fill="url(#bg)"/><ellipse cx="600" cy="600" rx="560" ry="700" fill="url(#light)"/>
+<g opacity=".3" fill="none" stroke="#66513a" stroke-width="6" stroke-linecap="round"><path d="M140 1190 Q220 980 340 820 M190 1080 q-80 -50 -80 -140 M250 965 q95 -20 130 -110 M940 530 Q1020 360 1115 245"/><path d="M980 430 q80 -50 90 -120 M1030 360 q-75 -25 -90 -100"/></g>
+<g opacity=".5" fill="#a65c35"><circle cx="160" cy="1030" r="28"/><circle cx="205" cy="995" r="18"/><circle cx="238" cy="1055" r="24"/><circle cx="1000" cy="355" r="25"/><circle cx="1045" cy="316" r="16"/></g>
+<ellipse cx="600" cy="1260" rx="350" ry="68" fill="#382b20" opacity=".2" filter="url(#shadow)"/>
+<path d="M120 1260 Q600 1180 1080 1260 L1110 1415 Q600 1480 90 1415Z" fill="#bfa88c"/>
+<path d="M120 1260 Q600 1180 1080 1260 L1090 1305 Q600 1242 110 1305Z" fill="#e5d5bf"/>
+<rect x="475" y="310" width="250" height="165" rx="16" fill="url(#cap)" stroke="#866136" stroke-width="4"/>
+<path d="M495 335 H705 M495 360 H705 M495 385 H705" stroke="#fff0c8" stroke-opacity=".32" stroke-width="4"/>
+<rect x="495" y="448" width="210" height="95" rx="20" fill="url(#glass)"/>
+<path d="M430 535 Q430 485 490 470 H710 Q770 485 770 535 L790 610 V1110 Q790 1180 720 1180 H480 Q410 1180 410 1110 V610Z" fill="url(#glass)" stroke="#f5dfba" stroke-width="8" stroke-opacity=".75"/>
+<path d="M438 600 Q452 535 490 515 L490 1110" stroke="#fff1d8" stroke-width="17" stroke-linecap="round" opacity=".28" fill="none"/>
+<path d="M770 600 V1100 Q770 1150 720 1150 H700 V510 Q744 530 770 600Z" fill="#2b1811" opacity=".24"/>
+<rect x="448" y="745" width="304" height="300" rx="8" fill="url(#label)" stroke="#c6a168" stroke-width="6"/>
+<rect x="465" y="762" width="270" height="266" fill="none" stroke="#e0c58f" stroke-opacity=".45" stroke-width="2"/>
+<text x="600" y="872" text-anchor="middle" fill="#ead3a4" font-family="Georgia,serif" font-size="56" letter-spacing="8">NABDA</text>
+<path d="M520 904 H680" stroke="#d4b77a" stroke-width="2"/>
+<text x="600" y="950" text-anchor="middle" fill="#d9c49b" font-family="Georgia,serif" font-size="18" letter-spacing="3">VELVET SAFFRON</text>
+<text x="600" y="988" text-anchor="middle" fill="#d9c49b" font-family="Arial,sans-serif" font-size="14" letter-spacing="3">EAU DE PARFUM · 75 ML</text>
+<rect width="1200" height="1500" filter="url(#grain)" opacity=".28"/>
+</svg>
