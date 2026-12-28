@@ -1,21 +1,21 @@
 import { productTabs } from "@/data/site";
 import { getProducts } from "@/server/queries/products";
-import { linkHref, shopHref } from "@/lib/format";
-import HomeProductCard from "@/components/home/HomeProductCard";
+import { linkHref } from "@/lib/format";
 import Hero from "@/components/home/Hero";
 import QuickLinks from "@/components/home/QuickLinks";
 import ProductTabs from "@/components/home/ProductTabs";
 import GiftBanner from "@/components/home/GiftBanner";
 import ShopBy from "@/components/home/ShopBy";
 import TrustStrip from "@/components/home/TrustStrip";
+import SignaturePairing from "@/components/home/SignaturePairing";
+import ServiceHighlights from "@/components/home/ServiceHighlights";
 import JournalPreview from "@/components/home/JournalPreview";
 
-// AR: اجلب الكتالوج مرة واحدة، ثم وزّعه على الأقسام لتقليل الاستعلامات وتجنّب تكرار المنتجات الجديدة.
-// EN: Fetch the catalog once, then derive each homepage collection without repeated database queries.
+// AR: اجلب الكتالوج مرة واحدة، واعرض مجموعة مميزة واحدة دون تكرار شبكات المنتجات.
+// EN: Fetch the catalog once and show one featured product grid without repeating collection grids.
 export default async function HomePage() {
   const allProducts = await getProducts({ sort: "new" });
 
-  const newArrivals = allProducts.slice(0, 4);
   const tabs = productTabs.tabs.map((tab) => {
     const matchingProducts = tab.params.kind
       ? allProducts.filter((product) => product.kind === tab.params.kind)
@@ -34,13 +34,12 @@ export default async function HomePage() {
     <main id="main">
       <Hero />
       <QuickLinks />
-
       <ProductTabs title={productTabs.title} tabs={tabs} />
       <GiftBanner />
-
       <TrustStrip />
       <ShopBy />
-
+      <SignaturePairing />
+      <ServiceHighlights />
       <JournalPreview />
     </main>
   );
