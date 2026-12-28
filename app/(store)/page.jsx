@@ -28,16 +28,16 @@ export default async function HomePage() {
   );
   const newArrivalSlugs = new Set(newArrivals.map((product) => product.slug));
 
-  // Last few pieces gets one genuinely low-stock product from each category.
-  // This avoids consuming almost the entire watch collection with low-stock watches.
-  const fewLeft = ["PERFUME", "WATCH"]
-    .map((kind) =>
-      lowStockCandidates.find(
+  // Last few pieces gets two genuinely low-stock products from each category.
+  // The four-card row stays balanced while featured and collection products remain unique.
+  const fewLeft = ["PERFUME", "WATCH"].flatMap((kind) =>
+    lowStockCandidates
+      .filter(
         (product) =>
           product.kind === kind && !newArrivalSlugs.has(product.slug),
-      ),
-    )
-    .filter(Boolean);
+      )
+      .slice(0, 2),
+  );
   const lowStockSlugs = new Set(fewLeft.map((product) => product.slug));
   const reservedHomepageSlugs = new Set([...newArrivalSlugs, ...lowStockSlugs]);
 
@@ -79,7 +79,7 @@ export default async function HomePage() {
       {fewLeft.length > 0 && (
         <section className="wrap py-12 text-ink">
           <SectionHead title={lowStock.title} text={lowStock.text} cta={lowStock.cta} />
-          <div className="mx-auto mt-8 grid max-w-3xl grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-2">
+          <div className="mt-8 grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-4">
             {fewLeft.map((product) => (
               <HomeProductCard key={product.id} product={product} />
             ))}
