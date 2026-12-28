@@ -4,7 +4,7 @@ import { articles } from "@/data/journal";
 
 export default function JournalPreview() {
   return (
-    <section className="wrap py-16 md:py-20">
+    <section className="wrap pt-12 pb-16 md:pt-14 md:pb-20">
       <div className="flex flex-wrap items-end justify-between gap-5 border-b border-line/80 pb-6">
         <div>
           <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-pulse">Notes from the atelier</p>
