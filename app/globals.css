@@ -24,6 +24,40 @@
   padding-inline: 1.5rem;
 }
 
+/* AR: توحيد المسافة الخارجية لأقسام الصفحة الرئيسية؛ 24px على الهاتف و32px على الشاشات الأكبر.
+   نطبقها على الأقسام المباشرة داخل #main فقط، ونوحّد الحاويات الداخلية للأقسام ذات الخلفية الكاملة.
+   EN: Consistent homepage section spacing: 24px on mobile and 32px on larger screens. */
+#main > section {
+  padding-block: 1.5rem;
+}
+#main > section:has(> .wrap) {
+  padding-block: 0;
+}
+#main > section > .wrap {
+  padding-block: 1.5rem;
+}
+#main > section:first-child {
+  padding-block: 1rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+  #main > section {
+    padding-block: 2rem;
+  }
+  #main > section > .wrap {
+    padding-block: 2rem;
+  }
+  #main > section:first-child {
+    padding-block: 1rem 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  #main > section:first-child {
+    padding-top: 1.5rem;
+  }
+}
+
 html { scroll-behavior: smooth; }
 body {
   background-color: var(--color-paper);
