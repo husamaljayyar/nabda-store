@@ -65,19 +65,37 @@ test("form fields use restrained hover and focus states", async () => {
 });
 
 
-test("marked photography crops soft side edges without a blur filter", async () => {
+test("matched fragrance photos use AVIF sources without temporary edge crops", async () => {
   const homeCards = await read("components/home/HomeProductCard.jsx");
   const journal = await read("components/home/JournalPreview.jsx");
   const pairing = await read("components/home/SignaturePairing.jsx");
+  const registry = await read("data/images.js");
   const css = await read("app/globals.css");
 
-  assert.match(homeCards, /EDGE_CROP_SLUGS/);
-  assert.match(homeCards, /scale-\[1\.08\]/);
-  assert.match(homeCards, /group-hover\/home-product:scale-\[1\.11\]/);
+  const assets = [
+    "nabda-oud-sunset",
+    "nabda-amber-cedar",
+    "nabda-white-musk",
+    "nabda-night-jasmine",
+    "nabda-cedar-studio",
+    "nabda-citrus-veil",
+  ];
+
+  for (const asset of assets) {
+    const image = await readFile(new URL(`../public/images/products/${asset}.avif`, import.meta.url));
+    assert.ok(image.length > 6000, `${asset} should contain the full optimized image asset`);
+    assert.equal(image.toString("ascii", 4, 12), "ftypavif", `${asset} should be an AVIF file`);
+    assert.ok(registry.includes(`/images/products/${asset}.avif`), `${asset} should be registered`);
+  }
+
+  assert.match(registry, /journalFragrance: "\/images\/products\/nabda-amber-cedar\.avif"/);
+  assert.match(registry, /nabdaPairing: "\/images\/sections\/nabda-pairing\.webp"/);
+  assert.match(homeCards, /group-hover\/home-product:scale-\[1\.035\]/);
   assert.match(homeCards, /quality=\{95\}/);
+  assert.doesNotMatch(homeCards, /EDGE_CROP_SLUGS|scale-\[1\.08\]|scale-\[1\.11\]/);
   assert.ok(journal.includes('quality={article.slug === "how-a-fragrance-unfolds" ? 95 : 75}'));
-  assert.match(journal, /scale-\[1\.08\]/);
-  assert.match(journal, /group-hover:scale-\[1\.11\]/);
+  assert.match(journal, /group-hover:scale-\[1\.04\]/);
+  assert.doesNotMatch(journal, /scale-\[1\.08\]|group-hover:scale-\[1\.11\]/);
   assert.match(pairing, /quality=\{95\}/);
   assert.match(pairing, /scale-\[1\.06\]/);
   assert.match(pairing, /group-hover\/pairing:scale-\[1\.09\]/);

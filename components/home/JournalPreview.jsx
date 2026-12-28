@@ -28,12 +28,7 @@ export default function JournalPreview() {
                   fill
                   sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                   quality={article.slug === "how-a-fragrance-unfolds" ? 95 : 75}
-                  className={
-                    "object-cover transition-transform duration-700 motion-reduce:transition-none " +
-                    (article.slug === "how-a-fragrance-unfolds"
-                      ? "scale-[1.08] group-hover:scale-[1.11]"
-                      : "group-hover:scale-[1.04]")
-                  }
+                  className="object-cover transition-transform duration-700 motion-reduce:transition-none group-hover:scale-[1.04]"
                 />
               </div>
               <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.17em] text-pulse">
