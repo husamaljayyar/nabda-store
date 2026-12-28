@@ -43,4 +43,11 @@ export const products = [
   { id: 12, slug: "heritage-automatic", image: images.products["heritage-automatic"], name: "Heritage Automatic", brand: "Nabda", kind: "WATCH", price: 740.00, stock: 5, tag: "LIMITED",
     createdAt: "2026-11-19", description: "A mechanical automatic watch with a polished steel case and a restrained, classic profile.",
     attributes: watch(40, "Steel bracelet", "Automatic", "50 m") },
+  // New demo catalog entries: these fill the two remaining collection slots without reusing existing products.
+  { id: 13, slug: "saffron-dusk", image: images.products["saffron-dusk"], name: "Saffron Dusk", brand: "Nabda", kind: "PERFUME", price: 145.00, stock: 11, tag: "NEW",
+    createdAt: "2026-11-10", description: "A warm amber fragrance with saffron spice and a smooth, softly sweet finish.",
+    attributes: perfume("75 ml", "Amber Spicy", ["Saffron", "Bergamot"], ["Rose", "Warm spices"], ["Amber", "Vanilla"]) },
+  { id: 14, slug: "meridian-steel", image: images.products["meridian-steel"], name: "Meridian Steel", brand: "Nabda", kind: "WATCH", price: 465.00, stock: 10, tag: "NEW",
+    createdAt: "2026-11-10", description: "A clean stainless-steel timepiece with a dark dial and balanced everyday proportions.",
+    attributes: watch(40, "Steel bracelet", "Quartz", "50 m") },
 ];

@@ -138,3 +138,17 @@ test("homepage collections allocate products by category without duplicates or e
   assert.match(home, /const watchProducts = allProducts\.filter/);
   assert.doesNotMatch(home, /slice\(0, 4\)\s*;\s*\n\s*const watchProducts/);
 });
+
+test("homepage catalog adds one unique fragrance and one unique watch for four-card collections", async () => {
+  const catalog = await read("data/products.js");
+  const registry = await read("data/images.js");
+  const migration = await read("prisma/migrations/20261228150000_add_two_demo_catalog_products/migration.sql");
+
+  assert.match(catalog, /slug: "saffron-dusk".*kind: "PERFUME"/s);
+  assert.match(catalog, /slug: "meridian-steel".*kind: "WATCH"/s);
+  assert.match(registry, /"saffron-dusk": "https:\/\/images\.pexels\.com/);
+  assert.match(registry, /"meridian-steel": "https:\/\/images\.pexels\.com/);
+  assert.match(migration, /ON CONFLICT \("slug"\) DO NOTHING/);
+  assert.match(migration, /'saffron-dusk'/);
+  assert.match(migration, /'meridian-steel'/);
+});
