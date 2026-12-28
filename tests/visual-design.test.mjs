@@ -127,11 +127,12 @@ test("Prisma client can use the Vercel pooled database URL when DATABASE_URL is 
   assert.match(client, /process\.env\.DATABASE_URL \|\| process\.env\.DATABASE_URL_POOLED/);
 });
 
-test("homepage collections allocate products by category without duplicates or empty watch cards", async () => {
+test("homepage collections allocate two low-stock cards per category and four-card collections without duplicates", async () => {
   const home = await read("app/(store)/page.jsx");
   assert.match(home, /\["PERFUME", "WATCH"\]\.flatMap/);
+  assert.match(home, /lowStockCandidates\s*\.filter/);
   assert.match(home, /slice\(0, 2\)/);
-  assert.match(home, /lowStockCandidates\.find/);
+  assert.match(home, /md:grid-cols-4/);
   assert.match(home, /product\.kind === kind && !newArrivalSlugs\.has\(product\.slug\)/);
   assert.match(home, /!reservedHomepageSlugs\.has\(product\.slug\)/);
   assert.match(home, /const fragranceProducts = allProducts\.filter/);
@@ -139,16 +140,21 @@ test("homepage collections allocate products by category without duplicates or e
   assert.doesNotMatch(home, /slice\(0, 4\)\s*;\s*\n\s*const watchProducts/);
 });
 
-test("homepage catalog adds one unique fragrance and one unique watch for four-card collections", async () => {
+test("homepage catalog adds complete low-stock and collection inventories with Nabda artwork", async () => {
   const catalog = await read("data/products.js");
   const registry = await read("data/images.js");
   const migration = await read("prisma/migrations/20261228150000_add_two_demo_catalog_products/migration.sql");
+  const artwork = await read("prisma/migrations/20261228170000_complete_homepage_catalog_and_nabda_artwork/migration.sql");
 
   assert.match(catalog, /slug: "saffron-dusk".*kind: "PERFUME"/s);
-  assert.match(catalog, /slug: "meridian-steel".*kind: "WATCH"/s);
-  assert.match(registry, /"saffron-dusk": "https:\/\/images\.pexels\.com/);
-  assert.match(registry, /"meridian-steel": "https:\/\/images\.pexels\.com/);
+  assert.match(catalog, /slug: "velvet-saffron".*kind: "PERFUME".*stock: 4/s);
+  assert.match(catalog, /slug: "meridian-automatic".*kind: "WATCH"/s);
+  assert.match(registry, /"saffron-dusk": "\/images\/products\/nabda-saffron-dusk\.svg"/);
+  assert.match(registry, /"velvet-saffron": "\/images\/products\/nabda-velvet-saffron\.svg"/);
+  assert.match(registry, /"meridian-automatic": "\/images\/products\/nabda-meridian-automatic\.svg"/);
   assert.match(migration, /ON CONFLICT \("slug"\) DO NOTHING/);
-  assert.match(migration, /'saffron-dusk'/);
-  assert.match(migration, /'meridian-steel'/);
+  assert.match(artwork, /UPDATE "Product"/);
+  assert.match(artwork, /nabda-saffron-dusk\.svg/);
+  assert.match(artwork, /'velvet-saffron'/);
+  assert.match(artwork, /'meridian-automatic'/);
 });
