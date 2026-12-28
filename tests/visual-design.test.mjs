@@ -73,7 +73,7 @@ test("marked fragrance photography gets restrained clarity treatment", async () 
 
   assert.match(homeCards, /CLEAR_PHOTO_SLUGS/);
   assert.match(homeCards, /photo-clear/);
-  assert.match(journal, /quality=\{article\.slug === "how-a-fragrance-unfolds" \? 86 : 75\}/);
+  assert.ok(journal.includes('quality={article.slug === "how-a-fragrance-unfolds" ? 86 : 75}'));
   assert.match(journal, /photo-clear/);
   assert.match(pairing, /quality=\{86\}/);
   assert.match(pairing, /photo-clear/);
