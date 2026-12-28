@@ -33,7 +33,7 @@ export default async function ShopBy() {
   );
 
   return (
-    <section className="wrap grid gap-5 py-12 md:grid-cols-2 md:py-14" aria-label="Discover watches and fragrances">
+    <section className="wrap grid gap-5 pt-12 pb-8 md:grid-cols-2 md:pt-14 md:pb-10" aria-label="Discover watches and fragrances">
       {panels.map((panel) => {
         const isFragrance = panel.kind === "PERFUME";
         const styles = PANEL_STYLES[panel.kind];
