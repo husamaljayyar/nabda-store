@@ -126,3 +126,27 @@ test("Prisma client can use the Vercel pooled database URL when DATABASE_URL is 
   const client = await read("server/prisma-client.js");
   assert.match(client, /process\.env\.DATABASE_URL \|\| process\.env\.DATABASE_URL_POOLED/);
 });
+
+
+test("homepage avoids duplicate low-stock and category product sections", async () => {
+  const home = await read("app/(store)/page.jsx");
+  assert.match(home, /<Hero \/>/);
+  assert.match(home, /<ProductTabs/);
+  assert.match(home, /<GiftBanner \/>/);
+  assert.match(home, /<ShopBy \/>/);
+  assert.match(home, /<JournalPreview \/>/);
+  assert.doesNotMatch(home, /getLowStock|Last few pieces|<CollectionSection|<SignaturePairing|<ServiceHighlights/);
+});
+
+test("whole-dollar prices omit decimals while fractional prices retain cents", async () => {
+  const format = await read("lib/format.js");
+  assert.match(format, /minimumFractionDigits: Number\.isInteger\(value\) \? 0 : 2/);
+  assert.match(format, /maximumFractionDigits: 2/);
+});
+
+test("homepage product cards show product type and family without repeating the Nabda brand", async () => {
+  const card = await read("components/home/HomeProductCard.jsx");
+  assert.match(card, /kindLabel\[product\.kind\].*product\.attributes\.(movement|family)/);
+  assert.doesNotMatch(card, /Nabda <span/);
+  assert.match(card, /filter: "sepia\(0\.12\) saturate\(0\.88\) contrast\(1\.03\)"/);
+});
