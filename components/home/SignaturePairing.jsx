@@ -52,8 +52,8 @@ export default function SignaturePairing() {
             alt="Nabda perfume bottle with a dark gold-lettered label beside a refined wristwatch"
             fill
             sizes="(min-width: 1024px) 56vw, 100vw"
-            quality={86}
-            className="photo-clear object-cover object-center transition-transform duration-700 ease-out group-hover/pairing:scale-[1.018] motion-reduce:transition-none"
+            quality={95}
+            className="object-cover object-center scale-[1.06] transition-transform duration-700 ease-out group-hover/pairing:scale-[1.09] motion-reduce:transition-none"
           />
           <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.07] via-transparent to-[#1b1d18]/[0.18]" />
           <span aria-hidden="true" className="pointer-events-none absolute inset-3 rounded-[0.9rem] border border-white/10" />

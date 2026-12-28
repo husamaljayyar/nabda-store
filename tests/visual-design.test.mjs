@@ -65,20 +65,24 @@ test("form fields use restrained hover and focus states", async () => {
 });
 
 
-test("marked fragrance photography gets restrained clarity treatment", async () => {
+test("marked photography crops soft side edges without a blur filter", async () => {
   const homeCards = await read("components/home/HomeProductCard.jsx");
   const journal = await read("components/home/JournalPreview.jsx");
   const pairing = await read("components/home/SignaturePairing.jsx");
   const css = await read("app/globals.css");
 
-  assert.match(homeCards, /CLEAR_PHOTO_SLUGS/);
-  assert.match(homeCards, /photo-clear/);
-  assert.ok(journal.includes('quality={article.slug === "how-a-fragrance-unfolds" ? 86 : 75}'));
-  assert.match(journal, /photo-clear/);
-  assert.match(pairing, /quality=\{86\}/);
-  assert.match(pairing, /photo-clear/);
+  assert.match(homeCards, /EDGE_CROP_SLUGS/);
+  assert.match(homeCards, /scale-\[1\.08\]/);
+  assert.match(homeCards, /group-hover\/home-product:scale-\[1\.11\]/);
+  assert.match(homeCards, /quality=\{95\}/);
+  assert.ok(journal.includes('quality={article.slug === "how-a-fragrance-unfolds" ? 95 : 75}'));
+  assert.match(journal, /scale-\[1\.08\]/);
+  assert.match(journal, /group-hover:scale-\[1\.11\]/);
+  assert.match(pairing, /quality=\{95\}/);
+  assert.match(pairing, /scale-\[1\.06\]/);
+  assert.match(pairing, /group-hover\/pairing:scale-\[1\.09\]/);
   assert.match(pairing, /ring-1 ring-inset/);
-  assert.match(css, /\.photo-clear\s*\{[\s\S]*?contrast\(1\.09\)/);
+  assert.doesNotMatch(css + homeCards + journal + pairing, /photo-clear|filter:\s*blur/);
 });
 
 
