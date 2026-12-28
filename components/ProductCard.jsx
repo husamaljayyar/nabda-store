@@ -17,7 +17,11 @@ export default function ProductCard({ product }) {
             alt={product.name + " product photograph"}
             fill
             sizes="(min-width: 1280px) 22vw, (min-width: 768px) 25vw, 50vw"
-            style={{ objectPosition: product.slug === "citrus-veil" ? "center 54%" : "center" }}
+            style={{
+              objectPosition:
+                product.slug === "velvet-saffron" ? "center 52%" :
+                product.slug === "citrus-veil" ? "center 54%" : "center",
+            }}
             className="object-cover transition-transform duration-700 ease-out group-hover/product:scale-[1.04] motion-reduce:transition-none"
           />
           <ProductBottleBrand slug={product.slug} />

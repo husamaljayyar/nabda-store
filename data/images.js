@@ -18,9 +18,9 @@ export const images = {
     "tide-chronograph": "/images/products/tide-chronograph.webp",
     // Distinct silver mesh watch photograph; avoids duplicating Horizon Automatic's old image.
     "heritage-automatic": "https://images.pexels.com/photos/25482574/pexels-photo-25482574.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    // Original Nabda-branded artwork, created specifically for this portfolio catalog.
-    "saffron-dusk": "/images/products/nabda-saffron-dusk.svg",
-    "velvet-saffron": "/images/products/nabda-velvet-saffron.svg",
+    // Real Pexels still-life photography; product cards add the Nabda name to the bottle label.
+    "saffron-dusk": "https://images.pexels.com/photos/19262171/pexels-photo-19262171.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "velvet-saffron": "https://images.pexels.com/photos/33711974/pexels-photo-33711974.jpeg?auto=compress&cs=tinysrgb&w=1200"
     "meridian-automatic": "/images/products/nabda-meridian-automatic.svg",
     "meridian-steel": "https://images.pexels.com/photos/38946976/pexels-photo-38946976.jpeg?auto=compress&cs=tinysrgb&w=1200",
   },

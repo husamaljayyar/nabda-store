@@ -112,3 +112,15 @@ The **Citrus Veil** demo card now uses the local `public/images/products/citrus-
 - **Oud Sunset:** Pexels photo 11441227 — a brown glass bottle with a blank label and botanical styling.
 
 The Nabda wordmark is positioned per source image rather than using one shared coordinate. The same presentation mark is used on homepage cards, shop cards and product detail images. Pexels photo pages identify these assets as free to use under the Pexels license.
+
+
+## Fragrance card photography refresh — December 28, 2026
+
+The two newer fragrance cards replace vector bottle artwork with distinct real product photographs. Both are portrait-oriented Pexels photographs with natural light and earthy brown/beige tones: one uses a darker reflective-glass scene and the other a brighter warm-beige scene. A restrained Nabda wordmark is positioned over the bottle area for the two demo products.
+
+| Product | Source photo | Photographer | Notes |
+|---|---|---|---|
+| Saffron Dusk | https://www.pexels.com/photo/flask-with-blank-label-19262171/ | Volker Thimm | Brown glass bottle, blank label, warm reflections and window-shadow styling. |
+| Velvet Saffron | https://www.pexels.com/photo/elegant-perfume-bottle-on-warm-background-33711974/ | Airam Dato-on | Glass perfume bottle, warm beige surface and soft natural shadows. |
+
+Pexels marks both photos as free to use. They are portfolio presentation photographs, not proof of the exact physical product shipped; replace them with merchant-owned SKU photographs before a real store accepts orders.

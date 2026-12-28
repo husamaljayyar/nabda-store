@@ -71,7 +71,15 @@ export default async function ProductPage({ params }) {
 
       <div className="mt-6 grid gap-10 md:grid-cols-2 lg:gap-16">
         <div className="grain relative aspect-[3/4] overflow-hidden rounded-md bg-sand">
-          <Image src={product.image} alt={product.name} fill priority sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+          <Image
+            src={product.image}
+            alt={product.name}
+            fill
+            priority
+            sizes="(min-width: 768px) 50vw, 100vw"
+            style={{ objectPosition: product.slug === "velvet-saffron" ? "center 52%" : "center" }}
+            className="object-cover"
+          />
           <ProductBottleBrand slug={product.slug} />
         </div>
 

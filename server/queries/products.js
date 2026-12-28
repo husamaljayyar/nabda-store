@@ -30,6 +30,8 @@ const DEMO_IMAGE_OVERRIDES = Object.freeze({
   "night-jasmine": images.products["night-jasmine"],
   "cedar-studio": images.products["cedar-studio"],
   "citrus-veil": images.products["citrus-veil"],
+  "saffron-dusk": images.products["saffron-dusk"],
+  "velvet-saffron": images.products["velvet-saffron"],
   "solstice-field": images.products["solstice-field"],
   "horizon-auto": images.products["horizon-auto"],
   "heritage-automatic": images.products["heritage-automatic"],
