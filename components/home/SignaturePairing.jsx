@@ -50,9 +50,9 @@ export default function SignaturePairing() {
           className="group/pairing relative aspect-[8/5] min-w-0 bg-ink"
           style={{
             maskImage:
-              "radial-gradient(ellipse 82% 82% at 50% 50%, #000 58%, rgb(0 0 0 / 0.92) 70%, transparent 100%)",
+              "radial-gradient(ellipse 88% 88% at 50% 50%, #000 46%, rgb(0 0 0 / 0.94) 60%, rgb(0 0 0 / 0.72) 76%, rgb(0 0 0 / 0.34) 90%, transparent 100%)",
             WebkitMaskImage:
-              "radial-gradient(ellipse 82% 82% at 50% 50%, #000 58%, rgb(0 0 0 / 0.92) 70%, transparent 100%)",
+              "radial-gradient(ellipse 88% 88% at 50% 50%, #000 46%, rgb(0 0 0 / 0.94) 60%, rgb(0 0 0 / 0.72) 76%, rgb(0 0 0 / 0.34) 90%, transparent 100%)",
           }}
         >
           <Image

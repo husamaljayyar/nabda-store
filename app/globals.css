@@ -58,6 +58,15 @@
   }
 }
 
+/* AR: تحسين وضوح التسميات الصغيرة على الهاتف في الصفحة الرئيسية فقط، دون تغيير التذييل أو بقية الصفحات.
+   EN: Improve tiny homepage labels on mobile only; leave the footer and other pages unchanged. */
+@media (max-width: 639px) {
+  #main.homepage-page [class~="text-[9px]"],
+  #main.homepage-page [class~="text-[10px]"] {
+    font-size: 0.6875rem;
+  }
+}
+
 html { scroll-behavior: smooth; }
 body {
   background-color: var(--color-paper);
