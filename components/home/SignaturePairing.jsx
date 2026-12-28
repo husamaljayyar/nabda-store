@@ -46,17 +46,27 @@ export default function SignaturePairing() {
           </div>
         </div>
 
-        <figure className="group/pairing relative aspect-[8/5] min-w-0 overflow-hidden rounded-[1.25rem] border border-[#c9ad7e]/35 bg-[#11120f] shadow-[0_26px_68px_rgb(0_0_0/0.36)] ring-1 ring-inset ring-paper/10">
+        <figure
+          className="group/pairing relative aspect-[8/5] min-w-0 bg-ink"
+          style={{
+            maskImage:
+              "radial-gradient(ellipse 82% 82% at 50% 50%, #000 58%, rgb(0 0 0 / 0.92) 70%, transparent 100%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 82% 82% at 50% 50%, #000 58%, rgb(0 0 0 / 0.92) 70%, transparent 100%)",
+          }}
+        >
           <Image
             src={images.sections.nabdaPairing}
             alt="Nabda perfume bottle with a dark gold-lettered label beside a refined wristwatch"
             fill
             sizes="(min-width: 1024px) 56vw, 100vw"
             quality={95}
-            className="object-cover object-center scale-[1.06] transition-transform duration-700 ease-out group-hover/pairing:scale-[1.09] motion-reduce:transition-none"
+            className="object-cover object-center scale-[1.03] transition-transform duration-700 ease-out group-hover/pairing:scale-[1.06] motion-reduce:transition-none"
           />
-          <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.07] via-transparent to-[#1b1d18]/[0.18]" />
-          <span aria-hidden="true" className="pointer-events-none absolute inset-3 rounded-[0.9rem] border border-white/10" />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.05] via-transparent to-[#1b1d18]/[0.12]"
+          />
         </figure>
       </div>
     </section>
