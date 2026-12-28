@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500">
+<defs>
+ <linearGradient id="bg" x2="0.9" y2="1"><stop stop-color="#f5eee2"/><stop offset=".55" stop-color="#e8d8c1"/><stop offset="1" stop-color="#cdb99e"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#fff9ed" stop-opacity=".95"/><stop offset="1" stop-color="#fff9ed" stop-opacity="0"/></radialGradient>
+ <linearGradient id="glass" x1="0" x2="1"><stop stop-color="#512315"/><stop offset=".18" stop-color="#9e4c1d"/><stop offset=".42" stop-color="#c77a32"/><stop offset=".62" stop-color="#86401d"/><stop offset=".84" stop-color="#542416"/><stop offset="1" stop-color="#32170f"/></linearGradient>
+ <linearGradient id="liquid" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e7a34e" stop-opacity=".2"/><stop offset=".6" stop-color="#b85d1c" stop-opacity=".72"/><stop offset="1" stop-color="#672813" stop-opacity=".9"/></linearGradient>
+ <linearGradient id="gold" x1="0" x2="1"><stop stop-color="#785027"/><stop offset=".18" stop-color="#e8c989"/><stop offset=".42" stop-color="#a87938"/><stop offset=".65" stop-color="#f0dba9"/><stop offset="1" stop-color="#76502a"/></linearGradient>
+ <linearGradient id="label" x2="1" y2="1"><stop stop-color="#302019"/><stop offset=".55" stop-color="#1c1712"/><stop offset="1" stop-color="#403022"/></linearGradient>
+ <filter id="shadow" x="-40%" y="-40%" width="180%" height="200%"><feGaussianBlur stdDeviation="28"/></filter>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .09"/></feComponentTransfer></filter>
+</defs>
+<rect width="1200" height="1500" fill="url(#bg)"/><ellipse cx="620" cy="650" rx="560" ry="670" fill="url(#glow)"/>
+<g opacity=".35" fill="none" stroke="#a7783f" stroke-width="5" stroke-linecap="round">
+ <path d="M120 1050 Q220 800 360 635 M140 970 Q80 850 110 760 M190 880 Q300 780 330 690 M930 470 Q1030 300 1105 180"/>
+ <path d="M145 915 q-80 -36 -92 -108 q82 10 92 108 M240 770 q-72 -54 -67 -126 q79 28 67 126 M1015 335 q-66 -40 -62 -105 q73 17 62 105"/>
+</g>
+<g fill="#b68a4c" opacity=".72"><path d="M102 1070 q-25 -76 15 -121 q43 70 -15 121Z"/><path d="M305 694 q-16 -66 30 -96 q28 57 -30 96Z"/><path d="M1065 210 q-24 -53 14 -86 q30 49 -14 86Z"/></g>
+<ellipse cx="604" cy="1240" rx="345" ry="65" fill="#5d442d" opacity=".22" filter="url(#shadow)"/>
+<path d="M160 1265 Q600 1195 1040 1265 L1120 1400 Q600 1470 80 1400Z" fill="#d4c3ab"/>
+<path d="M160 1265 Q600 1195 1040 1265 L1065 1305 Q600 1245 135 1305Z" fill="#eee4d4" opacity=".8"/>
+<!-- neck and shoulder -->
+<path d="M480 365 Q480 330 515 315 L685 315 Q720 330 720 365 L720 445 L480 445Z" fill="url(#glass)" stroke="#f7d5a1" stroke-opacity=".45" stroke-width="5"/>
+<rect x="465" y="270" width="270" height="150" rx="18" fill="url(#gold)" stroke="#8b612f" stroke-width="4"/>
+<path d="M482 290 H718 M482 310 H718 M482 330 H718" stroke="#fff0c6" stroke-opacity=".35" stroke-width="4"/>
+<path d="M445 452 Q445 420 490 408 L710 408 Q755 420 755 452 L790 515 L790 1115 Q790 1180 725 1180 L475 1180 Q410 1180 410 1115 L410 515Z" fill="url(#glass)" stroke="#f4d4a2" stroke-opacity=".72" stroke-width="8"/>
+<path d="M430 540 L430 1095 Q430 1145 475 1145 L500 1145 L500 455 Q460 466 430 540Z" fill="#ffddae" opacity=".11"/>
+<path d="M770 535 L770 1100 Q770 1150 730 1150 L710 1150 L710 452 Q746 467 770 535Z" fill="#160e09" opacity=".3"/>
+<path d="M425 895 Q600 870 775 895 L775 1100 Q775 1155 720 1155 L480 1155 Q425 1155 425 1100Z" fill="url(#liquid)" opacity=".85"/>
+<path d="M448 495 Q462 462 485 455 L485 1060" fill="none" stroke="#fff1d6" stroke-width="15" stroke-linecap="round" opacity=".28"/>
+<path d="M744 490 Q760 530 760 590" fill="none" stroke="#fff1d6" stroke-width="6" opacity=".32"/>
+<rect x="450" y="740" width="300" height="295" rx="9" fill="url(#label)" stroke="url(#gold)" stroke-width="7"/>
+<rect x="466" y="756" width="268" height="263" rx="4" fill="none" stroke="#d6b779" stroke-opacity=".48" stroke-width="2"/>
+<text x="600" y="865" fill="#e9cc91" font-family="Georgia,serif" font-size="56" letter-spacing="8" text-anchor="middle">NABDA</text>
+<path d="M520 895 H680" stroke="#d4b77a" stroke-width="2" opacity=".8"/>
+<text x="600" y="940" fill="#d9c59e" font-family="Georgia,serif" font-size="19" letter-spacing="4" text-anchor="middle">SAFFRON DUSK</text>
+<text x="600" y="978" fill="#d9c59e" font-family="Arial,sans-serif" font-size="14" letter-spacing="3" text-anchor="middle">EAU DE PARFUM · 75 ML</text>
+<rect width="1200" height="1500" filter="url(#grain)" opacity=".28"/>
+</svg>
