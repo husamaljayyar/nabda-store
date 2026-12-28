@@ -89,17 +89,24 @@ test("matched fragrance photos use AVIF sources without temporary edge crops", a
   }
 
   assert.match(registry, /journalFragrance: "\/images\/products\/nabda-amber-cedar\.avif"/);
-  assert.match(registry, /nabdaPairing: "\/images\/sections\/nabda-pairing\.webp"/);
+  assert.match(registry, /"oud-sunset": "\/images\/products\/nabda-oud-sunset\.avif"/);
+  assert.match(registry, /"tide-chronograph": "\/images\/products\/tide-chronograph\.webp"/);
   assert.match(homeCards, /group-hover\/home-product:scale-\[1\.035\]/);
   assert.match(homeCards, /quality=\{95\}/);
   assert.doesNotMatch(homeCards, /EDGE_CROP_SLUGS|scale-\[1\.08\]|scale-\[1\.11\]/);
   assert.ok(journal.includes('quality={article.slug === "how-a-fragrance-unfolds" ? 95 : 75}'));
   assert.match(journal, /group-hover:scale-\[1\.04\]/);
   assert.doesNotMatch(journal, /scale-\[1\.08\]|group-hover:scale-\[1\.11\]/);
+  assert.match(pairing, /images\.products\["oud-sunset"\]/);
+  assert.match(pairing, /images\.products\["heritage-automatic"\]/);
   assert.match(pairing, /quality=\{95\}/);
-  assert.match(pairing, /scale-\[1\.06\]/);
-  assert.match(pairing, /group-hover\/pairing:scale-\[1\.09\]/);
+  assert.match(pairing, /sepia\(0\.34\) saturate\(0\.78\) brightness\(1\.04\) contrast\(1\.02\)/);
+  assert.match(pairing, /01 \/ Fragrance/);
+  assert.match(pairing, /02 \/ Timepiece/);
+  assert.match(pairing, /scale-\[1\.04\]/);
+  assert.match(pairing, /group-hover\/pairing:scale-\[1\.08\]/);
   assert.match(pairing, /ring-1 ring-inset/);
+  assert.doesNotMatch(pairing, /nabdaPairing/);
   assert.doesNotMatch(css + homeCards + journal + pairing, /photo-clear|filter:\s*blur/);
 });
 
@@ -125,4 +132,35 @@ test("database deployment uses the correct direct URL and prepares empty Preview
 test("Prisma client can use the Vercel pooled database URL when DATABASE_URL is not set", async () => {
   const client = await read("server/prisma-client.js");
   assert.match(client, /process\.env\.DATABASE_URL \|\| process\.env\.DATABASE_URL_POOLED/);
+});
+
+
+test("homepage maintains a balanced structure without duplicate product grids", async () => {
+  const home = await read("app/(store)/page.jsx");
+  assert.match(home, /<Hero \/>/);
+  assert.match(home, /<ProductTabs/);
+  assert.match(home, /<GiftBanner \/>/);
+  assert.match(home, /<TrustStrip \/>/);
+  assert.match(home, /<ShopBy \/>/);
+  assert.match(home, /<SignaturePairing \/>/);
+  assert.match(home, /<ServiceHighlights \/>/);
+  assert.match(home, /<JournalPreview \/>/);
+  assert.match(
+    home,
+    /<ShopBy \/>[\s\S]*<SignaturePairing \/>[\s\S]*<ServiceHighlights \/>[\s\S]*<JournalPreview \/>/
+  );
+  assert.doesNotMatch(home, /getLowStock|Last few pieces|<CollectionSection/);
+});
+
+test("whole-dollar prices omit decimals while fractional prices retain cents", async () => {
+  const format = await read("lib/format.js");
+  assert.match(format, /minimumFractionDigits: Number\.isInteger\(value\) \? 0 : 2/);
+  assert.match(format, /maximumFractionDigits: 2/);
+});
+
+test("homepage product cards show product type and family without repeating the Nabda brand", async () => {
+  const card = await read("components/home/HomeProductCard.jsx");
+  assert.match(card, /kindLabel\[product\.kind\].*product\.attributes\.(movement|family)/);
+  assert.doesNotMatch(card, /Nabda <span/);
+  assert.match(card, /filter: "sepia\(0\.12\) saturate\(0\.88\) contrast\(1\.03\)"/);
 });

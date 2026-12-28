@@ -7,7 +7,7 @@ import ProductBottleBrand from "@/components/product/ProductBottleBrand";
 // Homepage-only card: the general product card remains unchanged on shop and detail pages.
 export default function HomeProductCard({ product }) {
   const isLowStock = product.stock > 0 && product.stock <= 5;
-  const surface = product.kind === "PERFUME" ? "bg-[#e9e1d5]" : "bg-[#e4e2dc]";
+  const surface = "bg-[#e9e1d5]";
 
   return (
     <article className="group/home-product min-w-0">
@@ -23,6 +23,7 @@ export default function HomeProductCard({ product }) {
             fill
             sizes="(min-width: 1280px) 22vw, (min-width: 768px) 24vw, 50vw"
             quality={95}
+            style={product.kind === "WATCH" ? { filter: "sepia(0.12) saturate(0.88) contrast(1.03)" } : undefined}
             className="object-cover object-center transition-transform duration-700 ease-out group-hover/home-product:scale-[1.035] motion-reduce:transition-none"
           />
           <ProductBottleBrand slug={product.slug} />
@@ -41,7 +42,7 @@ export default function HomeProductCard({ product }) {
       <div className="mt-3.5 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1.5">
         <div className="min-w-0">
           <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
-            Nabda <span className="mx-1 text-line">·</span> {kindLabel[product.kind]}
+            {kindLabel[product.kind]} <span className="mx-1 text-line">·</span> {product.kind === "WATCH" ? product.attributes.movement : product.attributes.family}
           </p>
           <Link
             href={"/products/" + product.slug}

@@ -31,7 +31,7 @@ const services = [
 export default function ServiceHighlights() {
   return (
     <section className="border-y border-line/70 bg-[#eee7dc]/75">
-      <div className="wrap py-16 md:py-[4.5rem]">
+      <div className="wrap py-12 md:py-14">
         <div className="max-w-2xl">
           <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-pulse">The Nabda experience</p>
           <h2 className="mt-3 font-display text-3xl leading-tight tracking-tight sm:text-4xl">Good to know, before you choose.</h2>

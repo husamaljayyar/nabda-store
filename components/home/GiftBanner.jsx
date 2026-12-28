@@ -5,7 +5,7 @@ import { linkHref } from "@/lib/format";
 
 export default function GiftBanner() {
   return (
-    <section className="wrap py-5 md:py-7">
+    <section className="wrap pt-2 pb-5 md:pt-3 md:pb-7">
       <div className="grid overflow-hidden rounded-[1.15rem] bg-[#e7dece] text-ink shadow-[0_12px_30px_rgb(27_29_24/0.05)] md:min-h-[17rem] md:grid-cols-[0.9fr_1.1fr]">
         <div className="relative z-10 flex flex-col items-start justify-center px-6 py-8 sm:px-9 md:px-10 md:py-8">
           <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-pulse">The Nabda gift edit</p>

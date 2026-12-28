@@ -26,7 +26,7 @@ export default function ProductTabs({ title, tabs }) {
   }
 
   return (
-    <section className="wrap py-14 text-ink md:py-[4.5rem]">
+    <section className="wrap pt-8 pb-10 text-ink md:pt-10 md:pb-12">
       <div className="flex flex-col gap-5 border-b border-line/80 pb-5 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-pulse">
