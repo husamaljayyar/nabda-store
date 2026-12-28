@@ -82,11 +82,13 @@ test("marked fragrance photography gets restrained clarity treatment", async () 
 });
 
 
-test("Vercel preview builds skip production database migrations", async () => {
+test("Vercel builds apply migrations using the environment-specific direct URL", async () => {
   const packageJson = JSON.parse(await read("package.json"));
-  assert.equal(
-    packageJson.scripts.build,
-    'if [ "$VERCEL_ENV" = "preview" ]; then next build; else prisma migrate deploy && next build; fi'
+  const prismaConfig = await read("prisma.config.mjs");
+  assert.equal(packageJson.scripts.build, "prisma migrate deploy && next build");
+  assert.match(
+    prismaConfig,
+    /process\.env\.DIRECT_URL \|\| process\.env\.PRISMA_DATABASE_URL \|\| process\.env\.DATABASE_URL/
   );
 });
 
