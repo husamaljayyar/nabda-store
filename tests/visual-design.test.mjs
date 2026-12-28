@@ -63,3 +63,20 @@ test("form fields use restrained hover and focus states", async () => {
   assert.match(css, /box-shadow: 0 0 0 3px rgb\(181 80 47 \/ 0\.085\)/);
   assert.match(css, /@utility field-dark/);
 });
+
+
+test("marked fragrance photography gets restrained clarity treatment", async () => {
+  const homeCards = await read("components/home/HomeProductCard.jsx");
+  const journal = await read("components/home/JournalPreview.jsx");
+  const pairing = await read("components/home/SignaturePairing.jsx");
+  const css = await read("app/globals.css");
+
+  assert.match(homeCards, /CLEAR_PHOTO_SLUGS/);
+  assert.match(homeCards, /photo-clear/);
+  assert.match(journal, /quality=\{article\.slug === "how-a-fragrance-unfolds" \? 86 : 75\}/);
+  assert.match(journal, /photo-clear/);
+  assert.match(pairing, /quality=\{86\}/);
+  assert.match(pairing, /photo-clear/);
+  assert.match(pairing, /ring-1 ring-inset/);
+  assert.match(css, /\.photo-clear\s*\{[\s\S]*?contrast\(1\.09\)/);
+});

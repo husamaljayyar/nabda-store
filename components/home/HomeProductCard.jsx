@@ -4,11 +4,20 @@ import { formatPrice, kindLabel, specLine, tagLabel } from "@/lib/format";
 import QuickAddButton from "@/components/cart/QuickAddButton";
 import ProductBottleBrand from "@/components/product/ProductBottleBrand";
 
+const CLEAR_PHOTO_SLUGS = new Set([
+  "citrus-veil",
+  "white-musk",
+  "oud-sunset",
+  "amber-cedar",
+  "night-jasmine",
+]);
+
 // Homepage-only card: the general product card remains unchanged on shop and detail pages.
 export default function HomeProductCard({ product }) {
   const isLowStock = product.stock > 0 && product.stock <= 5;
   const surface = product.kind === "PERFUME" ? "bg-[#e9e1d5]" : "bg-[#e4e2dc]";
   const imagePosition = product.slug === "citrus-veil" ? "center 54%" : "center";
+  const imageTreatment = CLEAR_PHOTO_SLUGS.has(product.slug) ? " photo-clear" : "";
 
   return (
     <article className="group/home-product min-w-0">
@@ -25,7 +34,7 @@ export default function HomeProductCard({ product }) {
             sizes="(min-width: 1280px) 22vw, (min-width: 768px) 24vw, 50vw"
             quality={86}
             style={{ objectPosition: imagePosition }}
-            className="object-cover transition-transform duration-700 ease-out group-hover/home-product:scale-[1.035] motion-reduce:transition-none"
+            className={"object-cover transition-transform duration-700 ease-out group-hover/home-product:scale-[1.035] motion-reduce:transition-none" + imageTreatment}
           />
           <ProductBottleBrand slug={product.slug} />
           <span className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#1b1d18]/[0.12] to-transparent" />

@@ -46,15 +46,17 @@ export default function SignaturePairing() {
           </div>
         </div>
 
-        <figure className="relative aspect-[8/5] min-w-0 overflow-hidden rounded-[1.15rem] border border-paper/10 bg-paper/5 shadow-[0_20px_55px_rgb(0_0_0/0.24)]">
+        <figure className="group/pairing relative aspect-[8/5] min-w-0 overflow-hidden rounded-[1.25rem] border border-[#c9ad7e]/35 bg-[#11120f] shadow-[0_26px_68px_rgb(0_0_0/0.36)] ring-1 ring-inset ring-paper/10">
           <Image
             src={images.sections.nabdaPairing}
             alt="Nabda perfume bottle with a dark gold-lettered label beside a refined wristwatch"
             fill
             sizes="(min-width: 1024px) 56vw, 100vw"
             quality={86}
-            className="object-cover object-center"
+            className="photo-clear object-cover object-center transition-transform duration-700 ease-out group-hover/pairing:scale-[1.018] motion-reduce:transition-none"
           />
+          <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.07] via-transparent to-[#1b1d18]/[0.18]" />
+          <span aria-hidden="true" className="pointer-events-none absolute inset-3 rounded-[0.9rem] border border-white/10" />
         </figure>
       </div>
     </section>

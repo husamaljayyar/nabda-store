@@ -56,6 +56,13 @@ body {
   mix-blend-mode: multiply; opacity: 0.45;
 }
 
+/* AR: تحسين هادئ لصور العطور المحددة التي بدت باهتة في أطرافها؛ يرفع التباين دون تغيير ألوان Nabda الدافئة.
+   EN: A restrained clarity treatment for the flagged fragrance photography; it lifts definition without changing Nabda's warm palette. */
+.photo-clear {
+  filter: contrast(1.09) saturate(1.055) brightness(1.01);
+  -webkit-filter: contrast(1.09) saturate(1.055) brightness(1.01);
+}
+
 /* AR: أنماط مشتركة للأزرار والحقول حتى لا تتكرر الفئات الطويلة في كل مكوّن.
    EN: Shared button and field styles so long class lists are not repeated in every component. */
 @utility btn {
