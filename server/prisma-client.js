@@ -7,7 +7,8 @@ import { PrismaNeon } from "@prisma/adapter-neon";
 import { PrismaPg } from "@prisma/adapter-pg";
 
 export function createPrismaClient() {
-  const connectionString = process.env.DATABASE_URL;
+  // Preview deploys use the pooled Neon integration variable; production keeps its explicit DATABASE_URL.
+  const connectionString = process.env.DATABASE_URL || process.env.DATABASE_URL_POOLED;
   if (!connectionString) throw new Error("DATABASE_URL is missing. Copy .env.example to .env and fill it in.");
 
   // AR: Neon يستعمل محوّله الخاص (اتصال عبر WebSocket مناسب للـ serverless)، وأي Postgres آخر (محلي مثلاً) يستعمل pg العادي.

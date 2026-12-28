@@ -80,3 +80,17 @@ test("marked fragrance photography gets restrained clarity treatment", async () 
   assert.match(pairing, /ring-1 ring-inset/);
   assert.match(css, /\.photo-clear\s*\{[\s\S]*?contrast\(1\.09\)/);
 });
+
+
+test("Vercel preview builds skip production database migrations", async () => {
+  const packageJson = JSON.parse(await read("package.json"));
+  assert.equal(
+    packageJson.scripts.build,
+    'if [ "$VERCEL_ENV" = "preview" ]; then next build; else prisma migrate deploy && next build; fi'
+  );
+});
+
+test("Prisma client can use the Vercel pooled database URL when DATABASE_URL is not set", async () => {
+  const client = await read("server/prisma-client.js");
+  assert.match(client, /process\.env\.DATABASE_URL \|\| process\.env\.DATABASE_URL_POOLED/);
+});
