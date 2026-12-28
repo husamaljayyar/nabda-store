@@ -98,10 +98,13 @@ test("matched fragrance photos use AVIF sources without temporary edge crops", a
   assert.match(journal, /group-hover:scale-\[1\.04\]/);
   assert.doesNotMatch(journal, /scale-\[1\.08\]|group-hover:scale-\[1\.11\]/);
   assert.match(pairing, /images\.products\["oud-sunset"\]/);
-  assert.match(pairing, /images\.products\["tide-chronograph"\]/);
+  assert.match(pairing, /images\.products\["heritage-automatic"\]/);
   assert.match(pairing, /quality=\{95\}/);
-  assert.match(pairing, /scale-\[1\.06\]/);
-  assert.match(pairing, /group-hover\/pairing:scale-\[1\.09\]/);
+  assert.match(pairing, /sepia\(0\.34\) saturate\(0\.78\) brightness\(1\.04\) contrast\(1\.02\)/);
+  assert.match(pairing, /01 \/ Fragrance/);
+  assert.match(pairing, /02 \/ Timepiece/);
+  assert.match(pairing, /scale-\[1\.04\]/);
+  assert.match(pairing, /group-hover\/pairing:scale-\[1\.08\]/);
   assert.match(pairing, /ring-1 ring-inset/);
   assert.doesNotMatch(pairing, /nabdaPairing/);
   assert.doesNotMatch(css + homeCards + journal + pairing, /photo-clear|filter:\s*blur/);
