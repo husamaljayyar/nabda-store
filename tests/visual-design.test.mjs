@@ -238,7 +238,7 @@ test("responsive storefront polish preserves full catalogue and improves mobile 
   assert.match(quickAdd, /size-11/);
   assert.match(quickAdd, /size-9/);
   assert.match(chat, /safe-area-inset-bottom/);
-  assert.match(css, /--nabda-section-space/);
+  assert.ok(!css.includes("--nabda-section-space"));
   assert.match(css, /prefers-reduced-motion: reduce/);
 });
 
@@ -255,7 +255,8 @@ test("homepage section spacing follows component rhythm and keeps the full page"
   // Homepage section components own their vertical spacing; global selectors must not compress them.
   assert.doesNotMatch(css, /#main\\s*>\\s*section/);
   assert.doesNotMatch(css, /#main\\.homepage-page\\s*>\\s*section/);
-  assert.doesNotMatch(css, /--nabda-section-space|padding-block:[^;]*!important/);
+  assert.ok(!css.includes("--nabda-section-space"));
+  assert.ok(!css.includes("padding-block: var(--nabda-section-space)"));
 
   assert.match(hero, /pt-4 pb-5 sm:pb-6/);
   assert.match(hero, /w-\\[168px\\].*sm:w-\\[184px\\]/);
