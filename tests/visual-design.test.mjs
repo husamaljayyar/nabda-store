@@ -241,3 +241,37 @@ test("responsive storefront polish preserves full catalogue and improves mobile 
   assert.match(css, /--nabda-section-space/);
   assert.match(css, /prefers-reduced-motion: reduce/);
 });
+
+test("homepage section spacing follows component rhythm and keeps the full page", async () => {
+  const css = await read("app/globals.css");
+  const hero = await read("components/home/Hero.jsx");
+  const tabs = await read("components/home/ProductTabs.jsx");
+  const collection = await read("components/home/CollectionSection.jsx");
+  const pairing = await read("components/home/SignaturePairing.jsx");
+  const services = await read("components/home/ServiceHighlights.jsx");
+  const journal = await read("components/home/JournalPreview.jsx");
+  const home = await read("app/(store)/page.jsx");
+
+  // Homepage section components own their vertical spacing; global selectors must not compress them.
+  assert.doesNotMatch(css, /#main\\s*>\\s*section/);
+  assert.doesNotMatch(css, /#main\\.homepage-page\\s*>\\s*section/);
+  assert.doesNotMatch(css, /--nabda-section-space|padding-block:[^;]*!important/);
+
+  assert.match(hero, /pt-4 pb-5 sm:pb-6/);
+  assert.match(hero, /w-\\[168px\\].*sm:w-\\[184px\\]/);
+  assert.match(tabs, /py-14 md:py-\\[4\\.5rem\\]/);
+  assert.match(collection, /py-14 md:py-\\[4\\.5rem\\]/);
+  assert.match(pairing, /py-16 md:py-20/);
+  assert.match(services, /py-16 md:py-\\[4\\.5rem\\]/);
+  assert.match(journal, /py-16 md:py-20/);
+
+  // Keep every existing homepage section in its established order.
+  const sections = ["<Hero />", "<QuickLinks />", "<ProductTabs", "<TrustStrip />", "<ShopBy />", "<CollectionSection", "<SignaturePairing />", "<ServiceHighlights />", "<JournalPreview />"];
+  let previous = -1;
+  for (const section of sections) {
+    const current = home.indexOf(section, previous + 1);
+    assert.ok(current > previous, `${section} should remain in the homepage sequence`);
+    previous = current;
+  }
+});
+
