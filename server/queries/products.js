@@ -24,6 +24,8 @@ const SORTS = {
 // These supplied photos are the catalog images for the three featured products in every mode.
 // This changes presentation only; product, stock, price and order data remain untouched.
 const PRODUCT_IMAGE_OVERRIDES = Object.freeze({
+  "horizon-auto": images.products["horizon-auto"],
+  "solstice-field": images.products["solstice-field"],
   "saffron-dusk": images.products["saffron-dusk"],
   "velvet-saffron": images.products["velvet-saffron"],
   "meridian-automatic": images.products["meridian-automatic"],

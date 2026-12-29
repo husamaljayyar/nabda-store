@@ -157,6 +157,8 @@ test("homepage catalog adds complete low-stock and collection inventories with N
   assert.match(catalog, /slug: "meridian-automatic".*kind: "WATCH"/s);
   assert.match(registry, /"saffron-dusk": "\/images\/products\/nabda-saffron-dusk\.webp"/);
   assert.match(registry, /"velvet-saffron": "\/images\/products\/nabda-velvet-saffron\.webp"/);
+  assert.match(registry, /"horizon-auto": "\/images\/products\/horizon-auto\.webp"/);
+  assert.match(registry, /"solstice-field": "\/images\/products\/solstice-field\.webp"/);
   assert.match(registry, /"meridian-automatic": "\/images\/products\/nabda-meridian-automatic\.webp"/);
   assert.match(migration, /ON CONFLICT \("slug"\) DO NOTHING/);
   assert.match(artwork, /UPDATE "Product"/);
@@ -166,8 +168,10 @@ test("homepage catalog adds complete low-stock and collection inventories with N
 
   assert.match(queries, /"saffron-dusk": images\.products\["saffron-dusk"\]/);
   assert.match(queries, /"velvet-saffron": images\.products\["velvet-saffron"\]/);
+  assert.match(queries, /"horizon-auto": images\.products\["horizon-auto"\]/);
+  assert.match(queries, /"solstice-field": images\.products\["solstice-field"\]/);
   assert.match(brand, /"saffron-dusk": "left-1\/2 top-\[53%\]"/);
-  assert.match(brand, /"velvet-saffron": "left-1\/2 top-\[55%\]"/);
+  assert.doesNotMatch(brand, /"velvet-saffron"/);
   assert.match(brand, /NABDA/);
   assert.match(brand, /text-\[10px\]/);
   assert.match(brand, /bg-\[#eee5d6\]\/90/);

@@ -12,8 +12,8 @@ export const images = {
     "cedar-studio": "/images/products/nabda-cedar-studio.avif",
     "citrus-veil": "/images/products/nabda-citrus-veil.avif",
     "monolith-38": "/images/products/monolith-38.webp",
-    "solstice-field": "https://images.pexels.com/photos/29298231/pexels-photo-29298231.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    "horizon-auto": "https://images.pexels.com/photos/20564458/pexels-photo-20564458.png?auto=compress&cs=tinysrgb&w=1200",
+    "solstice-field": "/images/products/solstice-field.webp",
+    "horizon-auto": "/images/products/horizon-auto.webp",
     "classic-dial": "/images/products/classic-dial.webp",
     "tide-chronograph": "/images/products/tide-chronograph.webp",
     // Distinct silver mesh watch photograph; avoids duplicating Horizon Automatic's old image.
