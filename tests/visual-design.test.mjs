@@ -172,6 +172,7 @@ test("homepage catalog adds complete low-stock and collection inventories with N
   assert.match(brand, /text-\[10px\]/);
   assert.match(brand, /bg-\[#eee5d6\]\/90/);
   assert.match(homeCards, /product\.slug === "velvet-saffron" \? "center 52%"/);
+  assert.match(homeCards, /product\.slug === "saffron-dusk" \? "center 52%"/);
   assert.match(productCard, /product\.slug === "velvet-saffron" \? "center 52%"/);
   assert.match(productCard, /product\.slug === "saffron-dusk" \? "center 52%"/);
   assert.match(detail, /product\.slug === "velvet-saffron" \|\| product\.slug === "saffron-dusk" \? "center 52%"/);

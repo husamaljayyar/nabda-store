@@ -20,6 +20,7 @@ export default function ProductCard({ product }) {
             style={{
               objectPosition:
                 product.slug === "velvet-saffron" ? "center 52%" :
+                product.slug === "saffron-dusk" ? "center 52%" :
                 product.slug === "citrus-veil" ? "center 54%" : "center",
             }}
             className="object-cover transition-transform duration-700 ease-out group-hover/product:scale-[1.04] motion-reduce:transition-none"
