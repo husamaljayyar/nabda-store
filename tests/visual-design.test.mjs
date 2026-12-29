@@ -132,7 +132,7 @@ test("homepage collections allocate two low-stock cards per category and four-ca
   assert.match(home, /\["PERFUME", "WATCH"\]\.flatMap/);
   assert.match(home, /lowStockCandidates\s*\.filter/);
   assert.match(home, /slice\(0, 2\)/);
-  assert.match(home, /md:grid-cols-4/);
+  assert.match(home, /lg:grid-cols-4/);
   assert.match(home, /product\.kind === kind && !newArrivalSlugs\.has\(product\.slug\)/);
   assert.match(home, /!reservedHomepageSlugs\.has\(product\.slug\)/);
   assert.match(home, /const fragranceProducts = allProducts\.filter/);
