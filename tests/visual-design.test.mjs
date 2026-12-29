@@ -261,7 +261,7 @@ test("homepage section spacing follows component rhythm and keeps the full page"
   assert.ok(hero.includes("pt-4 pb-5 sm:pb-6"));
   assert.ok(hero.includes("w-[168px]"));
   assert.ok(hero.includes("sm:w-[184px]"));
-  assert.ok(tabs.includes("py-14 md:py-[4.5rem]"));
+  assert.ok(tabs.includes("py-14 text-ink md:py-[4.5rem]"));
   assert.ok(collection.includes("py-14 md:py-[4.5rem]"));
   assert.ok(pairing.includes("py-16 md:py-20"));
   assert.ok(services.includes("py-16 md:py-[4.5rem]"));
