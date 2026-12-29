@@ -200,6 +200,7 @@ test("responsive storefront polish preserves full catalogue and improves mobile 
   assert.ok(home.includes("const fragranceProducts = allProducts.filter"));
   assert.ok(home.includes("const watchProducts = allProducts.filter"));
   assert.ok(hero.includes("mobileWatchFrame"));
+  assert.ok(hero.includes("order-3"));
   assert.ok(hero.includes("min-[390px]:flex-row"));
   assert.doesNotMatch(homeCard + productCard, /ProductBottleBrand/);
   assert.ok(homeCard.includes("kindLabel[product.kind]"));
