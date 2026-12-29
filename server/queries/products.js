@@ -21,8 +21,14 @@ const SORTS = {
 //     (النصوص تعبر من Server Component إلى Client Component بلا مشاكل).
 // EN: DB row → the shape the UI expects. The only difference: createdAt arrives as a Date, so we turn it into an ISO string
 //     (plain strings cross from Server Components to Client Components without trouble).
-// These three demo catalog entries used photos with unrelated visible branding.
-// Keep the override presentation-only: no product, stock, price, or order data is written.
+// These supplied photos are the catalog images for the three featured products in every mode.
+// This changes presentation only; product, stock, price and order data remain untouched.
+const PRODUCT_IMAGE_OVERRIDES = Object.freeze({
+  "saffron-dusk": images.products["saffron-dusk"],
+  "velvet-saffron": images.products["velvet-saffron"],
+  "meridian-automatic": images.products["meridian-automatic"],
+});
+
 const DEMO_IMAGE_OVERRIDES = Object.freeze({
   "oud-sunset": images.products["oud-sunset"],
   "amber-cedar": images.products["amber-cedar"],
@@ -39,9 +45,11 @@ const DEMO_IMAGE_OVERRIDES = Object.freeze({
 
 const toProduct = (row) => ({
   ...row,
-  image: process.env.DEMO_MODE === "true"
-    ? DEMO_IMAGE_OVERRIDES[row.slug] ?? row.image
-    : row.image,
+  image: PRODUCT_IMAGE_OVERRIDES[row.slug] ?? (
+    process.env.DEMO_MODE === "true"
+      ? DEMO_IMAGE_OVERRIDES[row.slug] ?? row.image
+      : row.image
+  ),
   price: Number(row.price),
   createdAt: row.createdAt.toISOString(),
 });
