@@ -10,7 +10,7 @@ export default async function Hero() {
   // The mobile slot puts the animated watch between the heading and the actions.
   // Desktop keeps the original two-column composition and the same featured product.
   const desktopWatchFrame = "hero-watch-frame group relative mx-auto hidden aspect-[4/5] w-full max-w-[340px] overflow-hidden bg-ink md:block";
-  const mobileWatchFrame = "hero-watch-frame group relative mx-auto block aspect-[4/5] w-[142px] overflow-hidden bg-ink sm:w-[156px] md:hidden";
+  const mobileWatchFrame = "hero-watch-frame order-3 group relative mx-auto block aspect-[4/5] w-[142px] overflow-hidden bg-ink sm:w-[156px] md:hidden";
   const watchArt = (
     <span className="hero-watch-frame__image absolute inset-0 block transition-transform duration-700 group-hover:scale-[1.025] motion-reduce:transition-none">
       <Image
