@@ -17,7 +17,7 @@ export const images = {
     "classic-dial": "/images/products/classic-dial.avif",
     "tide-chronograph": "/images/products/tide-chronograph.avif",
     // Distinct silver mesh watch photograph; avoids duplicating Horizon Automatic's old image.
-    "heritage-automatic": "/images/products/heritage-automatic.webp",
+    "heritage-automatic": "https://images.pexels.com/photos/25482574/pexels-photo-25482574.jpeg?auto=compress&cs=tinysrgb&w=1200",
     // Real Pexels still-life photography; product cards add the Nabda name to the bottle label.
     "saffron-dusk": "/images/products/nabda-saffron-dusk.webp",
     "velvet-saffron": "/images/products/nabda-velvet-saffron.webp",
