@@ -208,6 +208,16 @@ test("homepage catalog adds complete low-stock and collection inventories with N
 
 
 
+test("continuous homepage surfaces avoid full-width decorative section dividers", async () => {
+  const css = await read("app/globals.css");
+  assert.doesNotMatch(css, /\.home-featured-band\s*\{[^}]*?(?:background|border-block):/s);
+  assert.doesNotMatch(css, /\.home-low-stock-band\s*\{[^}]*?(?:background|border-block):/s);
+  assert.doesNotMatch(css, /\.home-collection-band--(?:fragrance|watch)\s*\{[^}]*?(?:background|border-block):/s);
+  assert.doesNotMatch(css, /\.home-journal-section\s*\{[^}]*?(?:background|border-block):/s);
+  assert.match(css, /\.home-product-card__media/);
+  assert.match(css, /\.home-section-eyebrow/);
+});
+
 test("responsive storefront polish preserves full catalogue and improves mobile layouts", async () => {
   const home = await read("app/(store)/page.jsx");
   const hero = await read("components/home/Hero.jsx");
