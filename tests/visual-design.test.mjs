@@ -184,6 +184,26 @@ test("homepage catalog adds complete low-stock and collection inventories with N
   assert.match(refresh, /30455878/);
   assert.match(refresh, /34077013/);
   assert.doesNotMatch(refresh, /"price"|"stock"|"Order"/);
+
+  // Four consistent watch photographs must be local AVIF assets and selected
+  // in database-backed production as well as demo mode.
+  const watchPhotos = [
+    ["meridian-automatic", "nabda-meridian-automatic.avif"],
+    ["meridian-steel", "nabda-meridian-steel.avif"],
+    ["tide-chronograph", "tide-chronograph.avif"],
+    ["classic-dial", "classic-dial.avif"],
+  ];
+  for (const [slug, filename] of watchPhotos) {
+    const asset = await readFile(new URL(`../public/images/products/${filename}`, import.meta.url));
+    assert.ok(asset.length > 2500, `${filename} must contain a full optimized photo`);
+    assert.equal(asset.toString("ascii", 4, 8), "ftyp", `${filename} must use an AVIF container`);
+    assert.equal(asset.toString("ascii", 8, 12), "avif", `${filename} must be AVIF`);
+    assert.ok(registry.includes(`"${slug}": "/images/products/${filename}"`), `${slug} must use its local photo`);
+    assert.ok(queries.includes(`"${slug}": images.products["${slug}"]`), `${slug} must be overridden in every data mode`);
+  }
+  assert.ok(registry.includes('watches: "/images/products/tide-chronograph.avif"'));
+  assert.ok(registry.includes('journalWatch: "/images/products/classic-dial.avif"'));
+  assert.doesNotMatch(registry, /meridian-steel": "https:\/\/images\.pexels\.com/);
 });
 
 

@@ -14,15 +14,15 @@ export const images = {
     "monolith-38": "/images/products/monolith-38.webp",
     "solstice-field": "/images/products/solstice-field.webp",
     "horizon-auto": "/images/products/horizon-auto.webp",
-    "classic-dial": "/images/products/classic-dial.webp",
-    "tide-chronograph": "/images/products/tide-chronograph.webp",
+    "classic-dial": "/images/products/classic-dial.avif",
+    "tide-chronograph": "/images/products/tide-chronograph.avif",
     // Distinct silver mesh watch photograph; avoids duplicating Horizon Automatic's old image.
     "heritage-automatic": "https://images.pexels.com/photos/25482574/pexels-photo-25482574.jpeg?auto=compress&cs=tinysrgb&w=1200",
     // Real Pexels still-life photography; product cards add the Nabda name to the bottle label.
     "saffron-dusk": "/images/products/nabda-saffron-dusk.webp",
     "velvet-saffron": "/images/products/nabda-velvet-saffron.webp",
-    "meridian-automatic": "/images/products/nabda-meridian-automatic.webp",
-    "meridian-steel": "https://images.pexels.com/photos/38946976/pexels-photo-38946976.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "meridian-automatic": "/images/products/nabda-meridian-automatic.avif",
+    "meridian-steel": "/images/products/nabda-meridian-steel.avif",
   },
   sections: {
     heroFragrances: "https://images.pexels.com/photos/8361545/pexels-photo-8361545.jpeg?auto=compress&cs=tinysrgb&w=1600",
@@ -31,11 +31,11 @@ export const images = {
     heroGiftsTile: "/images/hero-gifts-tile.webp",
     // Neutral beige gift flat-lay with no visible third-party brand.
     giftBanner: "https://images.pexels.com/photos/5485173/pexels-photo-5485173.jpeg?auto=compress&cs=tinysrgb&w=1600",
-    watches: "/images/products/tide-chronograph.webp",
+    watches: "/images/products/tide-chronograph.avif",
     fragranceFamilies: "/images/cat-perfume-families.webp",
     watchMovement: "/images/cat-watch-movement.webp",
     atelier: "/images/atelier.webp",
-    journalWatch: "/images/products/classic-dial.webp",
+    journalWatch: "/images/products/classic-dial.avif",
     // Use the new, matched Amber & Cedar source in the fragrance journal thumbnail.
     journalFragrance: "/images/products/nabda-amber-cedar.avif",
     // The supplied archive has portrait fragrance photos, not a watch-and-fragrance pairing image.

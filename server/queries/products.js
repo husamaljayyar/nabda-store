@@ -21,7 +21,7 @@ const SORTS = {
 //     (النصوص تعبر من Server Component إلى Client Component بلا مشاكل).
 // EN: DB row → the shape the UI expects. The only difference: createdAt arrives as a Date, so we turn it into an ISO string
 //     (plain strings cross from Server Components to Client Components without trouble).
-// These supplied photos are the catalog images for the three featured products in every mode.
+// These supplied watch photographs are selected in every data mode, including database-backed production.
 // This changes presentation only; product, stock, price and order data remain untouched.
 const PRODUCT_IMAGE_OVERRIDES = Object.freeze({
   "horizon-auto": images.products["horizon-auto"],
@@ -29,6 +29,9 @@ const PRODUCT_IMAGE_OVERRIDES = Object.freeze({
   "saffron-dusk": images.products["saffron-dusk"],
   "velvet-saffron": images.products["velvet-saffron"],
   "meridian-automatic": images.products["meridian-automatic"],
+  "meridian-steel": images.products["meridian-steel"],
+  "tide-chronograph": images.products["tide-chronograph"],
+  "classic-dial": images.products["classic-dial"],
 });
 
 const DEMO_IMAGE_OVERRIDES = Object.freeze({
