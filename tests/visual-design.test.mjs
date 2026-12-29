@@ -253,18 +253,19 @@ test("homepage section spacing follows component rhythm and keeps the full page"
   const home = await read("app/(store)/page.jsx");
 
   // Homepage section components own their vertical spacing; global selectors must not compress them.
-  assert.doesNotMatch(css, /#main\\s*>\\s*section/);
-  assert.doesNotMatch(css, /#main\\.homepage-page\\s*>\\s*section/);
+  assert.ok(!css.includes("#main > section"));
+  assert.ok(!css.includes("#main.homepage-page > section"));
   assert.ok(!css.includes("--nabda-section-space"));
   assert.ok(!css.includes("padding-block: var(--nabda-section-space)"));
 
-  assert.match(hero, /pt-4 pb-5 sm:pb-6/);
-  assert.match(hero, /w-\\[168px\\].*sm:w-\\[184px\\]/);
-  assert.match(tabs, /py-14 md:py-\\[4\\.5rem\\]/);
-  assert.match(collection, /py-14 md:py-\\[4\\.5rem\\]/);
-  assert.match(pairing, /py-16 md:py-20/);
-  assert.match(services, /py-16 md:py-\\[4\\.5rem\\]/);
-  assert.match(journal, /py-16 md:py-20/);
+  assert.ok(hero.includes("pt-4 pb-5 sm:pb-6"));
+  assert.ok(hero.includes("w-[168px]"));
+  assert.ok(hero.includes("sm:w-[184px]"));
+  assert.ok(tabs.includes("py-14 md:py-[4.5rem]"));
+  assert.ok(collection.includes("py-14 md:py-[4.5rem]"));
+  assert.ok(pairing.includes("py-16 md:py-20"));
+  assert.ok(services.includes("py-16 md:py-[4.5rem]"));
+  assert.ok(journal.includes("py-16 md:py-20"));
 
   // Keep every existing homepage section in its established order.
   const sections = ["<Hero />", "<QuickLinks />", "<ProductTabs", "<TrustStrip />", "<ShopBy />", "<CollectionSection", "<SignaturePairing />", "<ServiceHighlights />", "<JournalPreview />"];
@@ -275,4 +276,3 @@ test("homepage section spacing follows component rhythm and keeps the full page"
     previous = current;
   }
 });
-
