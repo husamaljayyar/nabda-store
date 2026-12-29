@@ -155,9 +155,9 @@ test("homepage catalog adds complete low-stock and collection inventories with N
   assert.match(catalog, /slug: "saffron-dusk".*kind: "PERFUME"/s);
   assert.match(catalog, /slug: "velvet-saffron".*kind: "PERFUME".*stock: 4/s);
   assert.match(catalog, /slug: "meridian-automatic".*kind: "WATCH"/s);
-  assert.match(registry, /"saffron-dusk": "https:\/\/images\.pexels\.com\/photos\/30455878\//);
-  assert.match(registry, /"velvet-saffron": "https:\/\/images\.pexels\.com\/photos\/34077013\//);
-  assert.match(registry, /"meridian-automatic": "\/images\/products\/nabda-meridian-automatic\.svg"/);
+  assert.match(registry, /"saffron-dusk": "\/images\/products\/nabda-saffron-dusk\.webp"/);
+  assert.match(registry, /"velvet-saffron": "\/images\/products\/nabda-velvet-saffron\.webp"/);
+  assert.match(registry, /"meridian-automatic": "\/images\/products\/nabda-meridian-automatic\.webp"/);
   assert.match(migration, /ON CONFLICT \("slug"\) DO NOTHING/);
   assert.match(artwork, /UPDATE "Product"/);
   assert.match(artwork, /nabda-saffron-dusk\.svg/);
