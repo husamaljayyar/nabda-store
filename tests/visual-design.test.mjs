@@ -145,7 +145,7 @@ test("homepage catalog adds complete low-stock and collection inventories with N
   const registry = await read("data/images.js");
   const migration = await read("prisma/migrations/20261228150000_add_two_demo_catalog_products/migration.sql");
   const artwork = await read("prisma/migrations/20261228170000_complete_homepage_catalog_and_nabda_artwork/migration.sql");
-  const refresh = await read("prisma/migrations/20261228190000_refresh_fragrance_photography/migration.sql");
+  const refresh = await read("prisma/migrations/20261229094500_replace_fragrance_card_photography/migration.sql");
   const queries = await read("server/queries/products.js");
   const brand = await read("components/product/ProductBottleBrand.jsx");
   const homeCards = await read("components/home/HomeProductCard.jsx");
@@ -155,8 +155,8 @@ test("homepage catalog adds complete low-stock and collection inventories with N
   assert.match(catalog, /slug: "saffron-dusk".*kind: "PERFUME"/s);
   assert.match(catalog, /slug: "velvet-saffron".*kind: "PERFUME".*stock: 4/s);
   assert.match(catalog, /slug: "meridian-automatic".*kind: "WATCH"/s);
-  assert.match(registry, /"saffron-dusk": "https:\/\/images\.pexels\.com\/photos\/19262171\//);
-  assert.match(registry, /"velvet-saffron": "https:\/\/images\.pexels\.com\/photos\/33711974\//);
+  assert.match(registry, /"saffron-dusk": "https:\/\/images\.pexels\.com\/photos\/30455878\//);
+  assert.match(registry, /"velvet-saffron": "https:\/\/images\.pexels\.com\/photos\/34077013\//);
   assert.match(registry, /"meridian-automatic": "\/images\/products\/nabda-meridian-automatic\.svg"/);
   assert.match(migration, /ON CONFLICT \("slug"\) DO NOTHING/);
   assert.match(artwork, /UPDATE "Product"/);
@@ -166,12 +166,12 @@ test("homepage catalog adds complete low-stock and collection inventories with N
 
   assert.match(queries, /"saffron-dusk": images\.products\["saffron-dusk"\]/);
   assert.match(queries, /"velvet-saffron": images\.products\["velvet-saffron"\]/);
-  assert.match(brand, /"saffron-dusk": "left-1\/2 top-\[67%\]"/);
-  assert.match(brand, /"velvet-saffron": "left-1\/2 top-\[60%\]"/);
-  assert.match(brand, /Nabda/);
+  assert.match(brand, /"saffron-dusk": "left-1\/2 top-\[53%\]"/);
+  assert.match(brand, /"velvet-saffron": "left-1\/2 top-\[55%\]"/);
+  assert.match(brand, /NABDA/);\n  assert.match(brand, /text-\[10px\]/);\n  assert.match(brand, /bg-\[#eee5d6\]\/90/);
   assert.match(homeCards, /product\.slug === "velvet-saffron" \? "center 52%"/);
-  assert.match(productCard, /product\.slug === "velvet-saffron" \? "center 52%"/);
-  assert.match(detail, /product\.slug === "velvet-saffron" \? "center 52%"/);
+  assert.match(productCard, /product\.slug === "velvet-saffron" \? "center 52%"/);\n  assert.match(productCard, /product\.slug === "saffron-dusk" \? "center 52%"/);
+  assert.match(detail, /product\.slug === "velvet-saffron" \|\| product\.slug === "saffron-dusk" \? "center 52%"/);
   assert.match(refresh, /UPDATE "Product"/);
   assert.match(refresh, /19262171/);
   assert.match(refresh, /33711974/);

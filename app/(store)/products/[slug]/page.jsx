@@ -77,7 +77,7 @@ export default async function ProductPage({ params }) {
             fill
             priority
             sizes="(min-width: 768px) 50vw, 100vw"
-            style={{ objectPosition: product.slug === "velvet-saffron" ? "center 52%" : "center" }}
+            style={{ objectPosition: product.slug === "velvet-saffron" || product.slug === "saffron-dusk" ? "center 52%" : "center" }}
             className="object-cover"
           />
           <ProductBottleBrand slug={product.slug} />

@@ -23,7 +23,7 @@ export default function HomeProductCard({ product }) {
             fill
             sizes="(min-width: 1280px) 22vw, (min-width: 768px) 24vw, 50vw"
             quality={95}
-            style={{ objectPosition: product.slug === "velvet-saffron" ? "center 52%" : "center" }}
+            style={{ objectPosition: product.slug === "velvet-saffron" ? "center 52%" :\n              product.slug === "saffron-dusk" ? "center 52%" : "center" }}
             className="object-cover object-center transition-transform duration-700 ease-out group-hover/home-product:scale-[1.035] motion-reduce:transition-none"
           />
           <ProductBottleBrand slug={product.slug} />

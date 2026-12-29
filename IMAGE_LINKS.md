@@ -124,3 +124,15 @@ The two newer fragrance cards replace vector bottle artwork with distinct real p
 | Velvet Saffron | https://www.pexels.com/photo/elegant-perfume-bottle-on-warm-background-33711974/ | Airam Dato-on | Glass perfume bottle, warm beige surface and soft natural shadows. |
 
 Pexels marks both photos as free to use. They are portfolio presentation photographs, not proof of the exact physical product shipped; replace them with merchant-owned SKU photographs before a real store accepts orders.
+
+
+## Fragrance card photography refresh — December 29, 2026
+
+Two new portrait photographs replace the previous images for the cards that appear first in **Last few pieces** and second in **Find your next signature scent**. Their warm sand, amber and natural-shadow palette is intended to sit comfortably beside the existing fragrance collection, while keeping the two photographs distinct.
+
+| Product | Pexels photo | Photographer | Visual direction |
+|---|---|---|---|
+| Velvet Saffron | https://www.pexels.com/photo/elegant-perfume-bottle-in-soft-morning-light-34077013/ | fewmiracles | Close-up glass bottle, deep brown shadows and warm beige highlights; portrait 9:16. |
+| Saffron Dusk | https://www.pexels.com/photo/elegant-perfume-bottle-on-warm-sand-background-30455878/ | Pexels User | Bottle against sunlit warm sand with a restrained neutral palette; portrait 9:16. |
+
+Both Pexels pages mark the images as free to use under the Pexels license. The Nabda wordmark is displayed as a larger, restrained label treatment on each bottle. These remain portfolio/demo photographs rather than proof of the exact physical product shipped.
