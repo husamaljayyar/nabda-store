@@ -183,6 +183,7 @@ test("homepage catalog adds complete low-stock and collection inventories with N
 });
 
 
+
 test("responsive storefront polish preserves full catalogue and improves mobile layouts", async () => {
   const home = await read("app/(store)/page.jsx");
   const hero = await read("components/home/Hero.jsx");
@@ -196,18 +197,19 @@ test("responsive storefront polish preserves full catalogue and improves mobile 
   const css = await read("app/globals.css");
 
   assert.doesNotMatch(home, /GiftBanner/);
-  assert.match(home, /const fragranceProducts = allProducts\\.filter/);
-  assert.match(home, /const watchProducts = allProducts\\.filter/);
-  assert.match(hero, /mobileWatchFrame/);
-  assert.match(hero, /min-\\[390px\\]:flex-row/);
+  assert.ok(home.includes("const fragranceProducts = allProducts.filter"));
+  assert.ok(home.includes("const watchProducts = allProducts.filter"));
+  assert.ok(hero.includes("mobileWatchFrame"));
+  assert.ok(hero.includes("min-[390px]:flex-row"));
   assert.doesNotMatch(homeCard + productCard, /ProductBottleBrand/);
-  assert.match(homeCard, /kindLabel\\[product\\.kind\\]/);
-  assert.match(homeCard, /formatPrice\\(product\\.price\\)/);
+  assert.ok(homeCard.includes("kindLabel[product.kind]"));
+  assert.ok(homeCard.includes("formatPrice(product.price)"));
   assert.match(quickLinks, /overflow-x-auto/);
   assert.match(quickLinks, /whitespace-nowrap/);
   assert.match(journal, /snap-x snap-mandatory/);
   assert.match(footer, /<details/);
-  assert.match(footer, /column\\.title === "Nabda"[\\s\\S]*item\\.label !== "Collections"/);
+  assert.ok(footer.includes('column.title === "Nabda"'));
+  assert.ok(footer.includes('item.label !== "Collections"'));
   assert.match(quickAdd, /size-11/);
   assert.match(quickAdd, /size-9/);
   assert.match(chat, /safe-area-inset-bottom/);
