@@ -13,16 +13,16 @@ export default function CollectionSection({
   if (!products?.length) return null;
 
   const isFragrance = kind === "PERFUME";
-  const gridColumns = products.length >= 4 ? "md:grid-cols-4" : "md:grid-cols-3";
+  const gridColumns = products.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3";
 
   return (
-    <section id={id} className="wrap py-14 md:py-[4.5rem]">
-      <div className="flex flex-col gap-4 border-b border-line/80 pb-5 sm:flex-row sm:items-end sm:justify-between">
+    <section id={id} className={"home-collection-band " + (isFragrance ? "home-collection-band--fragrance" : "home-collection-band--watch")}><div className="wrap py-14 md:py-[4.5rem]">
+      <div className="home-section-heading flex flex-col gap-4 border-b border-line/80 pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-2xl">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-pulse">
+          <p className="home-section-eyebrow text-[10px] font-semibold uppercase tracking-[0.2em] text-pulse">
             {eyebrow}
           </p>
-          <h2 className="mt-2 font-display text-3xl leading-tight tracking-tight sm:text-4xl md:text-[2.65rem]">
+          <h2 className="home-section-title mt-2 font-display text-3xl leading-tight tracking-tight sm:text-4xl md:text-[2.65rem]">
             {title}
           </h2>
           <p className="mt-3 max-w-xl text-[14px] leading-7 text-muted">
@@ -54,6 +54,7 @@ export default function CollectionSection({
         {products.map((product) => (
           <HomeProductCard key={product.id} product={product} />
         ))}
+      </div>
       </div>
     </section>
   );

@@ -226,3 +226,291 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Nabda visual identity pass — editorial rhythm, product hierarchy and tactile surfaces. */
+.home-featured-band,
+.home-low-stock-band,
+.home-collection-band,
+.home-experience-band,
+.home-journal-section {
+  position: relative;
+  isolation: isolate;
+}
+.home-featured-band::before,
+.home-low-stock-band::before,
+.home-collection-band::before,
+.home-experience-band::before,
+.home-journal-section::before,
+.home-signature-pairing::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, rgb(150 61 37 / 0.42) 18%, rgb(150 61 37 / 0.12) 52%, transparent 100%);
+}
+.home-featured-band > .wrap,
+.home-low-stock-band > .wrap,
+.home-collection-band > .wrap,
+.home-experience-band > .wrap,
+.home-journal-section > .wrap {
+  position: relative;
+  z-index: 1;
+}
+.home-featured-band {
+  margin-block: 0.65rem;
+  border-block: 1px solid rgb(216 205 184 / 0.72);
+  background:
+    radial-gradient(ellipse 44rem 18rem at 88% 0%, rgb(150 61 37 / 0.055), transparent 72%),
+    linear-gradient(115deg, rgb(255 255 255 / 0.58), rgb(227 217 198 / 0.28) 70%, rgb(255 255 255 / 0.34));
+}
+.home-low-stock-band {
+  border-block: 1px solid rgb(150 61 37 / 0.16);
+  background:
+    radial-gradient(ellipse 36rem 18rem at 90% 0%, rgb(150 61 37 / 0.075), transparent 75%),
+    linear-gradient(110deg, rgb(150 61 37 / 0.035), rgb(255 255 255 / 0.3) 58%, rgb(227 217 198 / 0.18));
+}
+.home-collection-band--fragrance {
+  border-block: 1px solid rgb(216 205 184 / 0.62);
+  background: linear-gradient(118deg, rgb(255 255 255 / 0.4), rgb(239 232 220 / 0.72) 56%, rgb(255 255 255 / 0.22));
+}
+.home-collection-band--watch {
+  border-block: 1px solid rgb(216 205 184 / 0.45);
+  background: linear-gradient(118deg, rgb(227 217 198 / 0.18), rgb(245 241 233 / 0.88) 48%, rgb(227 217 198 / 0.3));
+}
+.home-section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  letter-spacing: 0.21em;
+}
+.home-section-eyebrow::before {
+  content: "";
+  width: 1.35rem;
+  height: 1px;
+  flex: 0 0 auto;
+  background: currentColor;
+  opacity: 0.7;
+}
+.home-section-title {
+  color: #20221c;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.home-section-heading {
+  border-color: rgb(177 163 141 / 0.56);
+}
+.home-section-heading > div:first-child {
+  min-width: 0;
+}
+.home-featured-band .home-section-heading h2 {
+  max-width: 18ch;
+}
+.home-featured-band [role="tablist"] {
+  padding: 0.22rem;
+  border: 1px solid rgb(216 205 184 / 0.7);
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.34);
+}
+.home-featured-band [role="tab"] {
+  min-height: 2.4rem;
+}
+.home-featured-band [role="tab"][aria-selected="true"] {
+  box-shadow: 0 3px 10px rgb(27 29 24 / 0.13);
+}
+
+.home-product-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  transition: transform 260ms ease;
+}
+.home-product-card__media {
+  border-color: rgb(27 29 24 / 0.075);
+  border-radius: 1.15rem;
+  background-image: linear-gradient(145deg, rgb(255 255 255 / 0.2), transparent 58%);
+  box-shadow: 0 7px 22px rgb(27 29 24 / 0.055), inset 0 0 0 1px rgb(255 255 255 / 0.16);
+  transition: transform 280ms ease, box-shadow 280ms ease, border-color 280ms ease;
+}
+.home-product-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: inherit;
+}
+.home-product-card__details {
+  padding-inline: 0.12rem;
+}
+.home-product-card__kind {
+  display: flex;
+  align-items: center;
+  gap: 0.48rem;
+  color: #85503d;
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+}
+.home-product-card__kind::before {
+  content: "";
+  width: 1rem;
+  height: 1px;
+  flex: 0 0 auto;
+  background: currentColor;
+  opacity: 0.62;
+}
+.home-product-card__name {
+  min-height: 1.4em;
+  color: #24251f;
+  font-size: clamp(1.05rem, 1.45vw, 1.28rem);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.home-product-card__price {
+  padding-top: 0.56rem;
+  border-top: 1px solid rgb(216 205 184 / 0.72);
+  font-size: 0.9rem;
+}
+.home-product-card__spec {
+  min-height: 1.3em;
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .home-product-card:hover {
+    transform: translateY(-3px);
+  }
+  .home-product-card:hover .home-product-card__media {
+    border-color: rgb(150 61 37 / 0.24);
+    box-shadow: 0 15px 30px rgb(27 29 24 / 0.11), inset 0 0 0 1px rgb(255 255 255 / 0.2);
+  }
+}
+.home-experience-band {
+  background-image:
+    radial-gradient(ellipse 42rem 24rem at 8% 0%, rgb(255 255 255 / 0.46), transparent 72%),
+    linear-gradient(112deg, rgb(238 231 220 / 0.82), rgb(232 223 210 / 0.78));
+}
+.home-service-card {
+  position: relative;
+  overflow: hidden;
+  border-color: rgb(190 176 153 / 0.72);
+  background: linear-gradient(145deg, rgb(255 255 255 / 0.74), rgb(248 244 236 / 0.8));
+  box-shadow: 0 6px 20px rgb(27 29 24 / 0.045);
+  transition: transform 240ms ease, box-shadow 240ms ease, border-color 240ms ease;
+}
+.home-service-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 1.5rem auto;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgb(150 61 37 / 0.72), transparent);
+}
+.home-service-card > div:first-child span:last-child {
+  color: rgb(150 61 37 / 0.34);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .home-service-card:hover {
+    transform: translateY(-4px);
+    border-color: rgb(150 61 37 / 0.32);
+    box-shadow: 0 15px 32px rgb(27 29 24 / 0.085);
+  }
+}
+.home-journal-section {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.28), rgb(255 255 255 / 0.12));
+  border-block: 1px solid rgb(216 205 184 / 0.48);
+}
+.home-journal-card {
+  overflow: hidden;
+  border: 1px solid rgb(216 205 184 / 0.72);
+  border-radius: 1.1rem;
+  background: rgb(255 255 255 / 0.34);
+  padding: 0.65rem 0.65rem 1.1rem;
+  transition: transform 260ms ease, box-shadow 260ms ease, border-color 260ms ease;
+}
+.home-journal-card > a > div:first-child {
+  border-radius: 0.78rem;
+}
+.home-journal-card > a > p,
+.home-journal-card > a > h3,
+.home-journal-card > a > span {
+  margin-inline: 0.48rem;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .home-journal-card:hover {
+    transform: translateY(-4px);
+    border-color: rgb(150 61 37 / 0.26);
+    box-shadow: 0 14px 28px rgb(27 29 24 / 0.075);
+  }
+}
+.home-discovery-section article {
+  transition: transform 260ms ease, box-shadow 260ms ease;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .home-discovery-section article:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 17px 36px rgb(27 29 24 / 0.11);
+  }
+}
+.home-trust-strip {
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.44), rgb(227 217 198 / 0.32), rgb(255 255 255 / 0.42));
+}
+.home-trust-strip li > span:first-child {
+  width: 2.85rem;
+  height: 2.85rem;
+  border: 1px solid rgb(150 61 37 / 0.12);
+  background: linear-gradient(145deg, rgb(255 255 255 / 0.64), rgb(227 217 198 / 0.7));
+}
+.home-signature-pairing::before {
+  z-index: 2;
+  background: linear-gradient(90deg, transparent, rgb(224 128 92 / 0.72) 28%, rgb(224 128 92 / 0.18) 70%, transparent);
+}
+.home-signature-pairing h2 {
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.home-journal-section .home-section-title,
+.home-experience-band .home-section-title {
+  max-width: 21ch;
+}
+
+@media (max-width: 639px) {
+  .home-section-eyebrow {
+    letter-spacing: 0.16em;
+  }
+  .home-product-card__name {
+    font-size: 1.04rem;
+  }
+  .home-product-card__price {
+    font-size: 0.84rem;
+  }
+  .home-product-card__spec {
+    font-size: 0.7rem;
+  }
+  .home-featured-band [role="tablist"] {
+    border-radius: 1.1rem;
+    justify-content: flex-start;
+  }
+  .home-journal-card {
+    padding: 0.45rem 0.45rem 0.9rem;
+  }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .home-product-card__name {
+    font-size: 1.18rem;
+  }
+  .home-service-card {
+    min-height: 250px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-product-card,
+  .home-product-card__media,
+  .home-service-card,
+  .home-journal-card,
+  .home-discovery-section article {
+    transition: none !important;
+  }
+}

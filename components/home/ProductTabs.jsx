@@ -26,13 +26,13 @@ export default function ProductTabs({ title, tabs }) {
   }
 
   return (
-    <section className="wrap py-14 text-ink md:py-[4.5rem]">
-      <div className="flex flex-col gap-5 border-b border-line/80 pb-5 md:flex-row md:items-end md:justify-between">
+    <section className="home-featured-band"><div className="wrap py-14 text-ink md:py-[4.5rem]">
+      <div className="home-section-heading flex flex-col gap-5 border-b border-line/80 pb-5 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-pulse">
+          <p className="home-section-eyebrow mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-pulse">
             Considered essentials
           </p>
-          <h2 className="font-display text-3xl tracking-tight md:text-[2.8rem]">
+          <h2 className="home-section-title font-display text-3xl tracking-tight md:text-[2.8rem]">
             {title}
           </h2>
         </div>
@@ -96,7 +96,7 @@ export default function ProductTabs({ title, tabs }) {
         role="tabpanel"
         id={idPrefix + "-panel"}
         aria-labelledby={idPrefix + "-tab-" + tab.id}
-        className="mt-7 grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-5 md:mt-9 md:grid-cols-4 md:gap-x-6 md:gap-y-10"
+        className="mt-7 grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-5 md:mt-9 lg:grid-cols-4 md:gap-x-6 md:gap-y-10"
       >
         {tab.products.length > 0 ? (
           tab.products.map((product) => (
@@ -112,6 +112,7 @@ export default function ProductTabs({ title, tabs }) {
       <p className="sr-only" aria-live="polite">
         Showing {tab.label} products.
       </p>
+      </div>
     </section>
   );
 }

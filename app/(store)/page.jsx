@@ -75,13 +75,14 @@ export default async function HomePage() {
       <ProductTabs title={productTabs.title} tabs={tabs} />
 
       {fewLeft.length > 0 && (
-        <section className="wrap py-12 text-ink">
+        <section className="home-low-stock-band"><div className="wrap py-12 text-ink">
           <SectionHead title={lowStock.title} text={lowStock.text} cta={lowStock.cta} />
-          <div className="mt-8 grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-4">
+          <div className="mt-8 grid grid-cols-2 gap-x-5 gap-y-8 lg:grid-cols-4">
             {fewLeft.map((product) => (
               <HomeProductCard key={product.id} product={product} />
             ))}
           </div>
+        </div>
         </section>
       )}
 

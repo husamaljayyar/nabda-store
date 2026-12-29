@@ -9,8 +9,8 @@ export default function HomeProductCard({ product }) {
   const surface = product.kind === "PERFUME" ? "bg-[#e9e1d5]" : "bg-[#e4e2dc]";
 
   return (
-    <article className="group/home-product min-w-0">
-      <div className={"relative isolate overflow-hidden rounded-[1rem] border border-ink/[0.045] " + surface + " shadow-[0_5px_18px_rgb(27_29_24/0.045)]"}>
+    <article className="home-product-card group/home-product min-w-0">
+      <div className={"home-product-card__media relative isolate overflow-hidden rounded-[1rem] border border-ink/[0.045] " + surface + " shadow-[0_5px_18px_rgb(27_29_24/0.045)]"}>
         <Link
           href={"/products/" + product.slug}
           aria-label={product.name + ", " + formatPrice(product.price) + ". View product details."}
@@ -41,20 +41,20 @@ export default function HomeProductCard({ product }) {
         </div>
       </div>
 
-      <div className="mt-3.5 grid min-w-0 gap-y-1">
-        <p className="whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
+      <div className="home-product-card__details mt-3.5 grid min-w-0 gap-y-1">
+        <p className="home-product-card__kind whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
           {kindLabel[product.kind]}
         </p>
         <Link
           href={"/products/" + product.slug}
-          className="mt-0.5 block font-display text-[1.15rem] leading-tight tracking-[-0.01em] transition-colors hover:text-pulse focus-visible:text-pulse"
+          className="home-product-card__name mt-0.5 block font-display text-[1.15rem] leading-tight tracking-[-0.01em] transition-colors hover:text-pulse focus-visible:text-pulse"
         >
           {product.name}
         </Link>
-        <p className="mt-1 text-[14px] font-semibold tabular-nums tracking-tight text-ink">
+        <p className="home-product-card__price mt-1 text-[14px] font-semibold tabular-nums tracking-tight text-ink">
           {formatPrice(product.price)}
         </p>
-        <p className="mt-1 text-[12px] text-muted">{specLine(product)}</p>
+        <p className="home-product-card__spec mt-1 text-[12px] text-muted">{specLine(product)}</p>
         {isLowStock && (
           <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-pulse">
             Only {product.stock} left

@@ -30,16 +30,16 @@ const services = [
 
 export default function ServiceHighlights() {
   return (
-    <section className="border-y border-line/70 bg-[#eee7dc]/75">
+    <section className="home-experience-band border-y border-line/70 bg-[#eee7dc]/75">
       <div className="wrap py-16 md:py-[4.5rem]">
         <div className="max-w-2xl">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-pulse">The Nabda experience</p>
-          <h2 className="mt-3 font-display text-3xl leading-tight tracking-tight sm:text-4xl">Good to know, before you choose.</h2>
+          <p className="home-section-eyebrow text-[10px] font-semibold uppercase tracking-[0.2em] text-pulse">The Nabda experience</p>
+          <h2 className="home-section-title mt-3 font-display text-3xl leading-tight tracking-tight sm:text-4xl">Good to know, before you choose.</h2>
           <p className="mt-3 max-w-xl text-sm leading-7 text-muted">Thoughtful details make choosing online feel simple. Here is what to expect from Nabda.</p>
         </div>
         <div className="mt-9 grid gap-4 md:grid-cols-3">
           {services.map((service) => (
-            <article key={service.number} className="flex min-h-[230px] flex-col rounded-xl border border-line/80 bg-paper/75 p-6 shadow-[0_4px_18px_rgb(27_29_24/0.035)] sm:p-7">
+            <article key={service.number} className="home-service-card flex min-h-[230px] flex-col rounded-xl border border-line/80 bg-paper/75 p-6 shadow-[0_4px_18px_rgb(27_29_24/0.035)] sm:p-7">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-semibold tracking-[0.18em] text-pulse">{service.eyebrow}</span>
                 <span className="font-display text-2xl text-ink/25">{service.number}</span>

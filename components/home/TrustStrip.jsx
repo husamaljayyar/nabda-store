@@ -11,7 +11,7 @@ const ICONS = {
 
 export default function TrustStrip() {
   return (
-    <section className="border-y border-line/80 bg-white/25" aria-label="Shopping information">
+    <section className="home-trust-strip border-y border-line/80 bg-white/25" aria-label="Shopping information">
       <ul className="wrap grid grid-cols-2 gap-x-5 gap-y-6 py-7 md:grid-cols-4 md:gap-0 md:py-8">
         {trust.map((item, index) => (
           <li key={item.title} className={`flex items-center gap-3.5 md:px-5 ${index > 0 ? "md:border-s md:border-line/80" : "md:ps-0"}`}>

@@ -5,7 +5,7 @@ import { shopHref } from "@/lib/format";
 
 export default function SignaturePairing() {
   return (
-    <section className="relative isolate overflow-hidden bg-ink text-paper">
+    <section className="home-signature-pairing relative isolate overflow-hidden bg-ink text-paper">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-60"

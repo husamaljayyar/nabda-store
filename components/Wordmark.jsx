@@ -6,7 +6,7 @@
 export default function Wordmark({ className = "items-center", lineClass = "text-pulse-soft" }) {
   return (
     <span className={`inline-flex flex-col leading-none ${className}`}>
-      <span className="font-display text-3xl tracking-wide">nabda</span>
+      <span className="font-display text-[2.2rem] tracking-[-0.045em]">nabda</span>
       <svg viewBox="0 0 100 12" className={`mt-1 h-2.5 w-full ${lineClass}`} fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
         <path className="pulse-draw" pathLength="1" d="M0 6H34L39 1L45 11L50 4L53 6H100" />
       </svg>
