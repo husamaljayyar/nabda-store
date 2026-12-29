@@ -26,7 +26,6 @@ const SORTS = {
 const PRODUCT_IMAGE_OVERRIDES = Object.freeze({
   "horizon-auto": images.products["horizon-auto"],
   "monolith-38": images.products["monolith-38"],
-  "heritage-automatic": images.products["heritage-automatic"],
   "solstice-field": images.products["solstice-field"],
   "saffron-dusk": images.products["saffron-dusk"],
   "velvet-saffron": images.products["velvet-saffron"],
