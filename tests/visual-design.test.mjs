@@ -238,6 +238,41 @@ test("responsive storefront polish preserves full catalogue and improves mobile 
   assert.match(quickAdd, /size-11/);
   assert.match(quickAdd, /size-9/);
   assert.match(chat, /safe-area-inset-bottom/);
-  assert.match(css, /--nabda-section-space/);
+  assert.ok(!css.includes("--nabda-section-space"));
   assert.match(css, /prefers-reduced-motion: reduce/);
+});
+
+test("homepage section spacing follows component rhythm and keeps the full page", async () => {
+  const css = await read("app/globals.css");
+  const hero = await read("components/home/Hero.jsx");
+  const tabs = await read("components/home/ProductTabs.jsx");
+  const collection = await read("components/home/CollectionSection.jsx");
+  const pairing = await read("components/home/SignaturePairing.jsx");
+  const services = await read("components/home/ServiceHighlights.jsx");
+  const journal = await read("components/home/JournalPreview.jsx");
+  const home = await read("app/(store)/page.jsx");
+
+  // Homepage section components own their vertical spacing; global selectors must not compress them.
+  assert.ok(!css.includes("#main > section"));
+  assert.ok(!css.includes("#main.homepage-page > section"));
+  assert.ok(!css.includes("--nabda-section-space"));
+  assert.ok(!css.includes("padding-block: var(--nabda-section-space)"));
+
+  assert.ok(hero.includes("pt-4 pb-5 sm:pb-6"));
+  assert.ok(hero.includes("w-[168px]"));
+  assert.ok(hero.includes("sm:w-[184px]"));
+  assert.ok(tabs.includes("py-14 text-ink md:py-[4.5rem]"));
+  assert.ok(collection.includes("py-14 md:py-[4.5rem]"));
+  assert.ok(pairing.includes("py-16 md:py-20"));
+  assert.ok(services.includes("py-16 md:py-[4.5rem]"));
+  assert.ok(journal.includes("py-16 md:py-20"));
+
+  // Keep every existing homepage section in its established order.
+  const sections = ["<Hero />", "<QuickLinks />", "<ProductTabs", "<TrustStrip />", "<ShopBy />", "<CollectionSection", "<SignaturePairing />", "<ServiceHighlights />", "<JournalPreview />"];
+  let previous = -1;
+  for (const section of sections) {
+    const current = home.indexOf(section, previous + 1);
+    assert.ok(current > previous, `${section} should remain in the homepage sequence`);
+    previous = current;
+  }
 });

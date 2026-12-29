@@ -10,7 +10,7 @@ export default async function Hero() {
   // The mobile slot puts the animated watch between the heading and the actions.
   // Desktop keeps the original two-column composition and the same featured product.
   const desktopWatchFrame = "hero-watch-frame group relative mx-auto hidden aspect-[4/5] w-full max-w-[340px] overflow-hidden bg-ink md:block";
-  const mobileWatchFrame = "hero-watch-frame order-3 group relative mx-auto block aspect-[4/5] w-[142px] overflow-hidden bg-ink sm:w-[156px] md:hidden";
+  const mobileWatchFrame = "hero-watch-frame order-3 group relative mx-auto block aspect-[4/5] w-[168px] overflow-hidden bg-ink sm:w-[184px] md:hidden";
   const watchArt = (
     <span className="hero-watch-frame__image absolute inset-0 block transition-transform duration-700 group-hover:scale-[1.025] motion-reduce:transition-none">
       <Image
@@ -19,14 +19,14 @@ export default async function Hero() {
         fill
         priority
         unoptimized
-        sizes="(min-width: 1024px) 340px, (min-width: 640px) 156px, 142px"
+        sizes="(min-width: 1024px) 340px, (min-width: 640px) 184px, 168px"
         className="object-cover"
       />
     </span>
   );
 
   return (
-    <section className="wrap grid gap-4 pt-4 lg:grid-cols-[2fr_1fr] lg:pt-6">
+    <section className="wrap grid gap-4 pt-4 pb-5 sm:pb-6 lg:grid-cols-[2fr_1fr] lg:pt-6">
       <div className="overflow-hidden rounded-[1.1rem] border border-ink/10 bg-[radial-gradient(ellipse_at_76%_42%,_#46372a_0%,_#29251f_48%,_#1b1d18_100%)] text-paper shadow-[0_16px_42px_rgb(27_29_24/0.09)]">
         <div className="grid h-full items-center gap-4 p-5 sm:p-8 md:grid-cols-[1.05fr_0.95fr] md:gap-8 md:p-10">
           <div className="contents md:block">

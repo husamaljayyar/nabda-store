@@ -24,38 +24,41 @@
   padding-inline: 1.5rem;
 }
 
-/* AR: توحيد المسافة الخارجية لأقسام الصفحة الرئيسية؛ 24px على الهاتف و32px على الشاشات الأكبر.
-   نطبقها على الأقسام المباشرة داخل #main فقط، ونوحّد الحاويات الداخلية للأقسام ذات الخلفية الكاملة.
-   EN: Consistent homepage section spacing: 24px on mobile and 32px on larger screens. */
-#main > section {
+/* Homepage sections own their vertical rhythm in their components. Shared defaults below are limited to other routes. */
+#main:not(.homepage-page) > section {
   padding-block: 1.5rem;
 }
-#main > section:has(> .wrap) {
+#main:not(.homepage-page) > section:has(> .wrap) {
   padding-block: 0;
 }
-#main > section > .wrap {
+#main:not(.homepage-page) > section > .wrap {
   padding-block: 1.5rem;
 }
-#main > section:first-child {
+#main:not(.homepage-page) > section:first-child {
   padding-block: 1rem 1.5rem;
 }
 
 @media (min-width: 768px) {
-  #main > section {
+  #main:not(.homepage-page) > section {
     padding-block: 2rem;
   }
-  #main > section > .wrap {
+  #main:not(.homepage-page) > section > .wrap {
     padding-block: 2rem;
   }
-  #main > section:first-child {
+  #main:not(.homepage-page) > section:first-child {
     padding-block: 1rem 2rem;
   }
 }
 
 @media (min-width: 1024px) {
-  #main > section:first-child {
+  #main:not(.homepage-page) > section:first-child {
     padding-top: 1.5rem;
   }
+}
+
+/* Keep compact homepage overlines readable on desktop; mobile receives a slightly larger size below. */
+#main.homepage-page [class~="text-[9px]"] {
+  font-size: 0.625rem;
 }
 
 /* AR: تحسين وضوح التسميات الصغيرة على الهاتف في الصفحة الرئيسية فقط، دون تغيير التذييل أو بقية الصفحات.
@@ -174,20 +177,7 @@ body {
 }
 
 
-/* Shared storefront rhythm: refine vertical density without removing catalogue content. */
-:root {
-  --nabda-section-space: clamp(1.5rem, 2.2vw, 2.25rem);
-}
-#main.homepage-page > section {
-  padding-block: 0;
-}
-#main.homepage-page > section.wrap,
-#main.homepage-page > section > .wrap {
-  padding-block: var(--nabda-section-space) !important;
-}
-#main.homepage-page > section:first-child.wrap {
-  padding-block: 1rem var(--nabda-section-space) !important;
-}
+/* Keep homepage paragraph rhythm consistent without overriding section spacing. */
 #main.homepage-page p {
   line-height: 1.6;
 }
