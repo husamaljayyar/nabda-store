@@ -25,6 +25,8 @@ const SORTS = {
 // This changes presentation only; product, stock, price and order data remain untouched.
 const PRODUCT_IMAGE_OVERRIDES = Object.freeze({
   "horizon-auto": images.products["horizon-auto"],
+  "monolith-38": images.products["monolith-38"],
+  "heritage-automatic": images.products["heritage-automatic"],
   "solstice-field": images.products["solstice-field"],
   "saffron-dusk": images.products["saffron-dusk"],
   "velvet-saffron": images.products["velvet-saffron"],
@@ -45,11 +47,23 @@ const DEMO_IMAGE_OVERRIDES = Object.freeze({
   "velvet-saffron": images.products["velvet-saffron"],
   "solstice-field": images.products["solstice-field"],
   "horizon-auto": images.products["horizon-auto"],
+  "monolith-38": images.products["monolith-38"],
   "heritage-automatic": images.products["heritage-automatic"],
+});
+
+const PRODUCT_CONTENT_OVERRIDES = Object.freeze({
+  "monolith-38": {
+    description: "A clean-lined 38 mm rectangular dress watch with a softly toned dial, polished steel case and stitched brown leather strap.",
+  },
+  "heritage-automatic": {
+    description: "A round automatic timepiece with a champagne-toned dial, polished steel case and warm brown leather strap.",
+    attributes: { ...{ caseMm: 40, waterResistance: "50 m" }, strap: "Brown leather", movement: "Automatic" },
+  },
 });
 
 const toProduct = (row) => ({
   ...row,
+  ...(PRODUCT_CONTENT_OVERRIDES[row.slug] ?? {}),
   image: PRODUCT_IMAGE_OVERRIDES[row.slug] ?? (
     process.env.DEMO_MODE === "true"
       ? DEMO_IMAGE_OVERRIDES[row.slug] ?? row.image
