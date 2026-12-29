@@ -49,9 +49,9 @@ export default function ChatWidget() {
   }
 
   return (
-    <div className="fixed bottom-5 end-5 z-50 flex flex-col items-end gap-3">
+    <div className="pointer-events-none fixed end-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-50 flex flex-col items-end gap-3 sm:end-6 sm:bottom-6 [&>*]:pointer-events-auto">
       {open && (
-        <section aria-label={chat.title} className="flex h-[30rem] max-h-[calc(100vh-7rem)] w-[22rem] max-w-[calc(100vw-2.5rem)] flex-col overflow-hidden rounded-xl border border-line bg-paper shadow-2xl">
+        <section aria-label={chat.title} className="flex h-[30rem] max-h-[calc(100dvh-6.5rem)] w-[22rem] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-xl border border-line bg-paper shadow-2xl">
           <header className="flex items-center justify-between bg-ink px-5 py-4 text-paper">
             <div>
               <p className="font-display text-xl leading-none">{chat.title}</p>
@@ -92,7 +92,7 @@ export default function ChatWidget() {
       )}
 
       <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={open ? "Close chat" : "Open chat"}
-        className="grid size-14 place-items-center rounded-full bg-pulse text-paper shadow-lg transition hover:scale-105">
+        className="grid size-12 place-items-center rounded-full bg-pulse text-paper shadow-lg transition hover:scale-105 active:scale-[0.98] focus-visible:outline-offset-4 sm:size-14 motion-reduce:transform-none motion-reduce:transition-none">
         <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
           <path d="M4 5h16v11H9l-5 4V5z" strokeLinejoin="round" />
         </svg>

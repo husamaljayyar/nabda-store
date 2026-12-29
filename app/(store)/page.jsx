@@ -6,7 +6,6 @@ import SectionHead from "@/components/SectionHead";
 import Hero from "@/components/home/Hero";
 import QuickLinks from "@/components/home/QuickLinks";
 import ProductTabs from "@/components/home/ProductTabs";
-import GiftBanner from "@/components/home/GiftBanner";
 import ShopBy from "@/components/home/ShopBy";
 import TrustStrip from "@/components/home/TrustStrip";
 import CollectionSection from "@/components/home/CollectionSection";
@@ -74,7 +73,6 @@ export default async function HomePage() {
       <QuickLinks />
 
       <ProductTabs title={productTabs.title} tabs={tabs} />
-      <GiftBanner />
 
       {fewLeft.length > 0 && (
         <section className="wrap py-12 text-ink">

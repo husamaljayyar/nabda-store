@@ -181,3 +181,36 @@ test("homepage catalog adds complete low-stock and collection inventories with N
   assert.match(refresh, /34077013/);
   assert.doesNotMatch(refresh, /"price"|"stock"|"Order"/);
 });
+
+
+test("responsive storefront polish preserves full catalogue and improves mobile layouts", async () => {
+  const home = await read("app/(store)/page.jsx");
+  const hero = await read("components/home/Hero.jsx");
+  const homeCard = await read("components/home/HomeProductCard.jsx");
+  const productCard = await read("components/ProductCard.jsx");
+  const quickLinks = await read("components/home/QuickLinks.jsx");
+  const journal = await read("components/home/JournalPreview.jsx");
+  const footer = await read("components/Footer.jsx");
+  const quickAdd = await read("components/cart/QuickAddButton.jsx");
+  const chat = await read("components/chat/ChatWidget.jsx");
+  const css = await read("app/globals.css");
+
+  assert.doesNotMatch(home, /GiftBanner/);
+  assert.match(home, /const fragranceProducts = allProducts\\.filter/);
+  assert.match(home, /const watchProducts = allProducts\\.filter/);
+  assert.match(hero, /mobileWatchFrame/);
+  assert.match(hero, /min-\\[390px\\]:flex-row/);
+  assert.doesNotMatch(homeCard + productCard, /ProductBottleBrand/);
+  assert.match(homeCard, /kindLabel\\[product\\.kind\\]/);
+  assert.match(homeCard, /formatPrice\\(product\\.price\\)/);
+  assert.match(quickLinks, /overflow-x-auto/);
+  assert.match(quickLinks, /whitespace-nowrap/);
+  assert.match(journal, /snap-x snap-mandatory/);
+  assert.match(footer, /<details/);
+  assert.match(footer, /column\\.title === "Nabda"[\\s\\S]*item\\.label !== "Collections"/);
+  assert.match(quickAdd, /size-11/);
+  assert.match(quickAdd, /size-9/);
+  assert.match(chat, /safe-area-inset-bottom/);
+  assert.match(css, /--nabda-section-space/);
+  assert.match(css, /prefers-reduced-motion: reduce/);
+});

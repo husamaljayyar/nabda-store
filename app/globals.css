@@ -11,7 +11,7 @@
   --color-line: #d8cdb8;
   --color-muted: #5b5a4f;
   --color-olive: #5e6647;
-  --color-pulse: #b5502f;
+  --color-pulse: #963d25;
   --color-pulse-soft: #e0805c;
 }
 
@@ -117,7 +117,7 @@ body {
   padding: 0.72rem 0.9rem; font-size: 0.875rem; color: var(--color-ink);
   outline: none;
   transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
-  &::placeholder { color: color-mix(in oklab, var(--color-muted) 68%, white); }
+  &::placeholder { color: color-mix(in oklab, var(--color-muted) 84%, white); }
   &:hover:not(:disabled):not(:focus) {
     border-color: color-mix(in oklab, var(--color-olive) 34%, var(--color-line));
     background: #fff;
@@ -138,7 +138,7 @@ body {
   background: rgb(255 255 255 / 0.035); color: var(--color-paper);
   padding: 0.68rem 1.1rem; font-size: 0.875rem; outline: none;
   transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
-  &::placeholder { color: rgb(242 237 228 / 0.42); }
+  &::placeholder { color: rgb(242 237 228 / 0.74); }
   &:hover:not(:disabled):not(:focus) { border-color: rgb(242 237 228 / 0.42); background: rgb(255 255 255 / 0.06); }
   &:focus, &:focus-visible {
     border-color: var(--color-pulse-soft); background: rgb(255 255 255 / 0.07);
@@ -171,4 +171,58 @@ body {
     rgb(0 0 0 / 0.32) 92%,
     transparent 100%
   );
+}
+
+
+/* Shared storefront rhythm: refine vertical density without removing catalogue content. */
+:root {
+  --nabda-section-space: clamp(1.5rem, 2.2vw, 2.25rem);
+}
+#main.homepage-page > section {
+  padding-block: 0;
+}
+#main.homepage-page > section.wrap,
+#main.homepage-page > section > .wrap {
+  padding-block: var(--nabda-section-space) !important;
+}
+#main.homepage-page > section:first-child.wrap {
+  padding-block: 1rem var(--nabda-section-space) !important;
+}
+#main.homepage-page p {
+  line-height: 1.6;
+}
+
+/* Consistent touch, press and focus feedback. */
+:where(a, button, [role="button"]) {
+  -webkit-tap-highlight-color: transparent;
+}
+:where(a, button, [role="button"]):active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* Preserve a clear area around the fixed chat button and account for mobile safe areas. */
+@media (max-width: 767px) {
+  #main.homepage-page {
+    padding-bottom: 4.5rem;
+  }
+  .store-chat-safe {
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+  }
+}
+@media (min-width: 768px) {
+  .store-chat-safe {
+    padding-bottom: 0;
+  }
+}
+
+/* Honour reduced-motion settings consistently throughout the storefront. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

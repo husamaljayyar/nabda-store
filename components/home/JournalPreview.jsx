@@ -9,7 +9,7 @@ export default function JournalPreview() {
         <div>
           <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-pulse">Notes from the atelier</p>
           <h2 className="mt-2 font-display text-4xl leading-tight tracking-tight md:text-[2.8rem]">A little more to know.</h2>
-          <p className="mt-3 max-w-xl text-[14px] leading-7 text-muted">
+          <p className="mt-3 max-w-xl text-[14px] leading-[1.6] text-muted">
             Guides and observations for choosing, wearing and caring for the pieces you keep.
           </p>
         </div>
@@ -17,9 +17,9 @@ export default function JournalPreview() {
           All field notes
         </Link>
       </div>
-      <div className="mt-9 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="-mx-6 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-6 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:mt-9 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-8 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
         {articles.map((article) => (
-          <article key={article.slug} className="min-w-0">
+          <article key={article.slug} className="w-[82%] min-w-0 shrink-0 snap-start sm:w-auto sm:shrink">
             <Link href={"/journal/" + article.slug} className="group block">
               <div className="relative aspect-[5/3] overflow-hidden rounded-xl bg-sand shadow-[0_6px_18px_rgb(27_29_24/0.055)]">
                 <Image
