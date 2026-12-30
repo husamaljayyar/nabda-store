@@ -10,8 +10,8 @@ export default async function Hero() {
 
   // The single watch component appears in the mobile and desktop layout slots.
   // Its 3:4 frame matches the uploaded image's natural 864 × 1152 ratio.
-  const desktopWatchFrame = "hero-watch-frame group relative mx-auto hidden aspect-[3/4] w-full max-w-[340px] overflow-hidden bg-ink md:block";
-  const mobileWatchFrame = "hero-watch-frame group relative mx-auto order-3 block aspect-[3/4] w-[176px] overflow-hidden bg-ink sm:w-[190px] md:hidden";
+  const desktopWatchFrame = "hero-watch-frame group relative mx-auto hidden aspect-[3/4] w-full max-w-[340px] overflow-hidden md:block";
+  const mobileWatchFrame = "hero-watch-frame group relative mx-auto order-3 block aspect-[3/4] w-[176px] overflow-hidden sm:w-[190px] md:hidden";
   const watchArt = (
     <HeroWatch
       className="size-full"
