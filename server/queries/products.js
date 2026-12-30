@@ -59,6 +59,11 @@ const PRODUCT_CONTENT_OVERRIDES = Object.freeze({
     description: "A round automatic timepiece with a champagne-toned dial, polished steel case and warm brown leather strap.",
     attributes: { ...{ caseMm: 40, waterResistance: "50 m" }, strap: "Brown leather", movement: "Automatic" },
   },
+  "meridian-automatic": {
+    name: "Meridian Blue Automatic",
+    description: "A refined automatic watch with a deep navy dial, polished steel case and warm brown leather strap.",
+    attributes: { ...{ caseMm: 40, waterResistance: "50 m" }, strap: "Brown leather", movement: "Automatic" },
+  },
 });
 
 const toProduct = (row) => ({
