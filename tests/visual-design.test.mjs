@@ -33,12 +33,16 @@ test("portfolio image sync is guarded and dry-run by default", async () => {
   assert.match(script, /No prices, stock or order records were changed/);
 });
 
-test("animated Hero component and clock SVG remain untouched", async () => {
+test("animated Hero uses the self-contained photo clock", async () => {
   const hero = await read("components/home/Hero.jsx");
-  const svg = await read("public/animations/hero-watch.svg");
-  assert.match(hero, /hero-watch\.svg/);
-  assert.match(svg, /animation/i);
-  assert.match(svg, /prefers-reduced-motion/);
+  const watch = await read("components/home/HeroWatch.jsx");
+  assert.match(hero, /HeroWatch/);
+  assert.match(hero, /mobileWatchFrame/);
+  assert.match(watch, /IMAGE_WIDTH = 864/);
+  assert.match(watch, /IMAGE_HEIGHT = 1152/);
+  assert.match(watch, /DIAL_CENTER/);
+  assert.match(watch, /DIAL_RADIUS/);
+  assert.match(watch, /prefers-reduced-motion/);
 });
 
 
