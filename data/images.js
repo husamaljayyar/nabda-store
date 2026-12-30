@@ -21,7 +21,7 @@ export const images = {
     // Real Pexels still-life photography; product cards add the Nabda name to the bottle label.
     "saffron-dusk": "/images/products/nabda-saffron-dusk.webp",
     "velvet-saffron": "/images/products/nabda-velvet-saffron.webp",
-    "meridian-automatic": "/images/products/nabda-meridian-automatic.avif",
+    "meridian-automatic": "/images/products/meridian-blue-automatic.webp",
     "meridian-steel": "/images/products/nabda-meridian-steel.avif",
   },
   sections: {
