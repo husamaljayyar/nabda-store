@@ -8,7 +8,7 @@ export const images = {
     "oud-sunset": "/images/products/nabda-oud-sunset.avif",
     "amber-cedar": "/images/products/nabda-amber-cedar.avif",
     "white-musk": "/images/products/nabda-white-musk.avif",
-    "night-jasmine": "/images/products/nabda-night-jasmine.avif",
+    "night-jasmine": "/images/products/Jasmine & Sandalwood.webp",
     "cedar-studio": "/images/products/nabda-cedar-studio.avif",
     "citrus-veil": "/images/products/nabda-citrus-veil.avif",
     "monolith-38": "/images/products/monolith-blue-38.webp",

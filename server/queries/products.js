@@ -24,6 +24,7 @@ const SORTS = {
 // These supplied watch photographs are selected in every data mode, including database-backed production.
 // This changes presentation only; product, stock, price and order data remain untouched.
 const PRODUCT_IMAGE_OVERRIDES = Object.freeze({
+  "night-jasmine": images.products["night-jasmine"],
   "horizon-auto": images.products["horizon-auto"],
   "monolith-38": images.products["monolith-38"],
   "heritage-automatic": images.products["heritage-automatic"],

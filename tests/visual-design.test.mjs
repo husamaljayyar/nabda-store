@@ -76,7 +76,6 @@ test("matched fragrance photos use AVIF sources without temporary edge crops", a
     "nabda-oud-sunset",
     "nabda-amber-cedar",
     "nabda-white-musk",
-    "nabda-night-jasmine",
     "nabda-cedar-studio",
     "nabda-citrus-veil",
   ];
@@ -161,6 +160,12 @@ test("homepage catalog adds complete low-stock and collection inventories with N
   assert.match(registry, /"solstice-field": "\/images\/products\/solstice-field\.webp"/);
   assert.match(registry, /"monolith-38": "\/images\/products\/monolith-blue-38\.webp"/);
   assert.match(registry, /"meridian-automatic": "\/images\/products\/nabda-meridian-automatic\.avif"/);
+  assert.match(registry, /"night-jasmine": "\/images\/products\/Jasmine & Sandalwood\.webp"/);
+  assert.match(queries, /const PRODUCT_IMAGE_OVERRIDES = Object\.freeze\(\{\s*"night-jasmine": images\.products\["night-jasmine"\]/);
+  const jasminePhoto = await readFile(new URL("../public/images/products/Jasmine & Sandalwood.webp", import.meta.url));
+  assert.ok(jasminePhoto.length > 2500, "Jasmine & Sandalwood must contain the full replacement photo");
+  assert.equal(jasminePhoto.toString("ascii", 0, 4), "RIFF");
+  assert.equal(jasminePhoto.toString("ascii", 8, 12), "WEBP");
   assert.match(migration, /ON CONFLICT \("slug"\) DO NOTHING/);
   assert.match(artwork, /UPDATE "Product"/);
   assert.match(artwork, /nabda-saffron-dusk\.svg/);
