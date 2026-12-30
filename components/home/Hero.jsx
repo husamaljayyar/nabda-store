@@ -95,7 +95,7 @@ export default async function Hero() {
                   {t.eyebrow ?? t.note}
                 </span>
                 <span className="mt-2 block font-display text-[1.95rem] leading-[1.02] tracking-tight sm:text-[2.35rem]">{t.title}</span>
-                <span className="mt-2 block max-w-[19rem] text-xs leading-[1.6] text-paper/90">{t.description}</span>
+                <span className="mt-2 block max-w-[15rem] line-clamp-2 text-xs leading-[1.6] text-paper/90">{t.description}</span>
                 <span className="mt-4 inline-flex items-center gap-3 rounded-full border border-paper/55 bg-paper/10 px-4 py-2 text-[11px] font-semibold tracking-wide text-paper backdrop-blur-sm transition duration-200 group-hover:border-paper group-hover:bg-paper group-hover:text-ink">
                   {t.action}
                   <svg viewBox="0 0 24 24" className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
