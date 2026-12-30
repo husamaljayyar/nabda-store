@@ -53,7 +53,7 @@ export const products = [
   { id: 15, slug: "velvet-saffron", image: images.products["velvet-saffron"], name: "Velvet Saffron", brand: "Nabda", kind: "PERFUME", price: 135.00, stock: 4, tag: null,
     createdAt: "2026-11-13", description: "A softly opulent blend of saffron, rose and suede over a warm amber base.",
     attributes: perfume("75 ml", "Amber Floral", ["Saffron", "Pink pepper"], ["Rose", "Suede"], ["Amber", "Tonka"]) },
-  { id: 16, slug: "meridian-automatic", image: images.products["meridian-automatic"], name: "Meridian Automatic", brand: "Nabda", kind: "WATCH", price: 685.00, stock: 9, tag: "NEW",
-    createdAt: "2026-11-12", description: "A refined automatic timepiece with a deep forest dial, polished steel case and leather strap.",
+  { id: 16, slug: "meridian-automatic", image: images.products["meridian-automatic"], name: "Meridian Blue Automatic", brand: "Nabda", kind: "WATCH", price: 685.00, stock: 9, tag: "NEW",
+    createdAt: "2026-11-12", description: "A refined automatic watch with a deep navy dial, polished steel case and warm brown leather strap.",
     attributes: watch(40, "Brown leather", "Automatic", "50 m") },
 ];
