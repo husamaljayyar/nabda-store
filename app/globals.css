@@ -345,3 +345,13 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .home-product-card, .home-product-card__media, .home-service-card, .home-journal-card, .home-discovery-section article { transition: none !important; }
 }
+
+
+/* Improve readability: avoid overly tight tracking that can make glyphs appear to touch. */
+.home-section-title,
+.home-signature-pairing h2 {
+  letter-spacing: -0.012em;
+}
+.home-product-card__name {
+  letter-spacing: 0;
+}
