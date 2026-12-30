@@ -18,8 +18,8 @@ export const images = {
     "tide-chronograph": "/images/products/tide-chronograph.avif",
     // Distinct silver mesh watch photograph; avoids duplicating Horizon Automatic's old image.
     "heritage-automatic": "/images/products/heritage-automatic.webp",
-    // Real Pexels still-life photography; product cards add the Nabda name to the bottle label.
-    "saffron-dusk": "/images/products/nabda-saffron-dusk.webp",
+    // Saffron Rose Amber uses the supplied Nabda-branded photo; Velvet Saffron retains its original source.
+    "saffron-dusk": "/images/products/Saffron Rose Amber.webp",
     "velvet-saffron": "/images/products/nabda-velvet-saffron.webp",
     "meridian-automatic": "/images/products/nabda-meridian-automatic.avif",
     "meridian-steel": "/images/products/nabda-meridian-steel.avif",

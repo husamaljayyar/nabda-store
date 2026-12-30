@@ -154,7 +154,7 @@ test("homepage catalog adds complete low-stock and collection inventories with N
   assert.match(catalog, /slug: "saffron-dusk".*kind: "PERFUME"/s);
   assert.match(catalog, /slug: "velvet-saffron".*kind: "PERFUME".*stock: 4/s);
   assert.match(catalog, /slug: "meridian-automatic".*kind: "WATCH"/s);
-  assert.match(registry, /"saffron-dusk": "\/images\/products\/nabda-saffron-dusk\.webp"/);
+  assert.ok(registry.includes('"saffron-dusk": "/images/products/Saffron Rose Amber.webp"'));
   assert.match(registry, /"velvet-saffron": "\/images\/products\/nabda-velvet-saffron\.webp"/);
   assert.match(registry, /"horizon-auto": "\/images\/products\/horizon-auto\.webp"/);
   assert.match(registry, /"solstice-field": "\/images\/products\/solstice-field\.webp"/);
@@ -166,6 +166,10 @@ test("homepage catalog adds complete low-stock and collection inventories with N
   assert.ok(jasminePhoto.length > 2500, "Jasmine & Sandalwood must contain the full replacement photo");
   assert.equal(jasminePhoto.toString("ascii", 0, 4), "RIFF");
   assert.equal(jasminePhoto.toString("ascii", 8, 12), "WEBP");
+  const saffronPhoto = await readFile(new URL("../public/images/products/Saffron Rose Amber.webp", import.meta.url));
+  assert.ok(saffronPhoto.length > 2500, "Saffron Rose Amber must contain the supplied replacement photo");
+  assert.equal(saffronPhoto.toString("ascii", 0, 4), "RIFF");
+  assert.equal(saffronPhoto.toString("ascii", 8, 12), "WEBP");
   assert.match(migration, /ON CONFLICT \("slug"\) DO NOTHING/);
   assert.match(artwork, /UPDATE "Product"/);
   assert.match(artwork, /nabda-saffron-dusk\.svg/);
@@ -176,7 +180,7 @@ test("homepage catalog adds complete low-stock and collection inventories with N
   assert.match(queries, /"velvet-saffron": images\.products\["velvet-saffron"\]/);
   assert.match(queries, /"horizon-auto": images\.products\["horizon-auto"\]/);
   assert.match(queries, /"solstice-field": images\.products\["solstice-field"\]/);
-  assert.match(brand, /"saffron-dusk": "left-1\/2 top-\[53%\]"/);
+  assert.doesNotMatch(brand, /"saffron-dusk"/, "The supplied photo already includes the Nabda bottle label");
   assert.doesNotMatch(brand, /"velvet-saffron"/);
   assert.match(brand, /NABDA/);
   assert.match(brand, /text-\[10px\]/);
