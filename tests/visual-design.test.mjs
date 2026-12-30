@@ -337,9 +337,12 @@ test("responsive storefront polish aligns hero promo tiles and restores independ
   assert.ok(hero.includes('{t.action}'));
   assert.ok(hero.includes('group-hover:scale-[1.035]'));
   assert.doesNotMatch(site, /precomposed: true/);
-  assert.ok(hero.includes("max-w-[15rem] line-clamp-2"));
+  assert.ok(hero.includes("max-w-[15rem] text-xs leading-[1.6]"));
+  assert.ok(hero.includes("descriptionLines ?? [t.description]"));
   assert.ok(site.includes('description: "Bright citrus and deep woods, with notes to revisit."'));
+  assert.ok(site.includes('descriptionLines: ["Bright citrus and deep woods, with", "notes to revisit."]'));
   assert.ok(site.includes('description: "Thoughtful pieces for birthdays, milestones and more."'));
+  assert.ok(site.includes('descriptionLines: ["Thoughtful pieces for birthdays, milestones", "and more."]'));
 
   for (const filename of ["hero-fragrances-tile.webp", "hero-gifts-tile.webp"]) {
     const asset = await readFile(new URL(`../public/images/${filename}`, import.meta.url));
