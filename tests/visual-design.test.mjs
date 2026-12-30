@@ -257,6 +257,10 @@ test("homepage copywriting gives every product a realistic description and sharp
     assert.ok(queries.includes('"' + slug + '": {\n    name: "' + name + '",'), slug + " should use the same name in database-backed pages");
   }
   assert.ok(catalog.includes("A 38 mm automatic with a deep navy dial, polished stainless-steel case and warm brown leather strap."));
+  assert.ok(catalog.includes("A restrained 36 mm watch pairing a clear white dial and slim markers with a warm brown leather strap."));
+  assert.ok(queries.includes('description: "A restrained 36 mm watch pairing a clear white dial and slim markers with a warm brown leather strap."'));
+  assert.ok(queries.includes('attributes: { caseMm: 36, strap: "Brown leather", movement: "Quartz", waterResistance: "30 m" }'));
+  assert.ok(catalog.includes('attributes: watch(36, "Brown leather", "Quartz", "30 m")'));
   assert.match(homeCard, /home-product-card__description line-clamp-2/);
   assert.ok(homeCard.includes("{product.description}"));
   for (const slug of ["oud-sunset", "amber-cedar", "white-musk", "night-jasmine", "cedar-studio", "citrus-veil", "monolith-38", "solstice-field", "horizon-auto", "classic-dial", "tide-chronograph", "heritage-automatic", "saffron-dusk", "meridian-steel", "velvet-saffron", "meridian-automatic"]) {
@@ -318,4 +322,32 @@ test("responsive storefront polish preserves full catalogue and improves mobile 
   assert.match(chat, /safe-area-inset-bottom/);
   assert.match(css, /--nabda-section-space/);
   assert.match(css, /prefers-reduced-motion: reduce/);
+});
+
+
+test("responsive storefront polish aligns hero promo tiles and restores independent text overlays", async () => {
+  const hero = await read("components/home/Hero.jsx");
+  const site = await read("data/site.js");
+
+  assert.ok(hero.includes('lg:grid-rows-[repeat(2,minmax(0,1fr))]'));
+  assert.ok(hero.includes('lg:min-h-0'));
+  assert.ok(hero.includes('{t.eyebrow ?? t.note}'));
+  assert.ok(hero.includes('{t.title}'));
+  assert.ok(hero.includes('{t.description}'));
+  assert.ok(hero.includes('{t.action}'));
+  assert.ok(hero.includes('group-hover:scale-[1.035]'));
+  assert.doesNotMatch(site, /precomposed: true/);
+  assert.ok(hero.includes("max-w-[15rem] text-xs leading-[1.6]"));
+  assert.ok(hero.includes("descriptionLines ?? [t.description]"));
+  assert.ok(site.includes('description: "Bright citrus and deep woods, with notes to revisit."'));
+  assert.ok(site.includes('descriptionLines: ["Bright citrus and deep woods, with", "notes to revisit."]'));
+  assert.ok(site.includes('description: "Thoughtful pieces for birthdays, milestones and more."'));
+  assert.ok(site.includes('descriptionLines: ["Thoughtful pieces for birthdays, milestones", "and more."]'));
+
+  for (const filename of ["hero-fragrances-tile.webp", "hero-gifts-tile.webp"]) {
+    const asset = await readFile(new URL(`../public/images/${filename}`, import.meta.url));
+    assert.ok(asset.length > 5000, `${filename} should contain the optimized replacement image`);
+    assert.equal(asset.toString("ascii", 0, 4), "RIFF");
+    assert.equal(asset.toString("ascii", 8, 12), "WEBP");
+  }
 });

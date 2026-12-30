@@ -94,7 +94,8 @@ export const hero = {
     {
       title: "Fragrances",
       eyebrow: "THE FRAGRANCE EDIT",
-      description: "From bright citrus to deep woods, find the notes you will want to return to.",
+      description: "Bright citrus and deep woods, with notes to revisit.",
+      descriptionLines: ["Bright citrus and deep woods, with", "notes to revisit."],
       action: "Explore fragrances",
       note: "Small-batch compositions",
       params: { kind: "PERFUME" },
@@ -104,7 +105,8 @@ export const hero = {
     {
       title: "Gifts under $250",
       eyebrow: "THE GIFT EDIT",
-      description: "Considered pieces for birthdays, milestones and the moments in between.",
+      description: "Thoughtful pieces for birthdays, milestones and more.",
+      descriptionLines: ["Thoughtful pieces for birthdays, milestones", "and more."],
       action: "Browse gifts",
       note: "Everything at or below $250",
       params: { max: 250 },
