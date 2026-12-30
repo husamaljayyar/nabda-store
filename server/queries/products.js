@@ -53,15 +53,17 @@ const DEMO_IMAGE_OVERRIDES = Object.freeze({
 
 const PRODUCT_CONTENT_OVERRIDES = Object.freeze({
   "monolith-38": {
-    description: "A clean-lined 38 mm rectangular dress watch with a softly toned dial, polished steel case and stitched brown leather strap.",
+    name: "Monolith Blue 38",
+    description: "A refined 38 mm automatic watch with a deep navy-blue dial, polished stainless-steel case and a warm brown leather strap.",
+    attributes: { caseMm: 38, strap: "Brown leather", movement: "Automatic", waterResistance: "50 m" },
   },
   "heritage-automatic": {
     description: "A round automatic timepiece with a champagne-toned dial, polished steel case and warm brown leather strap.",
     attributes: { ...{ caseMm: 40, waterResistance: "50 m" }, strap: "Brown leather", movement: "Automatic" },
   },
   "meridian-automatic": {
-    name: "Meridian Blue Automatic",
-    description: "A refined automatic watch with a deep navy dial, polished steel case and warm brown leather strap.",
+    name: "Meridian Automatic",
+    description: "A refined automatic timepiece with a deep forest dial, polished steel case and leather strap.",
     attributes: { ...{ caseMm: 40, waterResistance: "50 m" }, strap: "Brown leather", movement: "Automatic" },
   },
 });

@@ -159,7 +159,8 @@ test("homepage catalog adds complete low-stock and collection inventories with N
   assert.match(registry, /"velvet-saffron": "\/images\/products\/nabda-velvet-saffron\.webp"/);
   assert.match(registry, /"horizon-auto": "\/images\/products\/horizon-auto\.webp"/);
   assert.match(registry, /"solstice-field": "\/images\/products\/solstice-field\.webp"/);
-  assert.match(registry, /"meridian-automatic": "\/images\/products\/meridian-blue-automatic\.webp"/);
+  assert.match(registry, /"monolith-38": "\/images\/products\/monolith-blue-38\.webp"/);
+  assert.match(registry, /"meridian-automatic": "\/images\/products\/nabda-meridian-automatic\.avif"/);
   assert.match(migration, /ON CONFLICT \("slug"\) DO NOTHING/);
   assert.match(artwork, /UPDATE "Product"/);
   assert.match(artwork, /nabda-saffron-dusk\.svg/);
@@ -187,8 +188,13 @@ test("homepage catalog adds complete low-stock and collection inventories with N
 
   // Local watch photographs must be selected in database-backed production
   // as well as demo mode; each asset keeps its native optimized format.
+  assert.match(catalog, /slug: "monolith-38".*name: "Monolith Blue 38".*watch\(38, "Brown leather", "Automatic", "50 m"\)/s);
+  assert.match(queries, /"monolith-38": \{\s*name: "Monolith Blue 38"/);
+  assert.match(queries, /"meridian-automatic": \{\s*name: "Meridian Automatic"/);
+
   const watchPhotos = [
-    ["meridian-automatic", "meridian-blue-automatic.webp", "RIFF", "WEBP"],
+    ["monolith-38", "monolith-blue-38.webp", "RIFF", "WEBP"],
+    ["meridian-automatic", "nabda-meridian-automatic.avif", "ftyp", "avif"],
     ["meridian-steel", "nabda-meridian-steel.avif", "ftyp", "avif"],
     ["tide-chronograph", "tide-chronograph.avif", "ftyp", "avif"],
     ["classic-dial", "classic-dial.avif", "ftyp", "avif"],
@@ -232,6 +238,8 @@ test("responsive storefront polish preserves full catalogue and improves mobile 
   const css = await read("app/globals.css");
 
   assert.doesNotMatch(home, /GiftBanner/);
+  assert.match(hero, /hero-watch-panel/);
+  assert.match(css, /linear-gradient\(90deg, #090a08 0%, #11120f 32%/);
   assert.ok(home.includes("const fragranceProducts = allProducts.filter"));
   assert.ok(home.includes("const watchProducts = allProducts.filter"));
   assert.ok(hero.includes("mobileWatchFrame"));

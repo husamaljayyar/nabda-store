@@ -148,13 +148,21 @@ body {
   &:disabled { cursor: not-allowed; opacity: 0.55; }
 }
 
-/* AR: قوس Hero بخلفية ذهبية دافئة تتدرج إلى الأسود، مع إبقاء شكل الساعة مقصوصاً بقوس ناعم.
-   EN: Warm gold fading into black behind the Hero watch, contained by the soft arched frame. */
+/* AR: ذهب خافت على اليمين يتلاشى تدريجياً إلى الأسود جهة اليسار.
+   EN: A restrained gold glow on the right, fading into black toward the left. */
+.hero-watch-panel,
+.hero-watch-frame {
+  background:
+    radial-gradient(
+      ellipse 62% 76% at 78% 40%,
+      rgb(184 156 104 / 0.14) 0%,
+      rgb(184 156 104 / 0.055) 36%,
+      transparent 72%
+    ),
+    linear-gradient(90deg, #090a08 0%, #11120f 32%, #1a1811 66%, #242014 100%);
+}
 .hero-watch-frame {
   border-radius: 50% 50% 0 0 / 39% 39% 0 0;
-  background:
-    radial-gradient(ellipse 72% 48% at 52% 36%, #806342 0%, #5a442e 34%, #33281e 68%, #191a16 100%),
-    linear-gradient(155deg, #3d3022 0%, #171915 82%);
 }
 
 /* The clock hands follow real clock ratios: 12 hours, 60 minutes and 60 seconds. */

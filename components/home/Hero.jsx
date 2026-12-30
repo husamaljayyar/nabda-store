@@ -21,7 +21,7 @@ export default async function Hero() {
 
   return (
     <section className="wrap grid gap-4 pt-4 lg:grid-cols-[2fr_1fr] lg:pt-6">
-      <div className="overflow-hidden rounded-[1.1rem] border border-ink/10 bg-[radial-gradient(ellipse_at_76%_42%,_#46372a_0%,_#29251f_48%,_#1b1d18_100%)] text-paper shadow-[0_16px_42px_rgb(27_29_24/0.09)]">
+      <div className="overflow-hidden rounded-[1.1rem] border border-ink/10 hero-watch-panel text-paper shadow-[0_16px_42px_rgb(27_29_24/0.09)]">
         <div className="grid h-full items-center gap-4 p-5 sm:p-8 md:grid-cols-[1.05fr_0.95fr] md:gap-8 md:p-10">
           <div className="contents md:block">
             <p className="order-1 text-xs uppercase tracking-[0.18em] text-pulse-soft">{hero.label}</p>

@@ -11,7 +11,7 @@ export const images = {
     "night-jasmine": "/images/products/nabda-night-jasmine.avif",
     "cedar-studio": "/images/products/nabda-cedar-studio.avif",
     "citrus-veil": "/images/products/nabda-citrus-veil.avif",
-    "monolith-38": "/images/products/monolith-38.webp",
+    "monolith-38": "/images/products/monolith-blue-38.webp",
     "solstice-field": "/images/products/solstice-field.webp",
     "horizon-auto": "/images/products/horizon-auto.webp",
     "classic-dial": "/images/products/classic-dial.avif",
@@ -21,7 +21,7 @@ export const images = {
     // Real Pexels still-life photography; product cards add the Nabda name to the bottle label.
     "saffron-dusk": "/images/products/nabda-saffron-dusk.webp",
     "velvet-saffron": "/images/products/nabda-velvet-saffron.webp",
-    "meridian-automatic": "/images/products/meridian-blue-automatic.webp",
+    "meridian-automatic": "/images/products/nabda-meridian-automatic.avif",
     "meridian-steel": "/images/products/nabda-meridian-steel.avif",
   },
   sections: {
