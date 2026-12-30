@@ -190,7 +190,7 @@ test("homepage catalog adds complete low-stock and collection inventories with N
   // as well as demo mode; each asset keeps its native optimized format.
   assert.match(catalog, /slug: "monolith-38".*name: "Monolith Blue 38".*watch\(38, "Brown leather", "Automatic", "50 m"\)/s);
   assert.match(queries, /"monolith-38": \{\s*name: "Monolith Blue 38"/);
-  assert.match(queries, /"meridian-automatic": \{\s*name: "Meridian Automatic"/);
+  assert.match(queries, /"meridian-automatic": \{\s*name: "Meridian Automatic 40"/);
 
   const watchPhotos = [
     ["monolith-38", "monolith-blue-38.webp", "RIFF", "WEBP"],
@@ -225,6 +225,28 @@ test("homepage copywriting gives every product a realistic description and sharp
 
   assert.equal([...catalog.matchAll(/description: "/g)].length, 16);
   assert.ok(catalog.includes('name: "Monolith Blue 38"'));
+  const expectedProductNames = {
+  "oud-sunset": "Oud Sillage",
+  "amber-cedar": "Cedar & Amber",
+  "white-musk": "Musc Blanc",
+  "night-jasmine": "Jasmine Nocturne",
+  "cedar-studio": "Cedar Atelier",
+  "citrus-veil": "Bergamot Neroli",
+  "monolith-38": "Monolith Blue 38",
+  "solstice-field": "Solstice Field 40",
+  "horizon-auto": "Horizon Automatic 41",
+  "classic-dial": "Classic 36",
+  "tide-chronograph": "Tide Chronograph 42",
+  "heritage-automatic": "Heritage Automatic 40",
+  "saffron-dusk": "Saffron Ember",
+  "meridian-steel": "Meridian Steel 40",
+  "velvet-saffron": "Velvet Saffron",
+  "meridian-automatic": "Meridian Automatic 40"
+};
+  for (const [slug, name] of Object.entries(expectedProductNames)) {
+    assert.ok(catalog.includes('slug: "' + slug + '"') && catalog.includes('name: "' + name + '"'), slug + " should have its realistic demo name");
+    assert.ok(queries.includes('"' + slug + '": {\n    name: "' + name + '",'), slug + " should use the same name in database-backed pages");
+  }
   assert.ok(catalog.includes("A 38 mm automatic with a deep navy dial, polished stainless-steel case and warm brown leather strap."));
   assert.match(homeCard, /home-product-card__description line-clamp-2/);
   assert.ok(homeCard.includes("{product.description}"));
@@ -234,8 +256,9 @@ test("homepage copywriting gives every product a realistic description and sharp
   assert.match(site, /A note from Nabda/);
   assert.match(site, /Complimentary delivery on orders over/);
   assert.match(home, /A fragrance for your own kind of day/);
-  assert.match(css, /rgb\(191 151 88 \/ 0\.32\)/);
-  assert.match(css, /linear-gradient\(90deg, #050605 0%, #090a08 38%/);
+  assert.match(css, /ellipse 46% 68% at 88% 8%/);
+  assert.match(css, /rgb\(136 95 40 \/ 0\.30\)/);
+  assert.match(css, /linear-gradient\(90deg, #050605 0%, #080806 38%/);
 });
 
 test("continuous homepage surfaces avoid full-width decorative section dividers", async () => {
@@ -262,7 +285,7 @@ test("responsive storefront polish preserves full catalogue and improves mobile 
 
   assert.doesNotMatch(home, /GiftBanner/);
   assert.match(hero, /hero-watch-panel/);
-  assert.match(css, /linear-gradient\(90deg, #050605 0%, #090a08 38%/);
+  assert.match(css, /linear-gradient\(90deg, #050605 0%, #080806 38%/);
   assert.ok(home.includes("const fragranceProducts = allProducts.filter"));
   assert.ok(home.includes("const watchProducts = allProducts.filter"));
   assert.ok(hero.includes("mobileWatchFrame"));

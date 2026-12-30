@@ -53,21 +53,27 @@ const DEMO_IMAGE_OVERRIDES = Object.freeze({
 
 const PRODUCT_CONTENT_OVERRIDES = Object.freeze({
   "oud-sunset": {
+    name: "Oud Sillage",
     description: "Bright bergamot opens into a soft rose heart, settling into a warm trail of oud and amber.",
   },
   "amber-cedar": {
+    name: "Cedar & Amber",
     description: "Dry cedar and a spark of pink pepper are softened by amber and a gentle touch of vanilla.",
   },
   "white-musk": {
+    name: "Musc Blanc",
     description: "Fresh lemon and delicate lily lead to a clean white-musk finish made for close, everyday wear.",
   },
   "night-jasmine": {
+    name: "Jasmine Nocturne",
     description: "A luminous neroli opening gives way to rich jasmine, grounded by smooth sandalwood.",
   },
   "cedar-studio": {
+    name: "Cedar Atelier",
     description: "Cardamom brings lift to a textured cedar heart, while vetiver and soft amber add depth.",
   },
   "citrus-veil": {
+    name: "Bergamot Neroli",
     description: "Bergamot and lemon bring a crisp first impression before neroli settles into sheer white musk.",
   },
   "monolith-38": {
@@ -76,32 +82,40 @@ const PRODUCT_CONTENT_OVERRIDES = Object.freeze({
     attributes: { caseMm: 38, strap: "Brown leather", movement: "Automatic", waterResistance: "50 m" },
   },
   "solstice-field": {
+    name: "Solstice Field 40",
     description: "A clean 40 mm field-inspired watch with a light dial, brown leather strap and 100 m water resistance.",
   },
   "horizon-auto": {
+    name: "Horizon Automatic 41",
     description: "A 41 mm automatic with a steel bracelet and a balanced profile designed for everyday wear.",
   },
   "classic-dial": {
+    name: "Classic 36",
     description: "A restrained 36 mm watch pairing a clear white dial and slim markers with a black leather strap.",
   },
   "tide-chronograph": {
+    name: "Tide Chronograph 42",
     description: "A 42 mm quartz chronograph with high-contrast sub-dials and a brushed steel bracelet.",
   },
   "heritage-automatic": {
+    name: "Heritage Automatic 40",
     description: "A 40 mm automatic with a champagne-toned dial, polished steel case and warm brown leather strap.",
     attributes: { caseMm: 40, strap: "Brown leather", movement: "Automatic", waterResistance: "50 m" },
   },
   "saffron-dusk": {
+    name: "Saffron Ember",
     description: "Saffron and bergamot meet rose and warm spice over a smooth, amber-vanilla base.",
   },
   "meridian-steel": {
+    name: "Meridian Steel 40",
     description: "A 40 mm steel watch with a dark dial, quartz movement and understated everyday proportions.",
   },
   "velvet-saffron": {
+    name: "Velvet Saffron",
     description: "Saffron and pink pepper open over rose and suede, settling into a warm amber-tonka base.",
   },
   "meridian-automatic": {
-    name: "Meridian Automatic",
+    name: "Meridian Automatic 40",
     description: "A 40 mm automatic with a deep forest-green dial, polished steel case and brown leather strap.",
     attributes: { caseMm: 40, strap: "Brown leather", movement: "Automatic", waterResistance: "50 m" },
   },
