@@ -36,13 +36,14 @@ test("portfolio image sync is guarded and dry-run by default", async () => {
 test("animated Hero uses the self-contained photo clock", async () => {
   const hero = await read("components/home/Hero.jsx");
   const watch = await read("components/home/HeroWatch.jsx");
+  const css = await read("app/globals.css");
   assert.match(hero, /HeroWatch/);
   assert.match(hero, /mobileWatchFrame/);
   assert.match(watch, /IMAGE_WIDTH = 864/);
   assert.match(watch, /IMAGE_HEIGHT = 1152/);
   assert.match(watch, /DIAL_CENTER/);
   assert.match(watch, /DIAL_RADIUS/);
-  assert.match(watch, /prefers-reduced-motion/);
+  assert.match(css, /prefers-reduced-motion/);
 });
 
 

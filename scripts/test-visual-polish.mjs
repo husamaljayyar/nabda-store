@@ -6,8 +6,9 @@ const args = [
   "--conditions=react-server",
   "--test",
   "--test-name-pattern",
-  "marked photography|database deployment|Prisma client can use|homepage collections allocate|homepage catalog adds|continuous homepage surfaces|responsive storefront polish",
+  "marked photography|database deployment|Prisma client can use|homepage collections allocate|homepage catalog adds|continuous homepage surfaces|responsive storefront polish|photo-based clock",
   "tests/visual-design.test.mjs",
+  "tests/visual-assets.test.mjs",
 ];
 
 const child = spawn(process.execPath, args, { stdio: "inherit" });
