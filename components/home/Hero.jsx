@@ -89,7 +89,7 @@ export default async function Hero() {
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045] motion-reduce:transition-none"
               />
             </span>
-            <span aria-hidden="true" className="absolute inset-0 z-[1] bg-gradient-to-t from-[#171915]/[0.99] via-[#171915]/[0.68] to-[#171915]/[0.18]" />
+            <span aria-hidden="true" className="absolute inset-x-0 bottom-0 z-[1] h-[82%] bg-gradient-to-t from-[#171915]/[0.90] via-[#171915]/[0.34] to-transparent" />
             <span className="absolute inset-x-0 bottom-0 z-10 block px-5 pb-5 pt-24 sm:px-6 sm:pb-6 sm:pt-28">
               <span className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#e6a17f]">
                 <span aria-hidden="true" className="h-px w-5 bg-[#e6a17f]" />

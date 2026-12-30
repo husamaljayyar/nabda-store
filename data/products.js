@@ -26,7 +26,7 @@ export const products = [
     createdAt: "2026-11-20", description: "Bright citrus and delicate green notes settle into a clean, transparent musk.",
     attributes: perfume("50 ml", "Fresh", ["Bergamot", "Lemon"], ["Neroli"], ["White musk"]) },
   { id: 7, slug: "monolith-38", image: images.products["monolith-38"], name: "Monolith 38", brand: "Nabda", kind: "WATCH", price: 420.00, stock: 6, tag: "NEW",
-    createdAt: "2026-11-18", description: "A clean-lined 38 mm rectangular dress watch with a softly toned dial, polished steel case and stitched brown leather strap.",
+    createdAt: "2026-11-18", description: "A clean-lined 38 mm round dress watch with a softly toned dial, warm polished case and stitched brown leather strap.",
     attributes: watch(38, "Brown leather", "Quartz", "50 m") },
   { id: 8, slug: "solstice-field", image: images.products["solstice-field"], name: "Solstice Field", brand: "Nabda", kind: "WATCH", price: 520.00, stock: 3, tag: "LIMITED",
     createdAt: "2026-10-02", description: "A field-inspired everyday watch with a light dial, polished case and a brown leather strap.",

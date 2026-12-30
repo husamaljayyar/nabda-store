@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 875" fill="none" role="img" aria-labelledby="watchTitle watchDescription">
-  <title id="watchTitle">Nabda automatic wristwatch</title>
-  <desc id="watchDescription">A realistic warm-toned wristwatch with a cream dial, brushed bronze case, dark leather strap, and three animated hands.</desc>
+  <title id="watchTitle">Nabda quartz wristwatch</title>
+  <desc id="watchDescription">A realistic warm-toned round quartz wristwatch with a cream dial, brushed bronze case, dark leather strap, and three animated hands.</desc>
 
   <defs>
     <!-- Warm studio background -->
@@ -211,7 +211,7 @@
   <!-- Small dial details -->
   <text x="350" y="326" text-anchor="middle" fill="#46382c" font-family="Georgia,serif" font-size="18" letter-spacing="4">NABDA</text>
   <path d="M320 337h60" stroke="#9a8064" stroke-opacity=".6" />
-  <text x="350" y="355" text-anchor="middle" fill="#77634f" font-family="Arial,sans-serif" font-size="7" letter-spacing="2.6">AUTOMATIC</text>
+  <text x="350" y="355" text-anchor="middle" fill="#77634f" font-family="Arial,sans-serif" font-size="7" letter-spacing="2.6">QUARTZ</text>
   <circle cx="350" cy="425" r="4" fill="#a88b6c" opacity=".55" />
 
   <!-- Three moving hands -->

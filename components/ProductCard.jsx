@@ -36,16 +36,16 @@ export default function ProductCard({ product }) {
         </div>
       </div>
 
-      <div className="mt-4 grid min-w-0 gap-y-1">
+      <div className="mt-3 grid min-w-0 gap-y-0.5">
         <p className="whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.15em] text-muted">
           {kindLabel[product.kind]}
         </p>
-        <Link href={"/products/" + product.slug} className="mt-0.5 block font-display text-[1.12rem] leading-tight tracking-[-0.01em] transition-colors hover:text-pulse focus-visible:text-pulse">
+        <Link href={"/products/" + product.slug} className="block font-display text-[1.12rem] leading-tight tracking-[-0.01em] transition-colors hover:text-pulse focus-visible:text-pulse">
           {product.name}
         </Link>
-        <p className="mt-1 text-[13px] font-semibold tabular-nums tracking-tight text-ink">{formatPrice(product.price)}</p>
-        <p className="mt-1 text-[11px] text-muted">{specLine(product)}</p>
-        {low && <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-pulse">Only {product.stock} left</p>}
+        <p className="text-[14px] font-semibold tabular-nums tracking-tight text-ink">{formatPrice(product.price)}</p>
+        <p className="text-[14px] text-[#4b4b42]">{specLine(product)}</p>
+        {low && <p className="text-[14px] font-semibold tracking-normal text-pulse">Only {product.stock} left</p>}
       </div>
     </article>
   );

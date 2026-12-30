@@ -11,7 +11,7 @@ export const images = {
     "night-jasmine": "/images/products/nabda-night-jasmine.avif",
     "cedar-studio": "/images/products/nabda-cedar-studio.avif",
     "citrus-veil": "/images/products/nabda-citrus-veil.avif",
-    "monolith-38": "/images/products/monolith-38.webp",
+    "monolith-38": "/animations/hero-watch.svg",
     "solstice-field": "/images/products/solstice-field.webp",
     "horizon-auto": "/images/products/horizon-auto.webp",
     "classic-dial": "/images/products/classic-dial.avif",

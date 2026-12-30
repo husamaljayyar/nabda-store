@@ -41,22 +41,22 @@ export default function HomeProductCard({ product }) {
         </div>
       </div>
 
-      <div className="home-product-card__details mt-3.5 grid min-w-0 gap-y-1">
+      <div className="home-product-card__details mt-3 grid min-w-0 gap-y-0.5">
         <p className="home-product-card__kind whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
           {kindLabel[product.kind]}
         </p>
         <Link
           href={"/products/" + product.slug}
-          className="home-product-card__name mt-0.5 block font-display text-[1.15rem] leading-tight tracking-[-0.01em] transition-colors hover:text-pulse focus-visible:text-pulse"
+          className="home-product-card__name block font-display text-[1.15rem] leading-tight tracking-[-0.01em] transition-colors hover:text-pulse focus-visible:text-pulse"
         >
           {product.name}
         </Link>
-        <p className="home-product-card__price mt-1 text-[14px] font-semibold tabular-nums tracking-tight text-ink">
+        <p className="home-product-card__price text-[14px] font-semibold tabular-nums tracking-tight text-ink">
           {formatPrice(product.price)}
         </p>
-        <p className="home-product-card__spec mt-1 text-[12px] text-muted">{specLine(product)}</p>
+        <p className="home-product-card__spec text-[14px] text-[#4b4b42]">{specLine(product)}</p>
         {isLowStock && (
-          <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-pulse">
+          <p className="home-product-card__stock text-[14px] font-semibold tracking-normal text-pulse">
             Only {product.stock} left
           </p>
         )}
