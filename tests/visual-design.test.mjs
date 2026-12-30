@@ -256,9 +256,13 @@ test("homepage copywriting gives every product a realistic description and sharp
   assert.match(site, /A note from Nabda/);
   assert.match(site, /Complimentary delivery on orders over/);
   assert.match(home, /A fragrance for your own kind of day/);
-  assert.match(css, /ellipse 46% 68% at 88% 8%/);
-  assert.match(css, /rgb\(155 110 43 \/ 0\.44\)/);
-  assert.match(css, /linear-gradient\(90deg, #050605 0%, #080806 38%/);
+  const heroPanelStyles = css.match(/\.hero-watch-panel\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
+  const watchFrameStyles = css.match(/\.hero-watch-frame\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
+  assert.match(heroPanelStyles, /ellipse 46% 68% at 88% 8%/);
+  assert.match(heroPanelStyles, /rgb\(155 110 43 \/ 0\.44\)/);
+  assert.match(heroPanelStyles, /linear-gradient\(90deg, #050605 0%, #080806 38%/);
+  assert.match(watchFrameStyles, /background:\s*transparent/);
+  assert.doesNotMatch(watchFrameStyles, /radial-gradient|linear-gradient/);
 });
 
 test("continuous homepage surfaces avoid full-width decorative section dividers", async () => {

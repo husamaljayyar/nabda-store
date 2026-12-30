@@ -148,10 +148,9 @@ body {
   &:disabled { cursor: not-allowed; opacity: 0.55; }
 }
 
-/* AR: يبدأ بذهبي داكن من أعلى اليمين ثم يتلاشى تدريجيًا إلى الأسود.
-   EN: A deep-gold highlight starts at the upper-right and gradually fades into black. */
-.hero-watch-panel,
-.hero-watch-frame {
+/* AR: التدرج الذهبي الداكن خاص بلوحة Hero نفسها، ليبقى هو المصدر البصري الموحد للخلفية.
+   EN: Keep the deep-gold gradient on the Hero panel as the single shared visual source. */
+.hero-watch-panel {
   background:
     radial-gradient(
       ellipse 46% 68% at 88% 8%,
@@ -162,7 +161,10 @@ body {
     ),
     linear-gradient(90deg, #050605 0%, #080806 38%, #120f09 58%, #241a0d 82%, #302211 100%);
 }
+/* AR: إطار الساعة شفاف ليظهر من خلاله التدرج نفسه المستمر من لوحة Hero، دون خلفية بنية/سوداء مستقلة.
+   EN: Keep the watch frame transparent so the exact continuous Hero-panel gradient shows through. */
 .hero-watch-frame {
+  background: transparent;
   border-radius: 50% 50% 0 0 / 39% 39% 0 0;
 }
 
