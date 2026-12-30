@@ -102,3 +102,14 @@ if (process.env.VERCEL_ENV === "preview") {
   // Keep the existing production and local migration path unchanged.
   await runPrisma(["migrate", "deploy"]);
 }
+
+// AR: تشغيل مزامنة الأسعار مرة واحدة فقط عندما يكون علم الإنتاج المحدد موجوداً.
+// EN: Run the one-time production catalog price sync only when its exact production flag is present.
+const productionPriceSyncFlag = "RUN_2026_12_30_CATALOG_PRICE_UPDATE_16";
+if (
+  process.env.VERCEL_ENV === "production" &&
+  process.env.NABDA_PRICE_SYNC_ONCE === productionPriceSyncFlag
+) {
+  console.log("Running the explicitly enabled one-time production catalog price sync.");
+  await run(process.execPath, [join(root, "scripts", "update-production-portfolio-prices.mjs")]);
+}
