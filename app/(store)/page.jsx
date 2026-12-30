@@ -93,8 +93,8 @@ export default async function HomePage() {
         id="fragrances"
         kind="PERFUME"
         eyebrow="THE FRAGRANCE COLLECTION"
-        title="Find your next signature scent."
-        description="Explore the fragrance wardrobe, from warm woods and amber to clean musk and soft florals."
+        title="A fragrance for your own kind of day."
+        description="Discover bright citrus, expressive florals and warm woods, with each composition unfolding from its first impression to its lasting base."
         products={fragranceProducts}
       />
 
@@ -102,8 +102,8 @@ export default async function HomePage() {
         id="watches"
         kind="WATCH"
         eyebrow="THE TIMEPIECE COLLECTION"
-        title="Timepieces for every rhythm."
-        description="A considered edit of everyday watches, refined dress pieces and automatic movements."
+        title="Time, in a style of your own."
+        description="Explore clean everyday dials, considered case proportions and the choice of automatic or quartz movements."
         products={watchProducts}
       />
 

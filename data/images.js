@@ -1,25 +1,25 @@
 // AR: مصدر مركزي لكل الصور. الصور المحلية تستخدم WebP أو AVIF داخل public/images؛
 //     الصور المختارة من Pexels تبقى مؤقتاً على images.pexels.com (مضيف مسموح به في next.config.mjs).
-//     لا نغيّر صور/حركة Hero المتحركة هنا؛ ملفات SVG الحركية موجودة في public/animations.
+//     صورة Hero الشفافة وطبقة عقاربها موجودتان في components/home/HeroWatch.jsx.
 // EN: Central image registry. Local assets use WebP or AVIF; selected Pexels assets remain remote
-//     on the allowlisted images.pexels.com host until downloaded locally. Animated Hero SVGs are separate.
+//     on the allowlisted images.pexels.com host until downloaded locally. The Hero watch is a transparent local photo.
 export const images = {
   products: {
     "oud-sunset": "/images/products/nabda-oud-sunset.avif",
     "amber-cedar": "/images/products/nabda-amber-cedar.avif",
     "white-musk": "/images/products/nabda-white-musk.avif",
-    "night-jasmine": "/images/products/nabda-night-jasmine.avif",
+    "night-jasmine": "/images/products/Jasmine & Sandalwood.webp",
     "cedar-studio": "/images/products/nabda-cedar-studio.avif",
     "citrus-veil": "/images/products/nabda-citrus-veil.avif",
-    "monolith-38": "/animations/hero-watch.svg",
+    "monolith-38": "/images/products/monolith-blue-38.webp",
     "solstice-field": "/images/products/solstice-field.webp",
     "horizon-auto": "/images/products/horizon-auto.webp",
     "classic-dial": "/images/products/classic-dial.avif",
     "tide-chronograph": "/images/products/tide-chronograph.avif",
     // Distinct silver mesh watch photograph; avoids duplicating Horizon Automatic's old image.
     "heritage-automatic": "/images/products/heritage-automatic.webp",
-    // Real Pexels still-life photography; product cards add the Nabda name to the bottle label.
-    "saffron-dusk": "/images/products/nabda-saffron-dusk.webp",
+    // Saffron Rose Amber uses the supplied Nabda-branded photo; Velvet Saffron retains its original source.
+    "saffron-dusk": "/images/products/Saffron Rose Amber.webp",
     "velvet-saffron": "/images/products/nabda-velvet-saffron.webp",
     "meridian-automatic": "/images/products/nabda-meridian-automatic.avif",
     "meridian-steel": "/images/products/nabda-meridian-steel.avif",

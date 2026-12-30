@@ -1,6 +1,4 @@
-const LABEL_POSITIONS = {
-  "saffron-dusk": "left-1/2 top-[53%]",
-};
+const LABEL_POSITIONS = {};
 
 // A discreet paper-label treatment keeps the Nabda wordmark legible on the bottle itself.
 export default function ProductBottleBrand({ slug }) {

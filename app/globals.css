@@ -148,11 +148,49 @@ body {
   &:disabled { cursor: not-allowed; opacity: 0.55; }
 }
 
-/* AR: قوس شبه دائري أعلى ساعة Hero فقط، مع تلاشي كامل أسفل الرسم ليمتزج مع البطاقة.
-   EN: A near-circular top arch on the Hero watch, fading fully into the card at the bottom. */
+/* AR: التدرج الذهبي الداكن خاص بلوحة Hero نفسها، ليبقى هو المصدر البصري الموحد للخلفية.
+   EN: Keep the deep-gold gradient on the Hero panel as the single shared visual source. */
+.hero-watch-panel {
+  background:
+    radial-gradient(
+      ellipse 46% 68% at 88% 8%,
+      rgb(155 110 43 / 0.44) 0%,
+      rgb(119 82 31 / 0.30) 34%,
+      rgb(73 50 22 / 0.14) 58%,
+      transparent 76%
+    ),
+    linear-gradient(90deg, #050605 0%, #080806 38%, #120f09 58%, #241a0d 82%, #302211 100%);
+}
+/* AR: إطار الساعة شفاف ليظهر من خلاله التدرج نفسه المستمر من لوحة Hero، دون خلفية بنية/سوداء مستقلة.
+   EN: Keep the watch frame transparent so the exact continuous Hero-panel gradient shows through. */
 .hero-watch-frame {
+  background: transparent;
   border-radius: 50% 50% 0 0 / 39% 39% 0 0;
-  background: var(--color-ink);
+}
+
+/* The clock hands follow real clock ratios: 12 hours, 60 minutes and 60 seconds. */
+@keyframes hero-watch-hand-turn {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.hero-watch-hour-rotation,
+.hero-watch-minute-rotation,
+.hero-watch-second-rotation {
+  transform-box: view-box;
+  transform-origin: 432px 578px;
+  animation-name: hero-watch-hand-turn;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.hero-watch-hour-rotation { animation-duration: 43200s; }
+.hero-watch-minute-rotation { animation-duration: 3600s; }
+.hero-watch-second-rotation { animation-duration: 60s; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-watch-hour-rotation,
+  .hero-watch-minute-rotation,
+  .hero-watch-second-rotation {
+    animation: none !important;
+  }
 }
 .hero-watch-frame__image {
   -webkit-mask-image: linear-gradient(
@@ -306,4 +344,14 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .home-product-card, .home-product-card__media, .home-service-card, .home-journal-card, .home-discovery-section article { transition: none !important; }
+}
+
+
+/* Improve readability: avoid overly tight tracking that can make glyphs appear to touch. */
+.home-section-title,
+.home-signature-pairing h2 {
+  letter-spacing: -0.012em;
+}
+.home-product-card__name {
+  letter-spacing: 0;
 }

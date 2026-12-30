@@ -24,6 +24,7 @@ const SORTS = {
 // These supplied watch photographs are selected in every data mode, including database-backed production.
 // This changes presentation only; product, stock, price and order data remain untouched.
 const PRODUCT_IMAGE_OVERRIDES = Object.freeze({
+  "night-jasmine": images.products["night-jasmine"],
   "horizon-auto": images.products["horizon-auto"],
   "monolith-38": images.products["monolith-38"],
   "heritage-automatic": images.products["heritage-automatic"],
@@ -52,12 +53,72 @@ const DEMO_IMAGE_OVERRIDES = Object.freeze({
 });
 
 const PRODUCT_CONTENT_OVERRIDES = Object.freeze({
+  "oud-sunset": {
+    name: "Bergamot Rose Oud",
+    description: "Bright bergamot opens into a soft rose heart, settling into a warm trail of oud and amber.",
+  },
+  "amber-cedar": {
+    name: "Cedar Amber Vanilla",
+    description: "Dry cedar and a spark of pink pepper are softened by amber and a gentle touch of vanilla.",
+  },
+  "white-musk": {
+    name: "White Musk & Lily",
+    description: "Fresh lemon and delicate lily lead to a clean white-musk finish made for close, everyday wear.",
+  },
+  "night-jasmine": {
+    name: "Jasmine & Sandalwood",
+    description: "A luminous neroli opening gives way to rich jasmine, grounded by smooth sandalwood.",
+  },
+  "cedar-studio": {
+    name: "Cardamom Cedar Vetiver",
+    description: "Cardamom brings lift to a textured cedar heart, while vetiver and soft amber add depth.",
+  },
+  "citrus-veil": {
+    name: "Bergamot Neroli Musk",
+    description: "Bergamot and lemon bring a crisp first impression before neroli settles into sheer white musk.",
+  },
   "monolith-38": {
-    description: "A clean-lined 38 mm rectangular dress watch with a softly toned dial, polished steel case and stitched brown leather strap.",
+    name: "Navy Dial Automatic 38",
+    description: "A 38 mm automatic with a deep navy dial, polished stainless-steel case and warm brown leather strap.",
+    attributes: { caseMm: 38, strap: "Brown leather", movement: "Automatic", waterResistance: "50 m" },
+  },
+  "solstice-field": {
+    name: "Light Dial Field Quartz 40",
+    description: "A clean 40 mm field-inspired watch with a light dial, brown leather strap and 100 m water resistance.",
+  },
+  "horizon-auto": {
+    name: "Steel Bracelet Automatic 41",
+    description: "A 41 mm automatic with a steel bracelet and a balanced profile designed for everyday wear.",
+  },
+  "classic-dial": {
+    name: "White Dial Leather Quartz 36",
+    description: "A restrained 36 mm watch pairing a clear white dial and slim markers with a black leather strap.",
+  },
+  "tide-chronograph": {
+    name: "Steel Chronograph 42",
+    description: "A 42 mm quartz chronograph with high-contrast sub-dials and a brushed steel bracelet.",
   },
   "heritage-automatic": {
-    description: "A round automatic timepiece with a champagne-toned dial, polished steel case and warm brown leather strap.",
-    attributes: { ...{ caseMm: 40, waterResistance: "50 m" }, strap: "Brown leather", movement: "Automatic" },
+    name: "Champagne Dial Automatic 40",
+    description: "A 40 mm automatic with a champagne-toned dial, polished steel case and warm brown leather strap.",
+    attributes: { caseMm: 40, strap: "Brown leather", movement: "Automatic", waterResistance: "50 m" },
+  },
+  "saffron-dusk": {
+    name: "Saffron Rose Amber",
+    description: "Saffron and bergamot meet rose and warm spice over a smooth, amber-vanilla base.",
+  },
+  "meridian-steel": {
+    name: "Dark Dial Steel Quartz 40",
+    description: "A 40 mm steel watch with a dark dial, quartz movement and understated everyday proportions.",
+  },
+  "velvet-saffron": {
+    name: "Saffron Suede Amber",
+    description: "Saffron and pink pepper open over rose and suede, settling into a warm amber-tonka base.",
+  },
+  "meridian-automatic": {
+    name: "Forest Green Automatic 40",
+    description: "A 40 mm automatic with a deep forest-green dial, polished steel case and brown leather strap.",
+    attributes: { caseMm: 40, strap: "Brown leather", movement: "Automatic", waterResistance: "50 m" },
   },
 });
 

@@ -51,6 +51,9 @@ export default function HomeProductCard({ product }) {
         >
           {product.name}
         </Link>
+        <p className="home-product-card__description line-clamp-2 min-h-[2.3rem] text-[12px] leading-[1.45] text-muted">
+          {product.description}
+        </p>
         <p className="home-product-card__price text-[14px] font-semibold tabular-nums tracking-tight text-ink">
           {formatPrice(product.price)}
         </p>

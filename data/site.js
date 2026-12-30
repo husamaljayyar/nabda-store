@@ -16,7 +16,7 @@ export const shipping = { freeOver: 250, flat: 12 };
 // EN: Contact details. Leave whatsapp empty until you have a number (digits only with country code, no + or spaces). Empty sends the chat to the contact page.
 export const contact = { email: "hello@nabda.example", whatsapp: "", hours: "Daily, 9am to 9pm" };
 
-export const announcement = "Complimentary shipping on orders over $250 · Autumn / Winter 2026 collection";
+export const announcement = "Complimentary delivery on orders over $250 · Discover the Autumn / Winter 2026 edit";
 
 // AR: القائمة الرئيسية. العنصر الذي فيه menu يفتح قائمة كبيرة تحته (المنتجات المميزة بالـ slug).
 // EN: Main navigation. An item with a menu opens a large panel under it (featured products by slug).
@@ -86,7 +86,7 @@ export const nav = [
 export const hero = {
   label: "Autumn / Winter 2026",
   title: "Worn where the pulse is.",
-  text: "Small-run watches and fragrances, designed for the wrist and the pulse points.",
+  text: "Thoughtfully detailed watches and distinctive fragrances, chosen for the rituals and moments that make a day your own.",
   primary: { label: "Shop watches", params: { kind: "WATCH" } },
   secondary: { label: "Shop fragrances", params: { kind: "PERFUME" } },
   featuredSlug: "monolith-38",
@@ -94,7 +94,7 @@ export const hero = {
     {
       title: "Fragrances",
       eyebrow: "THE FRAGRANCE EDIT",
-      description: "Discover a scent for every kind of day.",
+      description: "From bright citrus to deep woods, find the notes you will want to return to.",
       action: "Explore fragrances",
       note: "Small-batch compositions",
       params: { kind: "PERFUME" },
@@ -104,7 +104,7 @@ export const hero = {
     {
       title: "Gifts under $250",
       eyebrow: "THE GIFT EDIT",
-      description: "Thoughtful finds, beautifully wrapped.",
+      description: "Considered pieces for birthdays, milestones and the moments in between.",
       action: "Browse gifts",
       note: "Everything at or below $250",
       params: { max: 250 },
@@ -125,72 +125,72 @@ export const quickLinks = [
 ];
 
 export const productTabs = {
-  title: "Featured products",
+  title: "Pieces worth a closer look",
   tabs: [
-    { id: "new", label: "New in", params: { sort: "new" }, cta: "Shop newest first", href: { params: { sort: "new" } } },
-    { id: "watches", label: "Watches", params: { kind: "WATCH" }, cta: "Shop all watches", href: { params: { kind: "WATCH" } } },
-    { id: "fragrances", label: "Fragrances", params: { kind: "PERFUME" }, cta: "Shop all fragrances", href: { params: { kind: "PERFUME" } } },
+    { id: "new", label: "Just arrived", params: { sort: "new" }, cta: "Explore the latest", href: { params: { sort: "new" } } },
+    { id: "watches", label: "Timepieces", params: { kind: "WATCH" }, cta: "Explore all watches", href: { params: { kind: "WATCH" } } },
+    { id: "fragrances", label: "Fragrances", params: { kind: "PERFUME" }, cta: "Explore all fragrances", href: { params: { kind: "PERFUME" } } },
   ],
 };
 
 export const giftBanner = {
-  title: "Gifts under $250",
-  text: "Browse everything at or below $250.",
+  title: "A thoughtful gift, beautifully chosen",
+  text: "Explore a considered edit of fragrances and everyday pieces, each priced under $250.",
   cta: { label: "Shop gifts", params: { max: 250 } },
   image: images.sections.giftBanner,
 };
 
 export const lowStock = {
-  title: "Last few pieces",
-  text: "Limited quantities, with five pieces or fewer remaining.",
+  title: "A few pieces remain",
+  text: "A final look at selected designs with limited quantities in the current collection.",
   cta: { label: "See all products", href: "/shop" },
 };
 
 // AR: لوحتان للتصفح بخاصية. الخيارات تُقرأ من المنتجات الموجودة (getFacet).
 // EN: Two panels for browsing by attribute. The options are read from the products that exist (getFacet).
 export const shopBy = [
-  { title: "Find a fragrance by family", text: "Explore woody, floral and fresh scent families to find a fragrance that feels like yours.", kind: "PERFUME", facet: "family", image: images.sections.fragranceFamilies },
-  { title: "Find a watch by movement", text: "Compare automatic and quartz movements, then choose the watch that suits how you wear it.", kind: "WATCH", facet: "movement", image: images.sections.watchMovement },
+  { title: "Find a fragrance by its notes", text: "Start with the families you are drawn to—from bright citrus and soft florals to woods and amber—then discover the compositions behind them.", kind: "PERFUME", facet: "family", image: images.sections.fragranceFamilies },
+  { title: "Choose the movement that suits you", text: "Explore the self-winding character of automatic movements or the straightforward precision of quartz, then find a case and strap to match your routine.", kind: "WATCH", facet: "movement", image: images.sections.watchMovement },
 ];
 
 export const idea = {
-  title: "Worn where the pulse is.",
-  text: "A watch sits on the wrist. A fragrance opens on warm skin. Nabda designs both for the same few places on the body.",
+  title: "Made for the moments you keep.",
+  text: "A watch marks the passing hours; a fragrance gives a moment its own signature. At Nabda, both are chosen to become part of the everyday.",
   points: [
-    { title: "Wrist", text: "Watch cases from 36 to 42 mm, sized to sit flat where the pulse is easiest to feel." },
-    { title: "Neck", text: "Fragrance opens fastest on warm skin, so every composition is built to unfold in stages." },
-    { title: "Behind the ear", text: "A sheltered spot where a single spray is enough, which is why our bottles are small." },
+    { title: "At the wrist", text: "From compact 36 mm profiles to more substantial 42 mm cases, choose the proportions that feel balanced on your wrist." },
+    { title: "At the neck", text: "A light application lets the opening notes develop naturally before the deeper heart and base come through." },
+    { title: "At the pulse points", text: "Apply sparingly to warm pulse points and allow the fragrance to settle; a little can be more than enough." },
   ],
 };
 
 export const atelier = {
-  title: "Small runs, checked by hand.",
+  title: "Considered down to the details.",
   image: images.sections.atelier,
   imageAlt: "Close-up of hands repairing a wristwatch with precision tools",
   points: [
-    { title: "Materials", text: "Stainless steel, vegetable-tanned leather and carefully sourced aromatic oils." },
-    { title: "Making", text: "Watches are assembled and fragrances blended in small batches, then inspected by hand." },
-    { title: "Care", text: "A two-year warranty on every watch, with clear care guidance for each piece." },
+    { title: "Materials", text: "Polished steel, tactile leather and carefully layered fragrance notes give each piece its own character." },
+    { title: "The details", text: "Proportion, finish and balance guide the selection, from the feel of a watch on the wrist to the way a fragrance unfolds." },
+    { title: "Care", text: "Practical guidance for straps, water resistance and fragrance storage helps each piece stay part of your routine." },
   ],
 };
 
 export const trust = [
-  { icon: "truck", title: "Free shipping", text: "On orders over $250" },
-  { icon: "returns", title: "30-day returns", text: "Free and simple" },
-  { icon: "lock", title: "Secure payment", text: "Fully encrypted checkout" },
+  { icon: "truck", title: "Complimentary delivery", text: "On orders over $250" },
+  { icon: "returns", title: "Considered service", text: "Clear delivery and return information" },
+  { icon: "lock", title: "Secure checkout", text: "A straightforward, protected payment flow" },
   { icon: "chat", title: "Concierge", text: "Daily, 9am to 9pm" },
 ];
 
 export const newsletter = {
-  title: "One email a season",
-  text: "New collections first, and nothing else. Unsubscribe whenever you like.",
+  title: "A note from Nabda",
+  text: "First looks at new arrivals, fragrance stories and the details behind our collections. No unnecessary noise.",
   placeholder: "Your email address",
   button: "Subscribe",
   success: "Thank you. We'll be in touch next season.",
 };
 
 export const footer = {
-  about: "Nabda makes watches and fragrances meant to be worn where the pulse is.",
+  about: "A considered edit of watches and fragrances, shaped around everyday rituals and personal style.",
   columns: [
     { title: "Shop", links: [
       { label: "All products", href: "/shop" },

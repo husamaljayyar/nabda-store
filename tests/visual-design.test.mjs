@@ -76,7 +76,6 @@ test("matched fragrance photos use AVIF sources without temporary edge crops", a
     "nabda-oud-sunset",
     "nabda-amber-cedar",
     "nabda-white-musk",
-    "nabda-night-jasmine",
     "nabda-cedar-studio",
     "nabda-citrus-veil",
   ];
@@ -155,11 +154,22 @@ test("homepage catalog adds complete low-stock and collection inventories with N
   assert.match(catalog, /slug: "saffron-dusk".*kind: "PERFUME"/s);
   assert.match(catalog, /slug: "velvet-saffron".*kind: "PERFUME".*stock: 4/s);
   assert.match(catalog, /slug: "meridian-automatic".*kind: "WATCH"/s);
-  assert.match(registry, /"saffron-dusk": "\/images\/products\/nabda-saffron-dusk\.webp"/);
+  assert.ok(registry.includes('"saffron-dusk": "/images/products/Saffron Rose Amber.webp"'));
   assert.match(registry, /"velvet-saffron": "\/images\/products\/nabda-velvet-saffron\.webp"/);
   assert.match(registry, /"horizon-auto": "\/images\/products\/horizon-auto\.webp"/);
   assert.match(registry, /"solstice-field": "\/images\/products\/solstice-field\.webp"/);
+  assert.match(registry, /"monolith-38": "\/images\/products\/monolith-blue-38\.webp"/);
   assert.match(registry, /"meridian-automatic": "\/images\/products\/nabda-meridian-automatic\.avif"/);
+  assert.match(registry, /"night-jasmine": "\/images\/products\/Jasmine & Sandalwood\.webp"/);
+  assert.match(queries, /const PRODUCT_IMAGE_OVERRIDES = Object\.freeze\(\{\s*"night-jasmine": images\.products\["night-jasmine"\]/);
+  const jasminePhoto = await readFile(new URL("../public/images/products/Jasmine & Sandalwood.webp", import.meta.url));
+  assert.ok(jasminePhoto.length > 2500, "Jasmine & Sandalwood must contain the full replacement photo");
+  assert.equal(jasminePhoto.toString("ascii", 0, 4), "RIFF");
+  assert.equal(jasminePhoto.toString("ascii", 8, 12), "WEBP");
+  const saffronPhoto = await readFile(new URL("../public/images/products/Saffron Rose Amber.webp", import.meta.url));
+  assert.ok(saffronPhoto.length > 2500, "Saffron Rose Amber must contain the supplied replacement photo");
+  assert.equal(saffronPhoto.toString("ascii", 0, 4), "RIFF");
+  assert.equal(saffronPhoto.toString("ascii", 8, 12), "WEBP");
   assert.match(migration, /ON CONFLICT \("slug"\) DO NOTHING/);
   assert.match(artwork, /UPDATE "Product"/);
   assert.match(artwork, /nabda-saffron-dusk\.svg/);
@@ -170,7 +180,7 @@ test("homepage catalog adds complete low-stock and collection inventories with N
   assert.match(queries, /"velvet-saffron": images\.products\["velvet-saffron"\]/);
   assert.match(queries, /"horizon-auto": images\.products\["horizon-auto"\]/);
   assert.match(queries, /"solstice-field": images\.products\["solstice-field"\]/);
-  assert.match(brand, /"saffron-dusk": "left-1\/2 top-\[53%\]"/);
+  assert.doesNotMatch(brand, /"saffron-dusk"/, "The supplied photo already includes the Nabda bottle label");
   assert.doesNotMatch(brand, /"velvet-saffron"/);
   assert.match(brand, /NABDA/);
   assert.match(brand, /text-\[10px\]/);
@@ -185,19 +195,25 @@ test("homepage catalog adds complete low-stock and collection inventories with N
   assert.match(refresh, /34077013/);
   assert.doesNotMatch(refresh, /"price"|"stock"|"Order"/);
 
-  // Four consistent watch photographs must be local AVIF assets and selected
-  // in database-backed production as well as demo mode.
+  // Local watch photographs must be selected in database-backed production
+  // as well as demo mode; each asset keeps its native optimized format.
+  assert.match(catalog, /slug: "monolith-38".*name: "Navy Dial Automatic 38".*watch\(38, "Brown leather", "Automatic", "50 m"\)/s);
+  assert.match(queries, /"monolith-38": \{\s*name: "Navy Dial Automatic 38"/);
+  assert.match(queries, /"meridian-automatic": \{\s*name: "Forest Green Automatic 40"/);
+
   const watchPhotos = [
-    ["meridian-automatic", "nabda-meridian-automatic.avif"],
-    ["meridian-steel", "nabda-meridian-steel.avif"],
-    ["tide-chronograph", "tide-chronograph.avif"],
-    ["classic-dial", "classic-dial.avif"],
+    ["monolith-38", "monolith-blue-38.webp", "RIFF", "WEBP"],
+    ["meridian-automatic", "nabda-meridian-automatic.avif", "ftyp", "avif"],
+    ["meridian-steel", "nabda-meridian-steel.avif", "ftyp", "avif"],
+    ["tide-chronograph", "tide-chronograph.avif", "ftyp", "avif"],
+    ["classic-dial", "classic-dial.avif", "ftyp", "avif"],
   ];
-  for (const [slug, filename] of watchPhotos) {
+  for (const [slug, filename, container, format] of watchPhotos) {
     const asset = await readFile(new URL(`../public/images/products/${filename}`, import.meta.url));
     assert.ok(asset.length > 2500, `${filename} must contain a full optimized photo`);
-    assert.equal(asset.toString("ascii", 4, 8), "ftyp", `${filename} must use an AVIF container`);
-    assert.equal(asset.toString("ascii", 8, 12), "avif", `${filename} must be AVIF`);
+    const formatOffset = container === "RIFF" ? 0 : 4;
+    assert.equal(asset.toString("ascii", formatOffset, formatOffset + 4), container, `${filename} must use the expected image container`);
+    assert.equal(asset.toString("ascii", 8, 12), format, `${filename} must use the expected image format`);
     assert.ok(registry.includes(`"${slug}": "/images/products/${filename}"`), `${slug} must use its local photo`);
     assert.ok(queries.includes(`"${slug}": images.products["${slug}"]`), `${slug} must be overridden in every data mode`);
   }
@@ -207,6 +223,56 @@ test("homepage catalog adds complete low-stock and collection inventories with N
 });
 
 
+
+test("homepage copywriting gives every product a realistic description and sharpens the Hero gradient", async () => {
+  const catalog = await read("data/products.js");
+  const queries = await read("server/queries/products.js");
+  const homeCard = await read("components/home/HomeProductCard.jsx");
+  const site = await read("data/site.js");
+  const home = await read("app/(store)/page.jsx");
+  const css = await read("app/globals.css");
+
+  assert.equal([...catalog.matchAll(/description: "/g)].length, 16);
+  assert.ok(catalog.includes('name: "Navy Dial Automatic 38"'));
+  const expectedProductNames = {
+  "oud-sunset": "Bergamot Rose Oud",
+  "amber-cedar": "Cedar Amber Vanilla",
+  "white-musk": "White Musk & Lily",
+  "night-jasmine": "Jasmine & Sandalwood",
+  "cedar-studio": "Cardamom Cedar Vetiver",
+  "citrus-veil": "Bergamot Neroli Musk",
+  "monolith-38": "Navy Dial Automatic 38",
+  "solstice-field": "Light Dial Field Quartz 40",
+  "horizon-auto": "Steel Bracelet Automatic 41",
+  "classic-dial": "White Dial Leather Quartz 36",
+  "tide-chronograph": "Steel Chronograph 42",
+  "heritage-automatic": "Champagne Dial Automatic 40",
+  "saffron-dusk": "Saffron Rose Amber",
+  "meridian-steel": "Dark Dial Steel Quartz 40",
+  "velvet-saffron": "Saffron Suede Amber",
+  "meridian-automatic": "Forest Green Automatic 40"
+};
+  for (const [slug, name] of Object.entries(expectedProductNames)) {
+    assert.ok(catalog.includes('slug: "' + slug + '"') && catalog.includes('name: "' + name + '"'), slug + " should have its realistic demo name");
+    assert.ok(queries.includes('"' + slug + '": {\n    name: "' + name + '",'), slug + " should use the same name in database-backed pages");
+  }
+  assert.ok(catalog.includes("A 38 mm automatic with a deep navy dial, polished stainless-steel case and warm brown leather strap."));
+  assert.match(homeCard, /home-product-card__description line-clamp-2/);
+  assert.ok(homeCard.includes("{product.description}"));
+  for (const slug of ["oud-sunset", "amber-cedar", "white-musk", "night-jasmine", "cedar-studio", "citrus-veil", "monolith-38", "solstice-field", "horizon-auto", "classic-dial", "tide-chronograph", "heritage-automatic", "saffron-dusk", "meridian-steel", "velvet-saffron", "meridian-automatic"]) {
+    assert.ok(queries.includes('"' + slug + '": {'), slug + " should have DB-backed editorial copy");
+  }
+  assert.match(site, /A note from Nabda/);
+  assert.match(site, /Complimentary delivery on orders over/);
+  assert.match(home, /A fragrance for your own kind of day/);
+  const heroPanelStyles = css.match(/\.hero-watch-panel\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
+  const watchFrameStyles = css.match(/\.hero-watch-frame\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
+  assert.match(heroPanelStyles, /ellipse 46% 68% at 88% 8%/);
+  assert.match(heroPanelStyles, /rgb\(155 110 43 \/ 0\.44\)/);
+  assert.match(heroPanelStyles, /linear-gradient\(90deg, #050605 0%, #080806 38%/);
+  assert.match(watchFrameStyles, /background:\s*transparent/);
+  assert.doesNotMatch(watchFrameStyles, /radial-gradient|linear-gradient/);
+});
 
 test("continuous homepage surfaces avoid full-width decorative section dividers", async () => {
   const css = await read("app/globals.css");
@@ -231,6 +297,8 @@ test("responsive storefront polish preserves full catalogue and improves mobile 
   const css = await read("app/globals.css");
 
   assert.doesNotMatch(home, /GiftBanner/);
+  assert.match(hero, /hero-watch-panel/);
+  assert.match(css, /linear-gradient\(90deg, #050605 0%, #080806 38%/);
   assert.ok(home.includes("const fragranceProducts = allProducts.filter"));
   assert.ok(home.includes("const watchProducts = allProducts.filter"));
   assert.ok(hero.includes("mobileWatchFrame"));
