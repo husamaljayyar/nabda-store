@@ -159,7 +159,7 @@ test("homepage catalog adds complete low-stock and collection inventories with N
   assert.match(registry, /"velvet-saffron": "\/images\/products\/nabda-velvet-saffron\.webp"/);
   assert.match(registry, /"horizon-auto": "\/images\/products\/horizon-auto\.webp"/);
   assert.match(registry, /"solstice-field": "\/images\/products\/solstice-field\.webp"/);
-  assert.match(registry, /"meridian-automatic": "\/images\/products\/nabda-meridian-automatic\.avif"/);
+  assert.match(registry, /"meridian-automatic": "\/images\/products\/meridian-blue-automatic\.webp"/);
   assert.match(migration, /ON CONFLICT \("slug"\) DO NOTHING/);
   assert.match(artwork, /UPDATE "Product"/);
   assert.match(artwork, /nabda-saffron-dusk\.svg/);
