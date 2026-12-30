@@ -1,8 +1,8 @@
 // AR: مصدر مركزي لكل الصور. الصور المحلية تستخدم WebP أو AVIF داخل public/images؛
 //     الصور المختارة من Pexels تبقى مؤقتاً على images.pexels.com (مضيف مسموح به في next.config.mjs).
-//     لا نغيّر صور/حركة Hero المتحركة هنا؛ ملفات SVG الحركية موجودة في public/animations.
+//     صورة Hero الشفافة وطبقة عقاربها موجودتان في components/home/HeroWatch.jsx.
 // EN: Central image registry. Local assets use WebP or AVIF; selected Pexels assets remain remote
-//     on the allowlisted images.pexels.com host until downloaded locally. Animated Hero SVGs are separate.
+//     on the allowlisted images.pexels.com host until downloaded locally. The Hero watch is a transparent local photo.
 export const images = {
   products: {
     "oud-sunset": "/images/products/nabda-oud-sunset.avif",
@@ -11,7 +11,7 @@ export const images = {
     "night-jasmine": "/images/products/nabda-night-jasmine.avif",
     "cedar-studio": "/images/products/nabda-cedar-studio.avif",
     "citrus-veil": "/images/products/nabda-citrus-veil.avif",
-    "monolith-38": "/animations/hero-watch.svg",
+    "monolith-38": "/images/products/monolith-38.webp",
     "solstice-field": "/images/products/solstice-field.webp",
     "horizon-auto": "/images/products/horizon-auto.webp",
     "classic-dial": "/images/products/classic-dial.avif",

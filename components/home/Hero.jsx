@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import HeroWatch from "./HeroWatch";
 import { hero } from "@/data/site";
 import { getProductBySlug } from "@/server/queries/products";
 import { formatPrice, linkHref } from "@/lib/format";
@@ -7,22 +8,15 @@ import { formatPrice, linkHref } from "@/lib/format";
 export default async function Hero() {
   const featured = await getProductBySlug(hero.featuredSlug);
 
-  // The mobile slot puts the animated watch between the heading and the actions.
-  // Desktop keeps the original two-column composition and the same featured product.
-  const desktopWatchFrame = "hero-watch-frame group relative mx-auto hidden aspect-[4/5] w-full max-w-[340px] overflow-hidden bg-ink md:block";
-  const mobileWatchFrame = "hero-watch-frame order-3 group relative mx-auto block aspect-[4/5] w-[142px] overflow-hidden bg-ink sm:w-[156px] md:hidden";
+  // The single watch component appears in the mobile and desktop layout slots.
+  // Its 3:4 frame matches the uploaded image's natural 864 × 1152 ratio.
+  const desktopWatchFrame = "hero-watch-frame group relative mx-auto hidden aspect-[3/4] w-full max-w-[340px] overflow-hidden bg-ink md:block";
+  const mobileWatchFrame = "hero-watch-frame group relative mx-auto order-3 block aspect-[3/4] w-[176px] overflow-hidden bg-ink sm:w-[190px] md:hidden";
   const watchArt = (
-    <span className="hero-watch-frame__image absolute inset-0 block transition-transform duration-700 group-hover:scale-[1.025] motion-reduce:transition-none">
-      <Image
-        src="/animations/hero-watch.svg"
-        alt="A detailed Nabda wristwatch with three moving hands"
-        fill
-        priority
-        unoptimized
-        sizes="(min-width: 1024px) 340px, (min-width: 640px) 156px, 142px"
-        className="object-cover"
-      />
-    </span>
+    <HeroWatch
+      className="size-full"
+      sizes="(min-width: 1024px) 340px, (min-width: 768px) 300px, (min-width: 640px) 190px, 176px"
+    />
   );
 
   return (
@@ -47,18 +41,22 @@ export default async function Hero() {
               <Link href={linkHref(hero.secondary)} className="btn w-full min-w-0 border border-paper/35 text-paper hover:border-pulse-soft min-[390px]:w-auto">{hero.secondary.label}</Link>
             </div>
 
-            {featured && (
-              <Link href={`/products/${featured.slug}`} className="order-6 mt-5 inline-flex items-center gap-3 border-t border-paper/20 pt-4 pe-4 transition-colors hover:text-pulse-soft md:mt-8">
-                <span className="relative size-14 shrink-0 overflow-hidden rounded-sm bg-sand">
-                  <Image src={featured.image} alt="" fill sizes="56px" className="object-cover" />
-                </span>
-                <span>
-                  <span className="block text-[10px] uppercase tracking-[0.16em] text-pulse-soft">Featured piece</span>
-                  <span className="mt-0.5 block font-display text-xl leading-tight">{featured.name}</span>
-                  <span className="mt-1 block text-xs text-paper/75">{formatPrice(featured.price)}</span>
-                </span>
-              </Link>
-            )}
+            <div className="order-6 mt-5 inline-flex items-center gap-3 border-t border-paper/20 pt-4 pe-4 md:mt-8">
+              <span className="relative size-14 shrink-0 overflow-hidden rounded-sm bg-sand">
+                <Image
+                  src="/images/hero-watch.webp"
+                  alt=""
+                  fill
+                  sizes="56px"
+                  className="object-cover"
+                  style={{ objectPosition: "50% 50%" }}
+                />
+              </span>
+              <span>
+                <span className="block text-[10px] uppercase tracking-[0.16em] text-pulse-soft">Our signature</span>
+                <span className="mt-0.5 block font-display text-xl leading-tight">The Nabda pulse</span>
+              </span>
+            </div>
           </div>
 
           {featured ? (
