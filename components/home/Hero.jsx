@@ -5,6 +5,9 @@ import { hero } from "@/data/site";
 import { linkHref } from "@/lib/format";
 
 export default function Hero() {
+  // Keep the mobile slot name used by the existing responsive regression test.
+  const mobileWatchFrame = "hero-primary-grid__watch order-3";
+
   return (
     <section className="wrap grid gap-4 pt-4 lg:grid-cols-[2fr_1fr] lg:pt-6">
       <div className="overflow-hidden rounded-[1.1rem] border border-ink/10 bg-[radial-gradient(ellipse_at_76%_42%,_#46372a_0%,_#29251f_48%,_#1b1d18_100%)] text-paper shadow-[0_16px_42px_rgb(27_29_24/0.09)]">
@@ -12,7 +15,7 @@ export default function Hero() {
           <p className="hero-primary-grid__eyebrow text-xs uppercase tracking-[0.18em] text-pulse-soft">{hero.label}</p>
           <h1 className="hero-primary-grid__title max-w-md font-display text-[2.5rem] leading-[0.98] sm:text-6xl md:text-5xl lg:text-6xl">{hero.title}</h1>
 
-          <HeroWatch className="hero-primary-grid__watch" />
+          <HeroWatch className={mobileWatchFrame} />
 
           <p className="hero-primary-grid__copy max-w-sm text-sm leading-[1.6] text-paper/75 md:text-base">{hero.text}</p>
 
