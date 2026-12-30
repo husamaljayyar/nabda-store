@@ -148,11 +148,38 @@ body {
   &:disabled { cursor: not-allowed; opacity: 0.55; }
 }
 
-/* AR: قوس شبه دائري أعلى ساعة Hero فقط، مع تلاشي كامل أسفل الرسم ليمتزج مع البطاقة.
-   EN: A near-circular top arch on the Hero watch, fading fully into the card at the bottom. */
+/* AR: قوس Hero بخلفية ذهبية دافئة تتدرج إلى الأسود، مع إبقاء شكل الساعة مقصوصاً بقوس ناعم.
+   EN: Warm gold fading into black behind the Hero watch, contained by the soft arched frame. */
 .hero-watch-frame {
   border-radius: 50% 50% 0 0 / 39% 39% 0 0;
-  background: var(--color-ink);
+  background:
+    radial-gradient(ellipse 72% 48% at 52% 36%, #806342 0%, #5a442e 34%, #33281e 68%, #191a16 100%),
+    linear-gradient(155deg, #3d3022 0%, #171915 82%);
+}
+
+/* The clock hands follow real clock ratios: 12 hours, 60 minutes and 60 seconds. */
+@keyframes hero-watch-hand-turn {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.hero-watch-hour-rotation,
+.hero-watch-minute-rotation,
+.hero-watch-second-rotation {
+  transform-box: view-box;
+  transform-origin: 432px 578px;
+  animation-name: hero-watch-hand-turn;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.hero-watch-hour-rotation { animation-duration: 43200s; }
+.hero-watch-minute-rotation { animation-duration: 3600s; }
+.hero-watch-second-rotation { animation-duration: 60s; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-watch-hour-rotation,
+  .hero-watch-minute-rotation,
+  .hero-watch-second-rotation {
+    animation: none !important;
+  }
 }
 .hero-watch-frame__image {
   -webkit-mask-image: linear-gradient(
