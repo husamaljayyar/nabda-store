@@ -257,6 +257,10 @@ test("homepage copywriting gives every product a realistic description and sharp
     assert.ok(queries.includes('"' + slug + '": {\n    name: "' + name + '",'), slug + " should use the same name in database-backed pages");
   }
   assert.ok(catalog.includes("A 38 mm automatic with a deep navy dial, polished stainless-steel case and warm brown leather strap."));
+  assert.ok(catalog.includes("A restrained 36 mm watch pairing a clear white dial and slim markers with a warm brown leather strap."));
+  assert.ok(queries.includes('description: "A restrained 36 mm watch pairing a clear white dial and slim markers with a warm brown leather strap."'));
+  assert.match(queries, /"classic-dial": \\{[\\s\\S]*?attributes: \\{ caseMm: 36, strap: "Brown leather"/);
+  assert.match(catalog, /slug: "classic-dial"[\\s\\S]*?watch\\(36, "Brown leather", "Quartz", "30 m"\\)/);
   assert.match(homeCard, /home-product-card__description line-clamp-2/);
   assert.ok(homeCard.includes("{product.description}"));
   for (const slug of ["oud-sunset", "amber-cedar", "white-musk", "night-jasmine", "cedar-studio", "citrus-veil", "monolith-38", "solstice-field", "horizon-auto", "classic-dial", "tide-chronograph", "heritage-automatic", "saffron-dusk", "meridian-steel", "velvet-saffron", "meridian-automatic"]) {
@@ -333,6 +337,9 @@ test("responsive storefront polish aligns hero promo tiles and restores independ
   assert.ok(hero.includes('{t.action}'));
   assert.ok(hero.includes('group-hover:scale-[1.035]'));
   assert.doesNotMatch(site, /precomposed: true/);
+  assert.match(hero, /max-w-\\[15rem\\] line-clamp-2/);
+  assert.ok(site.includes('description: "Bright citrus and deep woods, with notes to revisit."'));
+  assert.ok(site.includes('description: "Thoughtful pieces for birthdays, milestones and more."'));
 
   for (const filename of ["hero-fragrances-tile.webp", "hero-gifts-tile.webp"]) {
     const asset = await readFile(new URL(`../public/images/${filename}`, import.meta.url));
