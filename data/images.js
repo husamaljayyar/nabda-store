@@ -39,7 +39,7 @@ export const images = {
     // Use the new, matched Amber & Cedar source in the fragrance journal thumbnail.
     journalFragrance: "/images/products/nabda-amber-cedar.avif",
     // The supplied archive has portrait fragrance photos, not a watch-and-fragrance pairing image.
-    nabdaPairing: "/images/sections/nabda-pairing.webp",
+    nabdaPairing: "/images/sections/nabda-pairing-final.webp",
   },
   // Reused on the About page because it tells the same workshop story.
   about: "/images/atelier.webp",
