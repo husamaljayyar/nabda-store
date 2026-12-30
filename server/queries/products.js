@@ -92,7 +92,8 @@ const PRODUCT_CONTENT_OVERRIDES = Object.freeze({
   },
   "classic-dial": {
     name: "White Dial Leather Quartz 36",
-    description: "A restrained 36 mm watch pairing a clear white dial and slim markers with a black leather strap.",
+    description: "A restrained 36 mm watch pairing a clear white dial and slim markers with a warm brown leather strap.",
+    attributes: { caseMm: 36, strap: "Brown leather", movement: "Quartz", waterResistance: "30 m" },
   },
   "tide-chronograph": {
     name: "Steel Chronograph 42",
