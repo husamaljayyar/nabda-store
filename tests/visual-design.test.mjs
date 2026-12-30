@@ -185,19 +185,20 @@ test("homepage catalog adds complete low-stock and collection inventories with N
   assert.match(refresh, /34077013/);
   assert.doesNotMatch(refresh, /"price"|"stock"|"Order"/);
 
-  // Four consistent watch photographs must be local AVIF assets and selected
-  // in database-backed production as well as demo mode.
+  // Local watch photographs must be selected in database-backed production
+  // as well as demo mode; each asset keeps its native optimized format.
   const watchPhotos = [
-    ["meridian-automatic", "nabda-meridian-automatic.avif"],
-    ["meridian-steel", "nabda-meridian-steel.avif"],
-    ["tide-chronograph", "tide-chronograph.avif"],
-    ["classic-dial", "classic-dial.avif"],
+    ["meridian-automatic", "meridian-blue-automatic.webp", "RIFF", "WEBP"],
+    ["meridian-steel", "nabda-meridian-steel.avif", "ftyp", "avif"],
+    ["tide-chronograph", "tide-chronograph.avif", "ftyp", "avif"],
+    ["classic-dial", "classic-dial.avif", "ftyp", "avif"],
   ];
-  for (const [slug, filename] of watchPhotos) {
+  for (const [slug, filename, container, format] of watchPhotos) {
     const asset = await readFile(new URL(`../public/images/products/${filename}`, import.meta.url));
     assert.ok(asset.length > 2500, `${filename} must contain a full optimized photo`);
-    assert.equal(asset.toString("ascii", 4, 8), "ftyp", `${filename} must use an AVIF container`);
-    assert.equal(asset.toString("ascii", 8, 12), "avif", `${filename} must be AVIF`);
+    const formatOffset = container === "RIFF" ? 0 : 4;
+    assert.equal(asset.toString("ascii", formatOffset, formatOffset + 4), container, `${filename} must use the expected image container`);
+    assert.equal(asset.toString("ascii", 8, 12), format, `${filename} must use the expected image format`);
     assert.ok(registry.includes(`"${slug}": "/images/products/${filename}"`), `${slug} must use its local photo`);
     assert.ok(queries.includes(`"${slug}": images.products["${slug}"]`), `${slug} must be overridden in every data mode`);
   }
