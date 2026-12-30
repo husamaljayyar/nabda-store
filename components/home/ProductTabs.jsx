@@ -32,7 +32,7 @@ export default function ProductTabs({ title, tabs }) {
           <p className="home-section-eyebrow mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-pulse">
             THE NABDA EDIT
           </p>
-          <h2 className="home-section-title font-display text-3xl tracking-tight md:text-[2.8rem]">
+          <h2 className="home-section-title font-display text-3xl font-normal leading-tight tracking-tight sm:text-4xl md:text-[2.8rem]">
             {title}
           </h2>
         </div>
