@@ -36,7 +36,8 @@ function useVisitorLocalTime() {
 }
 
 function taperedHandPath(length, baseWidth, tipWidth, tailLength) {
-  const { x, y } = { x: DIAL_CENTER_X, y: DIAL_CENTER_Y };
+  const x = DIAL_CENTER_X;
+  const y = DIAL_CENTER_Y;
   const shoulderY = y - length * 0.78;
   const tipY = y - length;
 
@@ -65,10 +66,11 @@ export default function HeroWatch({ className = "size-full", sizes = "340px" }) 
       <Image
         src="/images/hero-watch.webp"
         alt="Nabda wristwatch with a cream dial, rose-gold case and brown leather strap."
-        fill
+        width={IMAGE_WIDTH}
+        height={IMAGE_HEIGHT}
         priority
         sizes={sizes}
-        className="object-contain"
+        className="absolute inset-0 h-full w-full object-contain"
       />
 
       <svg
