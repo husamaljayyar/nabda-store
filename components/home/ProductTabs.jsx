@@ -30,7 +30,7 @@ export default function ProductTabs({ title, tabs }) {
       <div className="home-section-heading flex flex-col gap-5 border-b border-line/80 pb-5 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="home-section-eyebrow mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-pulse">
-            Considered essentials
+            THE NABDA EDIT
           </p>
           <h2 className="home-section-title font-display text-3xl tracking-tight md:text-[2.8rem]">
             {title}
@@ -104,7 +104,7 @@ export default function ProductTabs({ title, tabs }) {
           ))
         ) : (
           <p className="col-span-full py-10 text-center text-sm text-muted">
-            No products are available in this collection yet.
+            A new selection is being prepared. Please check back soon.
           </p>
         )}
       </div>

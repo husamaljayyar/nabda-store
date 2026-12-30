@@ -215,6 +215,29 @@ test("homepage catalog adds complete low-stock and collection inventories with N
 
 
 
+test("homepage copywriting gives every product a realistic description and sharpens the Hero gradient", async () => {
+  const catalog = await read("data/products.js");
+  const queries = await read("server/queries/products.js");
+  const homeCard = await read("components/home/HomeProductCard.jsx");
+  const site = await read("data/site.js");
+  const home = await read("app/(store)/page.jsx");
+  const css = await read("app/globals.css");
+
+  assert.equal([...catalog.matchAll(/description: "/g)].length, 16);
+  assert.ok(catalog.includes('name: "Monolith Blue 38"'));
+  assert.ok(catalog.includes("A 38 mm automatic with a deep navy dial, polished stainless-steel case and warm brown leather strap."));
+  assert.match(homeCard, /home-product-card__description line-clamp-2/);
+  assert.ok(homeCard.includes("{product.description}"));
+  for (const slug of ["oud-sunset", "amber-cedar", "white-musk", "night-jasmine", "cedar-studio", "citrus-veil", "monolith-38", "solstice-field", "horizon-auto", "classic-dial", "tide-chronograph", "heritage-automatic", "saffron-dusk", "meridian-steel", "velvet-saffron", "meridian-automatic"]) {
+    assert.ok(queries.includes('"' + slug + '": {'), slug + " should have DB-backed editorial copy");
+  }
+  assert.match(site, /A note from Nabda/);
+  assert.match(site, /Complimentary delivery on orders over/);
+  assert.match(home, /A fragrance for your own kind of day/);
+  assert.match(css, /rgb\(191 151 88 \/ 0\.32\)/);
+  assert.match(css, /linear-gradient\(90deg, #050605 0%, #090a08 38%/);
+});
+
 test("continuous homepage surfaces avoid full-width decorative section dividers", async () => {
   const css = await read("app/globals.css");
   assert.doesNotMatch(css, /\.home-featured-band\s*\{[^}]*?(?:background|border-block):/s);
@@ -239,7 +262,7 @@ test("responsive storefront polish preserves full catalogue and improves mobile 
 
   assert.doesNotMatch(home, /GiftBanner/);
   assert.match(hero, /hero-watch-panel/);
-  assert.match(css, /linear-gradient\(90deg, #090a08 0%, #11120f 32%/);
+  assert.match(css, /linear-gradient\(90deg, #050605 0%, #090a08 38%/);
   assert.ok(home.includes("const fragranceProducts = allProducts.filter"));
   assert.ok(home.includes("const watchProducts = allProducts.filter"));
   assert.ok(hero.includes("mobileWatchFrame"));

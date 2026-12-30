@@ -52,19 +52,58 @@ const DEMO_IMAGE_OVERRIDES = Object.freeze({
 });
 
 const PRODUCT_CONTENT_OVERRIDES = Object.freeze({
+  "oud-sunset": {
+    description: "Bright bergamot opens into a soft rose heart, settling into a warm trail of oud and amber.",
+  },
+  "amber-cedar": {
+    description: "Dry cedar and a spark of pink pepper are softened by amber and a gentle touch of vanilla.",
+  },
+  "white-musk": {
+    description: "Fresh lemon and delicate lily lead to a clean white-musk finish made for close, everyday wear.",
+  },
+  "night-jasmine": {
+    description: "A luminous neroli opening gives way to rich jasmine, grounded by smooth sandalwood.",
+  },
+  "cedar-studio": {
+    description: "Cardamom brings lift to a textured cedar heart, while vetiver and soft amber add depth.",
+  },
+  "citrus-veil": {
+    description: "Bergamot and lemon bring a crisp first impression before neroli settles into sheer white musk.",
+  },
   "monolith-38": {
     name: "Monolith Blue 38",
-    description: "A refined 38 mm automatic watch with a deep navy-blue dial, polished stainless-steel case and a warm brown leather strap.",
+    description: "A 38 mm automatic with a deep navy dial, polished stainless-steel case and warm brown leather strap.",
     attributes: { caseMm: 38, strap: "Brown leather", movement: "Automatic", waterResistance: "50 m" },
   },
+  "solstice-field": {
+    description: "A clean 40 mm field-inspired watch with a light dial, brown leather strap and 100 m water resistance.",
+  },
+  "horizon-auto": {
+    description: "A 41 mm automatic with a steel bracelet and a balanced profile designed for everyday wear.",
+  },
+  "classic-dial": {
+    description: "A restrained 36 mm watch pairing a clear white dial and slim markers with a black leather strap.",
+  },
+  "tide-chronograph": {
+    description: "A 42 mm quartz chronograph with high-contrast sub-dials and a brushed steel bracelet.",
+  },
   "heritage-automatic": {
-    description: "A round automatic timepiece with a champagne-toned dial, polished steel case and warm brown leather strap.",
-    attributes: { ...{ caseMm: 40, waterResistance: "50 m" }, strap: "Brown leather", movement: "Automatic" },
+    description: "A 40 mm automatic with a champagne-toned dial, polished steel case and warm brown leather strap.",
+    attributes: { caseMm: 40, strap: "Brown leather", movement: "Automatic", waterResistance: "50 m" },
+  },
+  "saffron-dusk": {
+    description: "Saffron and bergamot meet rose and warm spice over a smooth, amber-vanilla base.",
+  },
+  "meridian-steel": {
+    description: "A 40 mm steel watch with a dark dial, quartz movement and understated everyday proportions.",
+  },
+  "velvet-saffron": {
+    description: "Saffron and pink pepper open over rose and suede, settling into a warm amber-tonka base.",
   },
   "meridian-automatic": {
     name: "Meridian Automatic",
-    description: "A refined automatic timepiece with a deep forest dial, polished steel case and leather strap.",
-    attributes: { ...{ caseMm: 40, waterResistance: "50 m" }, strap: "Brown leather", movement: "Automatic" },
+    description: "A 40 mm automatic with a deep forest-green dial, polished steel case and brown leather strap.",
+    attributes: { caseMm: 40, strap: "Brown leather", movement: "Automatic", waterResistance: "50 m" },
   },
 });
 

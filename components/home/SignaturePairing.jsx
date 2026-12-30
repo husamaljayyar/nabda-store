@@ -27,9 +27,9 @@ export default function SignaturePairing() {
           </h2>
 
           <p className="mt-6 max-w-[28rem] text-[14px] leading-[1.85] text-paper/75 sm:text-[15px]">
-            A timepiece marks the moment. A fragrance makes it memorable.
-            Explore the two sides of an everyday signature, chosen separately
-            and made to feel entirely your own.
+            A timepiece gives the day its rhythm. A fragrance gives it a lasting impression.
+            Explore two distinct expressions of personal style, selected separately
+            and brought together in a signature that feels unmistakably yours.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">

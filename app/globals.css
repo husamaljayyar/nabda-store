@@ -154,12 +154,13 @@ body {
 .hero-watch-frame {
   background:
     radial-gradient(
-      ellipse 62% 76% at 78% 40%,
-      rgb(184 156 104 / 0.14) 0%,
-      rgb(184 156 104 / 0.055) 36%,
-      transparent 72%
+      ellipse 44% 65% at 78% 42%,
+      rgb(191 151 88 / 0.32) 0%,
+      rgb(175 132 70 / 0.18) 34%,
+      rgb(117 83 39 / 0.07) 58%,
+      transparent 74%
     ),
-    linear-gradient(90deg, #090a08 0%, #11120f 32%, #1a1811 66%, #242014 100%);
+    linear-gradient(90deg, #050605 0%, #090a08 38%, #17140d 58%, #342715 82%, #46351e 100%);
 }
 .hero-watch-frame {
   border-radius: 50% 50% 0 0 / 39% 39% 0 0;
