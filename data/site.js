@@ -89,7 +89,6 @@ export const hero = {
   text: "Small-run watches and fragrances, designed for the wrist and the pulse points.",
   primary: { label: "Shop watches", params: { kind: "WATCH" } },
   secondary: { label: "Shop fragrances", params: { kind: "PERFUME" } },
-  featuredSlug: "monolith-38",
   tiles: [
     {
       title: "Fragrances",

@@ -1,73 +1,42 @@
 import Image from "next/image";
 import Link from "next/link";
+import HeroWatch from "@/components/home/HeroWatch";
 import { hero } from "@/data/site";
-import { getProductBySlug } from "@/server/queries/products";
-import { formatPrice, linkHref } from "@/lib/format";
+import { linkHref } from "@/lib/format";
 
-export default async function Hero() {
-  const featured = await getProductBySlug(hero.featuredSlug);
-
-  // The mobile slot puts the animated watch between the heading and the actions.
-  // Desktop keeps the original two-column composition and the same featured product.
-  const desktopWatchFrame = "hero-watch-frame group relative mx-auto hidden aspect-[4/5] w-full max-w-[340px] overflow-hidden bg-ink md:block";
-  const mobileWatchFrame = "hero-watch-frame order-3 group relative mx-auto block aspect-[4/5] w-[142px] overflow-hidden bg-ink sm:w-[156px] md:hidden";
-  const watchArt = (
-    <span className="hero-watch-frame__image absolute inset-0 block transition-transform duration-700 group-hover:scale-[1.025] motion-reduce:transition-none">
-      <Image
-        src="/animations/hero-watch.svg"
-        alt="A detailed Nabda wristwatch with three moving hands"
-        fill
-        priority
-        unoptimized
-        sizes="(min-width: 1024px) 340px, (min-width: 640px) 156px, 142px"
-        className="object-cover"
-      />
-    </span>
-  );
-
+export default function Hero() {
   return (
     <section className="wrap grid gap-4 pt-4 lg:grid-cols-[2fr_1fr] lg:pt-6">
       <div className="overflow-hidden rounded-[1.1rem] border border-ink/10 bg-[radial-gradient(ellipse_at_76%_42%,_#46372a_0%,_#29251f_48%,_#1b1d18_100%)] text-paper shadow-[0_16px_42px_rgb(27_29_24/0.09)]">
-        <div className="grid h-full items-center gap-4 p-5 sm:p-8 md:grid-cols-[1.05fr_0.95fr] md:gap-8 md:p-10">
-          <div className="contents md:block">
-            <p className="order-1 text-xs uppercase tracking-[0.18em] text-pulse-soft">{hero.label}</p>
-            <h1 className="order-2 mt-3 max-w-md font-display text-[2.5rem] leading-[0.98] sm:text-6xl md:mt-4 md:text-5xl lg:text-6xl">{hero.title}</h1>
+        <div className="hero-primary-grid h-full items-center gap-4 p-5 sm:p-8 md:gap-8 md:p-10">
+          <p className="hero-primary-grid__eyebrow text-xs uppercase tracking-[0.18em] text-pulse-soft">{hero.label}</p>
+          <h1 className="hero-primary-grid__title max-w-md font-display text-[2.5rem] leading-[0.98] sm:text-6xl md:text-5xl lg:text-6xl">{hero.title}</h1>
 
-            {featured ? (
-              <Link href={`/products/${featured.slug}`} aria-label={`${featured.name}, ${formatPrice(featured.price)}`} className={mobileWatchFrame}>
-                {watchArt}
-              </Link>
-            ) : (
-              <div className={mobileWatchFrame}>{watchArt}</div>
-            )}
+          <HeroWatch className="hero-primary-grid__watch" />
 
-            <p className="order-4 mt-3 max-w-sm text-sm leading-[1.6] text-paper/75 md:mt-5 md:text-base">{hero.text}</p>
-            <div className="order-5 mt-5 flex flex-col gap-2.5 min-[390px]:flex-row md:mt-7 md:gap-3">
-              <Link href={linkHref(hero.primary)} className="btn btn-pulse w-full min-w-0 min-[390px]:w-auto">{hero.primary.label}</Link>
-              <Link href={linkHref(hero.secondary)} className="btn w-full min-w-0 border border-paper/35 text-paper hover:border-pulse-soft min-[390px]:w-auto">{hero.secondary.label}</Link>
-            </div>
+          <p className="hero-primary-grid__copy max-w-sm text-sm leading-[1.6] text-paper/75 md:text-base">{hero.text}</p>
 
-            {featured && (
-              <Link href={`/products/${featured.slug}`} className="order-6 mt-5 inline-flex items-center gap-3 border-t border-paper/20 pt-4 pe-4 transition-colors hover:text-pulse-soft md:mt-8">
-                <span className="relative size-14 shrink-0 overflow-hidden rounded-sm bg-sand">
-                  <Image src={featured.image} alt="" fill sizes="56px" className="object-cover" />
-                </span>
-                <span>
-                  <span className="block text-[10px] uppercase tracking-[0.16em] text-pulse-soft">Featured piece</span>
-                  <span className="mt-0.5 block font-display text-xl leading-tight">{featured.name}</span>
-                  <span className="mt-1 block text-xs text-paper/75">{formatPrice(featured.price)}</span>
-                </span>
-              </Link>
-            )}
+          <div className="hero-primary-grid__actions flex flex-col gap-2.5 min-[390px]:flex-row md:gap-3">
+            <Link href={linkHref(hero.primary)} className="btn btn-pulse w-full min-w-0 min-[390px]:w-auto">{hero.primary.label}</Link>
+            <Link href={linkHref(hero.secondary)} className="btn w-full min-w-0 border border-paper/35 text-paper hover:border-pulse-soft min-[390px]:w-auto">{hero.secondary.label}</Link>
           </div>
 
-          {featured ? (
-            <Link href={`/products/${featured.slug}`} aria-label={`${featured.name}, ${formatPrice(featured.price)}`} className={desktopWatchFrame}>
-              {watchArt}
-            </Link>
-          ) : (
-            <div className={desktopWatchFrame}>{watchArt}</div>
-          )}
+          <div className="hero-primary-grid__signature flex items-center gap-3 border-t border-paper/20 pt-4 pe-4">
+            <span className="relative size-14 shrink-0 overflow-hidden rounded-sm bg-sand">
+              <Image
+                src="/images/hero-watch.webp"
+                alt=""
+                fill
+                sizes="56px"
+                style={{ objectPosition: "50% 50%" }}
+                className="object-cover"
+              />
+            </span>
+            <span>
+              <span className="block text-[10px] uppercase tracking-[0.16em] text-pulse-soft">Our signature</span>
+              <span className="mt-0.5 block font-display text-xl leading-tight">The Nabda pulse</span>
+            </span>
+          </div>
         </div>
       </div>
 
@@ -76,7 +45,7 @@ export default async function Hero() {
           <Link
             key={t.title}
             href={linkHref(t)}
-            aria-label={`${t.title}. ${t.description}. ${t.action}`}
+            aria-label={t.title + ". " + t.description + ". " + t.action}
             className="group relative isolate flex min-h-56 overflow-hidden rounded-[1.1rem] border border-line/70 bg-ink text-paper shadow-[0_12px_32px_rgb(27_29_24/0.09)] lg:min-h-0"
           >
             <span className="absolute inset-0">

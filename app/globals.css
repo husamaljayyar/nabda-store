@@ -148,31 +148,80 @@ body {
   &:disabled { cursor: not-allowed; opacity: 0.55; }
 }
 
-/* AR: قوس شبه دائري أعلى ساعة Hero فقط، مع تلاشي كامل أسفل الرسم ليمتزج مع البطاقة.
-   EN: A near-circular top arch on the Hero watch, fading fully into the card at the bottom. */
+/* Hero watch: keep the soft arch and fade while sizing the uploaded transparent WebP at its natural ratio. */
+.hero-primary-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "eyebrow"
+    "title"
+    "watch"
+    "copy"
+    "actions"
+    "signature";
+}
+.hero-primary-grid__eyebrow { grid-area: eyebrow; }
+.hero-primary-grid__title { grid-area: title; }
+.hero-primary-grid__watch {
+  grid-area: watch;
+  width: min(100%, 176px);
+  min-width: 0;
+  justify-self: center;
+}
+.hero-primary-grid__copy { grid-area: copy; }
+.hero-primary-grid__actions { grid-area: actions; }
+.hero-primary-grid__signature { grid-area: signature; }
+
 .hero-watch-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
   border-radius: 50% 50% 0 0 / 39% 39% 0 0;
-  background: var(--color-ink);
+  background: radial-gradient(ellipse at 50% 42%, #46372a 0%, #29251f 55%, #1b1d18 100%);
 }
 .hero-watch-frame__image {
   -webkit-mask-image: linear-gradient(
     to bottom,
     #000 0%,
-    #000 66%,
-    rgb(0 0 0 / 0.78) 80%,
-    rgb(0 0 0 / 0.32) 92%,
+    #000 86%,
+    rgb(0 0 0 / 0.72) 94%,
     transparent 100%
   );
   mask-image: linear-gradient(
     to bottom,
     #000 0%,
-    #000 66%,
-    rgb(0 0 0 / 0.78) 80%,
-    rgb(0 0 0 / 0.32) 92%,
+    #000 86%,
+    rgb(0 0 0 / 0.72) 94%,
     transparent 100%
   );
 }
 
+@media (min-width: 640px) and (max-width: 767px) {
+  .hero-primary-grid__watch { width: 194px; }
+}
+
+@media (min-width: 768px) {
+  .hero-primary-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    grid-template-areas:
+      "eyebrow watch"
+      "title watch"
+      "copy watch"
+      "actions watch"
+      "signature watch";
+  }
+  .hero-primary-grid__watch {
+    width: 100%;
+    max-width: 340px;
+    align-self: center;
+    justify-self: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-watch__second-hand { display: none; }
+}
 
 /* Shared storefront rhythm: refine vertical density without removing catalogue content. */
 :root {
