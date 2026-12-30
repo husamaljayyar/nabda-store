@@ -347,11 +347,23 @@ body {
 }
 
 
-/* Improve readability: avoid overly tight tracking that can make glyphs appear to touch. */
-.home-section-title,
-.home-signature-pairing h2 {
+/* Shared homepage typography: keep the existing font families while making section headings consistent. */
+#main.homepage-page h2 {
+  font-weight: 400;
   letter-spacing: -0.012em;
 }
-.home-product-card__name {
+
+/* Small copy uses comfortable natural spacing instead of compressed tracking. */
+#main.homepage-page .home-product-card__name {
+  font-weight: 400;
   letter-spacing: 0;
+}
+#main.homepage-page .home-product-card__description,
+#main.homepage-page .home-product-card__price,
+#main.homepage-page .home-product-card__spec,
+#main.homepage-page .home-product-card__stock,
+#main.homepage-page .home-trust-strip p,
+#main.homepage-page section[aria-label="Shortcuts"] .min-w-0 > span:first-child,
+.product-card__price {
+  letter-spacing: 0.01em;
 }
