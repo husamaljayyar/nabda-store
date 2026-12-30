@@ -148,16 +148,16 @@ body {
   &:disabled { cursor: not-allowed; opacity: 0.55; }
 }
 
-/* AR: ذهب برونزي أعمق يبدأ من أعلى اليمين ويتلاشى نحو الأسود.
-   EN: A deeper bronze-gold glow falls from the upper-right into black. */
+/* AR: يبدأ بذهبي داكن من أعلى اليمين ثم يتلاشى تدريجيًا إلى الأسود.
+   EN: A deep-gold highlight starts at the upper-right and gradually fades into black. */
 .hero-watch-panel,
 .hero-watch-frame {
   background:
     radial-gradient(
       ellipse 46% 68% at 88% 8%,
-      rgb(136 95 40 / 0.30) 0%,
-      rgb(105 73 31 / 0.20) 34%,
-      rgb(73 50 22 / 0.10) 58%,
+      rgb(155 110 43 / 0.44) 0%,
+      rgb(119 82 31 / 0.30) 34%,
+      rgb(73 50 22 / 0.14) 58%,
       transparent 76%
     ),
     linear-gradient(90deg, #050605 0%, #080806 38%, #120f09 58%, #241a0d 82%, #302211 100%);

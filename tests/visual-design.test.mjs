@@ -188,9 +188,9 @@ test("homepage catalog adds complete low-stock and collection inventories with N
 
   // Local watch photographs must be selected in database-backed production
   // as well as demo mode; each asset keeps its native optimized format.
-  assert.match(catalog, /slug: "monolith-38".*name: "Monolith Blue 38".*watch\(38, "Brown leather", "Automatic", "50 m"\)/s);
-  assert.match(queries, /"monolith-38": \{\s*name: "Monolith Blue 38"/);
-  assert.match(queries, /"meridian-automatic": \{\s*name: "Meridian Automatic 40"/);
+  assert.match(catalog, /slug: "monolith-38".*name: "Navy Dial Automatic 38".*watch\(38, "Brown leather", "Automatic", "50 m"\)/s);
+  assert.match(queries, /"monolith-38": \{\s*name: "Navy Dial Automatic 38"/);
+  assert.match(queries, /"meridian-automatic": \{\s*name: "Forest Green Automatic 40"/);
 
   const watchPhotos = [
     ["monolith-38", "monolith-blue-38.webp", "RIFF", "WEBP"],
@@ -224,24 +224,24 @@ test("homepage copywriting gives every product a realistic description and sharp
   const css = await read("app/globals.css");
 
   assert.equal([...catalog.matchAll(/description: "/g)].length, 16);
-  assert.ok(catalog.includes('name: "Monolith Blue 38"'));
+  assert.ok(catalog.includes('name: "Navy Dial Automatic 38"'));
   const expectedProductNames = {
-  "oud-sunset": "Oud Sillage",
-  "amber-cedar": "Cedar & Amber",
-  "white-musk": "Musc Blanc",
-  "night-jasmine": "Jasmine Nocturne",
-  "cedar-studio": "Cedar Atelier",
-  "citrus-veil": "Bergamot Neroli",
-  "monolith-38": "Monolith Blue 38",
-  "solstice-field": "Solstice Field 40",
-  "horizon-auto": "Horizon Automatic 41",
-  "classic-dial": "Classic 36",
-  "tide-chronograph": "Tide Chronograph 42",
-  "heritage-automatic": "Heritage Automatic 40",
-  "saffron-dusk": "Saffron Ember",
-  "meridian-steel": "Meridian Steel 40",
-  "velvet-saffron": "Velvet Saffron",
-  "meridian-automatic": "Meridian Automatic 40"
+  "oud-sunset": "Bergamot Rose Oud",
+  "amber-cedar": "Cedar Amber Vanilla",
+  "white-musk": "White Musk & Lily",
+  "night-jasmine": "Jasmine & Sandalwood",
+  "cedar-studio": "Cardamom Cedar Vetiver",
+  "citrus-veil": "Bergamot Neroli Musk",
+  "monolith-38": "Navy Dial Automatic 38",
+  "solstice-field": "Light Dial Field Quartz 40",
+  "horizon-auto": "Steel Bracelet Automatic 41",
+  "classic-dial": "White Dial Leather Quartz 36",
+  "tide-chronograph": "Steel Chronograph 42",
+  "heritage-automatic": "Champagne Dial Automatic 40",
+  "saffron-dusk": "Saffron Rose Amber",
+  "meridian-steel": "Dark Dial Steel Quartz 40",
+  "velvet-saffron": "Saffron Suede Amber",
+  "meridian-automatic": "Forest Green Automatic 40"
 };
   for (const [slug, name] of Object.entries(expectedProductNames)) {
     assert.ok(catalog.includes('slug: "' + slug + '"') && catalog.includes('name: "' + name + '"'), slug + " should have its realistic demo name");
@@ -257,7 +257,7 @@ test("homepage copywriting gives every product a realistic description and sharp
   assert.match(site, /Complimentary delivery on orders over/);
   assert.match(home, /A fragrance for your own kind of day/);
   assert.match(css, /ellipse 46% 68% at 88% 8%/);
-  assert.match(css, /rgb\(136 95 40 \/ 0\.30\)/);
+  assert.match(css, /rgb\(155 110 43 \/ 0\.44\)/);
   assert.match(css, /linear-gradient\(90deg, #050605 0%, #080806 38%/);
 });
 
