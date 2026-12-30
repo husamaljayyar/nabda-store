@@ -53,7 +53,7 @@ export default async function Hero() {
                 />
               </span>
               <span>
-                <span className="block text-[10px] uppercase tracking-[0.16em] text-pulse-soft">Our signature</span>
+                <span className="block text-[10px] tracking-[0.16em] text-pulse-soft">Our signature</span>
                 <span className="mt-0.5 block font-display text-xl leading-tight">The Nabda pulse</span>
               </span>
             </div>
