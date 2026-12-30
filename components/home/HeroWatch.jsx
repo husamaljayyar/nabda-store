@@ -11,28 +11,25 @@ const DIAL_CENTER_X = 432;
 const DIAL_CENTER_Y = 578;
 const DIAL_RADIUS = 230;
 
-const INITIAL_TIME = { hours: 10, minutes: 10, seconds: 0 };
+const INITIAL_HAND_ANGLES = { hour: 305, minute: 60, second: 0 };
 
-function useVisitorLocalTime() {
-  const [time, setTime] = useState(INITIAL_TIME);
+function useInitialHandAngles() {
+  const [angles, setAngles] = useState(INITIAL_HAND_ANGLES);
 
   useEffect(() => {
-    const updateTime = () => {
-      const now = new Date();
-      setTime({
-        hours: now.getHours(),
-        minutes: now.getMinutes(),
-        seconds: now.getSeconds(),
-      });
-    };
+    const now = new Date();
+    const hours = now.getHours() % 12;
+    const minutes = now.getMinutes();
+    const seconds = now.getSeconds() + now.getMilliseconds() / 1000;
 
-    updateTime();
-    const timerId = window.setInterval(updateTime, 1000);
-
-    return () => window.clearInterval(timerId);
+    setAngles({
+      hour: (hours + minutes / 60 + seconds / 3600) * 30,
+      minute: (minutes + seconds / 60) * 6,
+      second: seconds * 6,
+    });
   }, []);
 
-  return time;
+  return angles;
 }
 
 function taperedHandPath(length, baseWidth, tipWidth, tailLength) {
@@ -51,11 +48,7 @@ function taperedHandPath(length, baseWidth, tipWidth, tailLength) {
 }
 
 export default function HeroWatch({ className = "size-full", sizes = "340px" }) {
-  const { hours, minutes, seconds } = useVisitorLocalTime();
-
-  const hourAngle = (hours % 12) * 30 + minutes * 0.5 + seconds / 120;
-  const minuteAngle = minutes * 6 + seconds * 0.1;
-  const secondAngle = seconds * 6;
+  const { hour: hourAngle, minute: minuteAngle, second: secondAngle } = useInitialHandAngles();
 
   const hourHand = taperedHandPath(DIAL_RADIUS * 0.5, 12, 3.1, 15);
   const minuteHand = taperedHandPath(DIAL_RADIUS * 0.75, 8, 2.2, 17);
@@ -82,41 +75,32 @@ export default function HeroWatch({ className = "size-full", sizes = "340px" }) 
         focusable="false"
       >
         <g filter="drop-shadow(0 1.5px 2px rgba(24, 20, 16, 0.32))">
-          <path
-            d={hourHand}
-            fill="#25251f"
-            stroke="#12130f"
-            strokeWidth="1.4"
-            transform={`rotate(${hourAngle} ${DIAL_CENTER_X} ${DIAL_CENTER_Y})`}
-          />
-          <path
-            d={minuteHand}
-            fill="#1e201b"
-            stroke="#11130f"
-            strokeWidth="1.2"
-            transform={`rotate(${minuteAngle} ${DIAL_CENTER_X} ${DIAL_CENTER_Y})`}
-          />
-          <path
-            className="hero-watch-second-hand"
-            d={`M ${DIAL_CENTER_X} ${DIAL_CENTER_Y + 20} L ${DIAL_CENTER_X} ${DIAL_CENTER_Y - secondLength}`}
-            fill="none"
-            stroke="#b5502f"
-            strokeWidth="2.6"
-            strokeLinecap="round"
-            transform={`rotate(${secondAngle} ${DIAL_CENTER_X} ${DIAL_CENTER_Y})`}
-          />
+          <g transform={`rotate(${hourAngle} ${DIAL_CENTER_X} ${DIAL_CENTER_Y})`}>
+            <g className="hero-watch-hour-rotation">
+              <path d={hourHand} fill="#25251f" stroke="#12130f" strokeWidth="1.4" />
+            </g>
+          </g>
+          <g transform={`rotate(${minuteAngle} ${DIAL_CENTER_X} ${DIAL_CENTER_Y})`}>
+            <g className="hero-watch-minute-rotation">
+              <path d={minuteHand} fill="#1e201b" stroke="#11130f" strokeWidth="1.2" />
+            </g>
+          </g>
+          <g transform={`rotate(${secondAngle} ${DIAL_CENTER_X} ${DIAL_CENTER_Y})`}>
+            <g className="hero-watch-second-rotation">
+              <path
+                d={`M ${DIAL_CENTER_X} ${DIAL_CENTER_Y + 20} L ${DIAL_CENTER_X} ${DIAL_CENTER_Y - secondLength}`}
+                fill="none"
+                stroke="#b5502f"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+              />
+            </g>
+          </g>
         </g>
 
         <circle cx={DIAL_CENTER_X} cy={DIAL_CENTER_Y} r="8.5" fill="#bd9676" stroke="#514438" strokeWidth="1.8" />
         <circle cx={DIAL_CENTER_X} cy={DIAL_CENTER_Y} r="3.1" fill="#26251f" />
 
-        <style>{`
-          @media (prefers-reduced-motion: reduce) {
-            .hero-watch-second-hand {
-              display: none;
-            }
-          }
-        `}</style>
       </svg>
     </span>
   );
