@@ -80,7 +80,6 @@ const PRODUCT_CONTENT_OVERRIDES = Object.freeze({
   "monolith-38": {
     name: "Navy Dial Automatic 38",
     description: "A 38 mm automatic with a deep navy dial, polished stainless-steel case and warm brown leather strap.",
-    attributes: { caseMm: 38, strap: "Brown leather", movement: "Automatic", waterResistance: "50 m" },
   },
   "solstice-field": {
     name: "Light Dial Field Quartz 40",
@@ -225,9 +224,12 @@ export async function getLowStock(n = 4, threshold = 5) {
 // EN: The values that actually exist for an attribute (e.g. family) with a count each, most first.
 //     select = fetch only the needed column instead of the whole row (lighter). Counting happens in JS since the value is inside JSON.
 export async function getFacet(kind, key) {
-  const rows = await db.product.findMany({ where: { kind }, select: { attributes: true } });
+  const products = await getProducts({ kind });
   const counts = new Map();
-  for (const { attributes } of rows) if (attributes[key]) counts.set(attributes[key], (counts.get(attributes[key]) ?? 0) + 1);
+  for (const product of products) {
+    const value = product.attributes?.[key];
+    if (value) counts.set(value, (counts.get(value) ?? 0) + 1);
+  }
   return [...counts].map(([value, count]) => ({ value, count })).sort((a, b) => b.count - a.count || a.value.localeCompare(b.value));
 }
 
