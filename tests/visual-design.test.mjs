@@ -319,3 +319,21 @@ test("responsive storefront polish preserves full catalogue and improves mobile 
   assert.match(css, /--nabda-section-space/);
   assert.match(css, /prefers-reduced-motion: reduce/);
 });
+
+
+test("responsive storefront polish keeps precomposed hero promo tiles free of duplicate text", async () => {
+  const hero = await read("components/home/Hero.jsx");
+  const site = await read("data/site.js");
+
+  assert.ok(hero.includes('t.precomposed ? "aspect-video" : "min-h-56"'));
+  assert.ok(hero.includes("{!t.precomposed && ("));
+  assert.ok(hero.includes('group-hover:scale-[1.015]'));
+  assert.equal([...site.matchAll(/precomposed: true/g)].length, 2);
+
+  for (const filename of ["hero-fragrances-tile.webp", "hero-gifts-tile.webp"]) {
+    const asset = await readFile(new URL(`../public/images/${filename}`, import.meta.url));
+    assert.ok(asset.length > 5000, `${filename} should contain the optimized replacement image`);
+    assert.equal(asset.toString("ascii", 0, 4), "RIFF");
+    assert.equal(asset.toString("ascii", 8, 12), "WEBP");
+  }
+});

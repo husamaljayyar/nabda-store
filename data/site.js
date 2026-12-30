@@ -93,6 +93,7 @@ export const hero = {
   tiles: [
     {
       title: "Fragrances",
+      precomposed: true,
       eyebrow: "THE FRAGRANCE EDIT",
       description: "From bright citrus to deep woods, find the notes you will want to return to.",
       action: "Explore fragrances",
@@ -103,6 +104,7 @@ export const hero = {
     },
     {
       title: "Gifts under $250",
+      precomposed: true,
       eyebrow: "THE GIFT EDIT",
       description: "Considered pieces for birthdays, milestones and the moments in between.",
       action: "Browse gifts",
