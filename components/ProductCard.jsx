@@ -43,7 +43,7 @@ export default function ProductCard({ product }) {
         <Link href={"/products/" + product.slug} className="block font-display text-[1.12rem] leading-tight tracking-[-0.01em] transition-colors hover:text-pulse focus-visible:text-pulse">
           {product.name}
         </Link>
-        <p className="text-[14px] font-semibold tabular-nums tracking-tight text-ink">{formatPrice(product.price)}</p>
+        <p className="product-card__price text-[14px] font-semibold tabular-nums tracking-normal text-ink">{formatPrice(product.price)}</p>
         <p className="text-[14px] text-[#4b4b42]">{specLine(product)}</p>
         {low && <p className="text-[14px] font-semibold tracking-normal text-pulse">Only {product.stock} left</p>}
       </div>
